@@ -1,0 +1,746 @@
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+const apartados = [
+  ['modelo', 'El modelo de caja'], ['dimensiones', 'Anchura y altura'],
+  ['espacio', 'El espacio en una página web'], ['padding', 'Relleno interior'], ['border', 'Bordes'], ['radio', 'Esquinas redondeadas'],
+  ['margin', 'Margen exterior'], ['abreviaturas', 'Notación abreviada'],
+  ['calculo', 'Calcular dimensiones'], ['sizing', 'Box-sizing'],
+  ['limites', 'Dimensiones mínimas y máximas'], ['unidades', 'Unidades de medida'],
+  ['centrado', 'Centrado horizontal'], ['sombras', 'Sombras de caja'],
+  ['laboratorios', 'Laboratorios interactivos'], ['errores', 'Errores habituales'],
+  ['resumen', 'Resumen de consulta'], ['practica', 'Práctica final'], ['quiz', 'Autoevaluación']
+];
+
+// Las demostraciones se ejecutan en documentos independientes.
+const preview = (html, css) => `<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body { font: 16px/1.5 Arial, sans-serif; color: #272332; margin: 12px; } ${css}</style>
+</head><body>${html}</body></html>`;
+const caja = '<div class="caja">Contenido</div>';
+const baseCaja = '.caja { background-color: #E9F6EF; color: #272332; }';
+const lados = [
+  ['20px', '20px', '20px', '20px', '20px'],
+  ['10px 30px', '10px', '30px', '10px', '30px'],
+  ['10px 30px 20px', '10px', '30px', '20px', '30px'],
+  ['10px 20px 30px 40px', '10px', '20px', '30px', '40px']
+];
+const propiedades = [
+  ['width', 'Anchura', '300px'], ['height', 'Altura', '150px'],
+  ['padding', 'Espacio interior', '20px'], ['margin', 'Espacio exterior', '20px'],
+  ['border', 'Borde', '2px solid black'], ['border-width', 'Grosor del borde', '3px'],
+  ['border-style', 'Estilo del borde', 'dashed'], ['border-color', 'Color del borde', 'purple'],
+  ['border-radius', 'Redondeo de esquinas', '12px'], ['box-sizing', 'Cómo se interpretan las dimensiones', 'border-box'],
+  ['min-width', 'Anchura mínima', '180px'], ['max-width', 'Anchura máxima', '600px'],
+  ['min-height', 'Altura mínima', '100px'], ['max-height', 'Altura máxima', '300px'],
+  ['box-shadow', 'Sombra de la caja', '2px 4px 8px gray']
+];
+const htmlPractica = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ficha de curso</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <article class="ficha">
+        <h1>Aprende CSS</h1>
+        <p>Personaliza tus páginas web paso a paso.</p>
+        <p class="aviso">Actividad disponible</p>
+        <a href="#contenidos">Consultar contenidos</a>
+    </article>
+    <section class="ficha" id="contenidos">
+        <h2>Contenidos</h2>
+        <p>Selectores, colores y modelo de caja.</p>
+    </section>
+</body>
+</html>`;
+const cssPractica = `* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FCFAFD;
+    color: #272332;
+    margin: 16px;
+}
+
+.ficha {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+    border: 2px solid #6D3FA9;
+    border-radius: 12px;
+    margin: 20px auto;
+    background-color: white;
+}
+
+h1, h2 {
+    color: #6D3FA9;
+    margin-top: 0;
+}
+
+.aviso {
+    padding: 10px 16px;
+    border-left: 4px solid #24856A;
+    background-color: #E9F6EF;
+    color: #17684F;
+}
+
+.ficha a {
+    color: #6D3FA9;
+}`;
+const preguntas = [
+ ['¿Qué zona rodea directamente al contenido?', ['margin', 'padding', 'border', 'width'], 1, 'El padding es el espacio interior entre contenido y borde.'],
+ ['¿Qué propiedad establece el espacio exterior?', ['margin', 'padding', 'height', 'border'], 0, 'Margin separa la caja de su entorno.'],
+ ['¿Qué propiedad determina la anchura?', ['size', 'length', 'height', 'width'], 3, 'Width declara la anchura, cuya interpretación depende de box-sizing.'],
+ ['¿Qué significa padding: 10px 20px?', ['10 a izquierda, 20 a derecha', '20 arriba, 10 abajo', '10 arriba y abajo, 20 izquierda y derecha', '10 en todos los lados'], 2, 'Con dos valores: vertical y horizontal.'],
+ ['¿Cuál es el orden de cuatro valores de margin?', ['Izquierda, derecha, arriba, abajo', 'Arriba, derecha, abajo, izquierda', 'Arriba, abajo, izquierda, derecha', 'Derecha, arriba, izquierda, abajo'], 1, 'El orden sigue las agujas del reloj desde arriba.'],
+ ['¿Qué declaración crea un borde sólido de 2px?', ['border: 2px solid black', 'border: solid 2', 'border-color: 2px', 'border-radius: solid'], 0, 'Border combina grosor, estilo y color.'],
+ ['¿Qué propiedad redondea las esquinas?', ['border-style', 'border-width', 'box-radius', 'border-radius'], 3, 'Border-radius redondea las esquinas del borde y del fondo.'],
+ ['Con content-box, width: 200px, padding: 20px y border: 5px, ¿qué anchura tiene la caja hasta el borde?', ['200px', '225px', '250px', '240px'], 2, '200 + 20 + 20 + 5 + 5 = 250px.'],
+ ['Con border-box y las mismas medidas, ¿cuánto mide el contenido?', ['250px', '150px', '200px', '175px'], 1, '200 - 40 - 10 = 150px.'],
+ ['¿Qué zona no incluye width con border-box?', ['Margin', 'Padding', 'Border', 'Contenido'], 0, 'Los márgenes siguen siendo exteriores a la anchura de borde.'],
+ ['¿Cuál es el valor inicial de box-sizing?', ['border-box', 'auto', 'padding-box', 'content-box'], 3, 'El valor inicial de la propiedad es content-box, aunque algunos elementos tienen reglas propias del navegador.'],
+ ['¿Qué propiedad limita la anchura máxima?', ['min-width', 'max-height', 'max-width', 'width-max'], 2, 'Max-width impide superar un límite de anchura en condiciones normales.'],
+ ['¿Qué significa 2rem si la raíz tiene 16px?', ['16px', '32px', '2px', '20px'], 1, '2 × 16 = 32px.'],
+ ['¿A qué se refiere normalmente width: 50%?', ['A la anchura del bloque contenedor', 'A la altura de la ventana', 'Al tamaño de la fuente', 'A 50 píxeles'], 0, 'En el flujo normal se calcula respecto a la anchura del bloque contenedor.'],
+ ['¿Qué unidad representa el 1% de la anchura de la ventana gráfica?', ['em', 'vh', 'rem', 'vw'], 3, '100vw representa la anchura de referencia de la ventana gráfica.'],
+ ['¿Cómo centrar una caja de bloque de anchura menor a su contenedor?', ['text-align: center', 'padding: auto', 'margin: 0 auto', 'border: auto'], 2, 'Los márgenes horizontales automáticos reparten el espacio libre.'],
+ ['¿Qué ocurre si el estilo de borde es none?', ['Aparece un borde sólido', 'No se dibuja el borde', 'Se redondea la caja', 'Aumenta el padding'], 1, 'Sin un estilo visible no se dibuja el borde.'],
+ ['¿Qué propiedad permite que una caja crezca a partir de una altura mínima?', ['min-height', 'max-height', 'height: 0', 'margin-height'], 0, 'Min-height establece un límite inferior sin fijar una altura exacta.'],
+ ['¿Qué propiedad crea una sombra exterior sin reservar espacio en el flujo?', ['text-shadow', 'border-shadow', 'margin', 'box-shadow'], 3, 'Box-shadow añade un efecto visual que no cambia las dimensiones del modelo de caja.'],
+ ['¿Qué espacio aumenta al modificar padding?', ['El margen exterior', 'La anchura de la ventana', 'El espacio entre contenido y borde', 'El tamaño de la fuente'], 2, 'Padding controla el relleno interior.']
+];
+---
+<Base title="Tema 5 · Modelo de caja">
+  <div class="tema-caja">
+    <p class="tag">Tema 5</p>
+    <h1>Modelo de caja y dimensiones</h1>
+    <p class="lead">Aprende a controlar cuánto espacio ocupa cada elemento HTML, cómo se separa de los demás y por qué sus dimensiones no siempre coinciden con las que has escrito en CSS.</p>
+    <Objetivos items={[
+      'Identificar las cuatro zonas del modelo de caja.',
+      'Distinguir el espacio interior, exterior y entre elementos.',
+      'Diferenciar width, height, padding, border y margin.',
+      'Aplicar estilos a cada lado de una caja.',
+      'Interpretar las propiedades abreviadas.',
+      'Calcular las dimensiones con content-box y border-box.',
+      'Utilizar unidades relativas y límites de tamaño.',
+      'Centrar cajas y construir una ficha adaptable.'
+    ]} />
+    <InfoGraphic src="/images/boxModel.png" alt="Guía visual sobre el modelo de caja, box-sizing, espacios, overflow y dimensiones" caption="Guía visual del modelo de caja y box-sizing" />
+    <nav class="indice" aria-label="Contenido del tema"><h2>En este tema</h2><ol>{apartados.map(([id, texto]) => <li><a href={`#${id}`}>{texto}</a></li>)}</ol></nav>
+
+    <section id="modelo">
+      <details class="apartado-desplegable" open>
+      <summary><h2>1. ¿Qué es el modelo de caja?</h2></summary>
+      <p>Cuando el navegador representa un documento HTML, genera cajas para organizar sus elementos. Un párrafo, un encabezado o un div tienen una representación rectangular, aunque no veamos un borde. Algunos elementos, como los que se distribuyen en línea, pueden generar varios fragmentos de caja; los ejemplos de este tema se centran en cajas de bloque.</p>
+      <p>Observa un párrafo sin estilos personalizados y otro cuyo fondo y borde nos permiten ver sus límites.</p>
+      <pre><code>{`<p>Estoy aprendiendo CSS.</p>`}</code></pre>
+      <div class="comparacion">
+        <figure><figcaption>Sin estilos personalizados</figcaption><iframe title="Párrafo sin estilos" sandbox="" srcdoc={preview('<p>Estoy aprendiendo CSS.</p>', '')}></iframe></figure>
+        <figure><figcaption>Con fondo y borde</figcaption><iframe title="Párrafo con borde" sandbox="" srcdoc={preview('<p>Estoy aprendiendo CSS.</p>', 'p { background-color: lavender; border: 2px solid purple; }')}></iframe></figure>
+      </div>
+      <pre><code>{`p {
+    background-color: lavender;
+    border: 2px solid purple;
+}`}</code></pre>
+      <h3>1.1. Las cuatro zonas</h3>
+      <dl class="definiciones">
+        <dt>Content — contenido</dt><dd>Es la zona donde se coloca el texto, una imagen u otros elementos. No confundirla con la propiedad CSS content, estudiada con los pseudoelementos.</dd>
+        <dt>Padding — relleno</dt><dd>Espacio interior que separa el contenido del borde. El fondo del elemento se extiende normalmente por esta zona.</dd>
+        <dt>Border — borde</dt><dd>Zona que rodea el contenido y el relleno. Puede tener grosor, estilo y color.</dd>
+        <dt>Margin — margen</dt><dd>Espacio exterior al borde. Permite separar el elemento de otros elementos o del contenedor.</dd>
+      </dl>
+      <Practice><p>Imagina una fotografía enmarcada: identifica la fotografía, el espacio interior que la rodea, el marco y la distancia hasta otro cuadro.</p><details><summary>Consultar solución</summary><p>Fotografía: contenido; espacio interior: padding; marco: border; separación exterior: margin.</p></details></Practice>
+      </details>
+    </section>
+
+    <section id="dimensiones">
+      <details class="apartado-desplegable" open>
+      <summary><h2>2. Anchura y altura: width y height</h2></summary>
+      <p>La anchura es la medida horizontal de una caja; la altura es su medida vertical. En el modelo inicial content-box, width y height determinan las dimensiones del contenido. Más adelante veremos cómo cambiar esta interpretación.</p>
+      <h3>2.1. Width</h3><p>Permite establecer la anchura. En el flujo normal, un div con width: auto suele aprovechar el espacio horizontal disponible.</p>
+      <pre><code>{`<div class="caja">Contenido</div>`}</code></pre>
+      <div class="comparacion">{['auto','180px'].map(v => <figure><figcaption><code>{`width: ${v};`}</code></figcaption><iframe title={`Anchura ${v}`} sandbox="" srcdoc={preview(caja, `${baseCaja} .caja { width: ${v}; }`)}></iframe></figure>)}</div>
+      <h3>2.2. Height</h3><p>Permite establecer la altura. Con height: auto, una caja de bloque normal suele crecer según su contenido. Una altura fija puede resultar insuficiente si aumenta el texto.</p>
+      <pre><code>{`.caja {
+    width: 180px;
+    height: 100px;
+    background-color: #E9F6EF;
+}`}</code></pre>
+      <div class="comparacion">{['auto','100px'].map(v => <figure><figcaption><code>{`height: ${v};`}</code></figcaption><iframe title={`Altura ${v}`} sandbox="" srcdoc={preview(caja, `${baseCaja} .caja { width:180px; height:${v}; }`)}></iframe></figure>)}</div>
+      <aside class="nota"><strong>Importante:</strong> una altura fija no recorta automáticamente el contenido que no cabe. Puede sobresalir. Estudiaremos overflow en el tema siguiente. Para textos de longitud variable suele ser preferible dejar la altura automática.</aside>
+      <Practice><p>Crea una caja con 200px de anchura, 80px de altura y fondo rosa claro.</p><details><summary>Solución</summary><pre><code>{`.caja {\n    width: 200px;\n    height: 80px;\n    background-color: #FCEAF3;\n}`}</code></pre></details></Practice>
+      </details>
+    </section>
+
+    <section id="espacio">
+      <details class="apartado-desplegable" open>
+      <summary><h2>3. El espacio en una página web</h2></summary>
+      <p>El espacio es la distancia que dejamos alrededor del contenido y entre los elementos de una página. Aunque a menudo se le llama «espacio en blanco», no tiene que ser blanco: puede mostrar el color o el fondo que hay debajo.</p>
+      <p>El espacio ayuda a leer y a entender la organización de una interfaz. Una tarjeta con aire alrededor del texto resulta más cómoda de leer; separar dos tarjetas indica que son elementos distintos. Dejar elementos relacionados más próximos también ayuda a percibir que pertenecen al mismo grupo.</p>
+      <InfoGraphic src="/images/espacio.png" alt="Guía visual para distinguir padding dentro de una caja, margin fuera y gap entre elementos hijos" caption="¿Dónde necesito espacio? Padding, margin y gap" />
+      <h3>3.1. Primero identifica dónde falta espacio</h3>
+      <p>Antes de escribir CSS, observa la caja y pregúntate dónde necesitas separación. El borde sirve como referencia, aunque no sea visible:</p>
+      <table><thead><tr><th>Necesidad</th><th>Propiedad</th><th>Dónde actúa</th></tr></thead><tbody>
+        <tr><td>El texto toca el borde de una tarjeta.</td><td><code>padding</code></td><td>Dentro de la caja, entre el contenido y el borde.</td></tr>
+        <tr><td>Una tarjeta necesita separarse de lo que la rodea.</td><td><code>margin</code></td><td>Fuera del borde de esa tarjeta.</td></tr>
+        <tr><td>Queremos separar las tarjetas dentro de una fila o cuadrícula.</td><td><code>gap</code></td><td>Entre los elementos de un contenedor Flexbox o Grid, aplicado al contenedor.</td></tr>
+      </tbody></table>
+      <p>El fondo de la caja normalmente se extiende por el <code>padding</code>; el <code>margin</code> es transparente y deja ver el fondo de detrás. <code>gap</code> distribuye espacio entre elementos, no añade por sí solo espacio entre el contenedor y sus bordes.</p>
+
+      <h3>3.2. Observa la diferencia</h3>
+      <p>En los siguientes ejemplos las dos cajas son hijas de un mismo contenedor. Compara primero la situación inicial y después dónde aparece la separación en cada caso.</p>
+      <pre><code>{`<div class="grupo">
+    <div class="caja">Primera</div>
+    <div class="caja">Segunda</div>
+</div>`}</code></pre>
+      <div class="comparacion">
+        {[
+          ['Sin espacio adicional', '', 'Sin padding adicional, margen ni gap.'],
+          ['Espacio dentro: padding', '.caja { padding: 20px; }', 'El texto se separa del borde de cada caja.'],
+          ['Espacio fuera: margin', '.caja + .caja { margin-left: 20px; }', 'La segunda caja se separa de la primera por fuera.'],
+          ['Espacio entre hijos: gap', '.grupo { gap: 20px; }', 'El contenedor crea la separación entre sus hijos.']
+        ].map(([titulo, css, explicacion]) => (
+          <figure>
+            <figcaption>{titulo}</figcaption>
+            <iframe title={titulo} sandbox="" loading="lazy" srcdoc={preview('<div class="grupo"><div class="caja">Primera</div><div class="caja">Segunda</div></div>', `.grupo { display:flex; background:#F9DFED; padding:8px; align-items:flex-start; } .caja { background:#CDEADB; border:2px solid purple; } ${css}`)}></iframe>
+            <p class="pie">{explicacion}</p>
+          </figure>
+        ))}
+      </div>
+      <p>El rosa muestra el fondo del contenedor y el verde el fondo de cada caja. En esta comparación usamos Flexbox para ponerlas en fila; estudiaremos <code>display: flex</code> y <code>gap</code> con detalle en el <a href="/flexbox/">tema 11</a>. Los márgenes verticales de determinadas cajas de bloque pueden colapsar, como veremos en el apartado de <a href="#margin">margin</a>.</p>
+
+      <h3>3.3. Unidades y decisiones prácticas</h3>
+      <p>Los valores como <code>20px</code> indican una distancia en píxeles CSS. También puedes usar unidades relativas como <code>rem</code>, relacionadas con el tamaño de letra raíz; las estudiaremos en <a href="#unidades">Unidades de medida</a>. No existe una distancia perfecta para todas las pantallas: prueba tu diseño con distintos contenidos, tamaños de pantalla y zoom.</p>
+      <Practice>
+        <p>Una ficha tiene el texto pegado al borde y dos fichas están demasiado juntas. ¿Qué usarías para cada problema?</p>
+        <details><summary>Consultar solución</summary><p>Añade <code>padding</code> a cada ficha para separar el texto de su borde. Para separar las fichas, usa <code>gap</code> en su contenedor si están en Flexbox o Grid, o ajusta el <code>margin</code> exterior de una ficha cuando sea apropiado.</p></details>
+      </Practice>
+      <p>A continuación aprenderás a controlar el espacio interior con <code>padding</code>; después estudiaremos los bordes y el espacio exterior con <code>margin</code>.</p>
+      </details>
+    </section>
+
+    <section id="padding">
+      <details class="apartado-desplegable" open>
+      <summary><h2>4. Padding: el espacio interior</h2></summary>
+      <p>Si el texto está demasiado cerca del borde de una caja, no necesitamos aumentar el tamaño de la letra ni el margen. Necesitamos añadir espacio interior.</p>
+      <pre><code>{`.caja {
+    padding: 20px;
+    border: 2px solid purple;
+    background-color: #E9F6EF;
+}`}</code></pre>
+      <div class="comparacion">{[0,20].map(v => <figure><figcaption><code>{`padding: ${v}px;`}</code></figcaption><iframe title={`Relleno ${v} píxeles`} sandbox="" srcdoc={preview(caja, `${baseCaja} .caja { border:2px solid purple; padding:${v}px; }`)}></iframe></figure>)}</div>
+      <p>El fondo verde ocupa el contenido y el relleno. El texto se aleja del borde sin cambiar su tamaño.</p>
+      <h3>4.1. Controlar cada lado</h3>
+      <table><thead><tr><th>Propiedad</th><th>Lado</th><th>Ejemplo</th></tr></thead><tbody>{[['top','Superior'],['right','Derecho'],['bottom','Inferior'],['left','Izquierdo']].map(([lado,nombre]) => <tr><td><code>padding-{lado}</code></td><td>{nombre}</td><td><code>20px</code></td></tr>)}</tbody></table>
+      <pre><code>{`.caja {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 30px;
+    padding-left: 40px;
+}`}</code></pre>
+      <div class="resultado"><iframe title="Rellenos diferentes" sandbox="" srcdoc={preview(caja, `${baseCaja} .caja { border:2px solid purple; padding:10px 20px 30px 40px; }`)}></iframe></div>
+      <p>El padding no admite valores negativos ni el valor auto.</p>
+      <Practice><p>Añade 15px de relleno superior e inferior y 25px a izquierda y derecha utilizando las cuatro propiedades individuales.</p><details><summary>Solución</summary><pre><code>{`.caja {\n    padding-top: 15px;\n    padding-right: 25px;\n    padding-bottom: 15px;\n    padding-left: 25px;\n}`}</code></pre></details></Practice>
+      </details>
+    </section>
+
+    <section id="border">
+      <details class="apartado-desplegable" open>
+      <summary><h2>5. Border: los bordes</h2></summary>
+      <p>El borde delimita la caja. Para crear un borde visible necesitamos especificar un estilo que se dibuje, un grosor y un color.</p>
+      <pre><code>{`.caja {
+    border-width: 3px;
+    border-style: solid;
+    border-color: purple;
+}`}</code></pre>
+      <div class="anatomia"><code>border: <b class="rosa">3px</b> <b class="verde">solid</b> <b class="morado">purple</b>;</code><p>3px: grosor · solid: estilo · purple: color</p></div>
+      <p>La declaración abreviada border permite escribir los tres valores juntos. Las dos reglas anteriores son equivalentes en este ejemplo.</p>
+      <h3>5.1. Estilos de borde</h3>
+      <div class="comparacion">{[['solid','Continuo'],['dashed','Discontinuo'],['dotted','Punteado'],['double','Doble'],['groove','Surco'],['ridge','Relieve'],['inset','Hundido'],['outset','Elevado'],['none','Sin borde']].map(([v,t]) => <figure><figcaption>{t} — <code>{v}</code></figcaption><div class="muestra-borde" style={`border: 5px ${v} #6D3FA9`}>Contenido</div></figure>)}</div>
+      <p>Los estilos solid, dashed y dotted son suficientes para la mayoría de los ejercicios. Double necesita un grosor suficiente para distinguir sus dos líneas. Si border-style es none, no se dibuja el borde aunque indiquemos un grosor.</p>
+      <h3>5.2. Bordes independientes</h3>
+      <pre><code>{`.aviso {
+    border-top: 2px solid purple;
+    border-right: 1px dashed gray;
+    border-bottom: 3px solid green;
+    border-left: 5px solid #D94F91;
+}`}</code></pre>
+      <div class="resultado"><iframe title="Bordes por lados" sandbox="" srcdoc={preview('<p class="aviso">Aviso del curso</p>', '.aviso { padding:12px; border-top:2px solid purple; border-right:1px dashed gray; border-bottom:3px solid green; border-left:5px solid #D94F91; }')}></iframe></div>
+      <p>También puedes cambiar una sola característica, por ejemplo border-left-width o border-bottom-color. Ten en cuenta que las propiedades abreviadas pueden restablecer valores no especificados.</p>
+      <Practice><p>Crea un aviso con un borde izquierdo verde de 5px y sin bordes en los otros lados.</p><details><summary>Solución</summary><pre><code>{`.aviso {\n    border: none;\n    border-left: 5px solid green;\n}`}</code></pre></details></Practice>
+      </details>
+    </section>
+
+    <section id="radio">
+      <details class="apartado-desplegable" open>
+      <summary><h2>6. Esquinas redondeadas: border-radius</h2></summary>
+      <p>Border-radius redondea las esquinas del fondo y del borde. No añade espacio interior ni cambia por sí sola la anchura de la caja.</p>
+      <div class="comparacion">{['0','8px','20px','50%'].map(v => <figure><figcaption><code>{`border-radius: ${v};`}</code></figcaption><div class="muestra-radio" style={`border-radius:${v}`}>Caja</div></figure>)}</div>
+      <pre><code>{`.caja {
+    border: 2px solid purple;
+    border-radius: 12px;
+}`}</code></pre>
+      <p>Con una caja cuadrada, border-radius: 50% produce un círculo; con una caja rectangular produce una elipse.</p>
+      <h3>6.1. Redondear esquinas concretas</h3>
+      <pre><code>{`.caja {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 0;
+}`}</code></pre>
+      <div class="resultado"><div class="muestra-radio" style="border-radius:20px 0 20px 0">Caja</div></div>
+      <p>La abreviatura equivalente es border-radius: 20px 0 20px 0. En este caso el orden empieza en la esquina superior izquierda y continúa en sentido horario.</p>
+      </details>
+    </section>
+
+    <section id="margin">
+      <details class="apartado-desplegable" open>
+      <summary><h2>7. Margin: el espacio exterior</h2></summary>
+      <p>Margin crea separación fuera del borde. A diferencia del padding, no forma parte del fondo pintado del elemento.</p>
+      <pre><code>{`.caja {
+    margin: 20px;
+    border: 2px solid purple;
+    padding: 10px;
+}`}</code></pre>
+      <div class="comparacion">{[0,20].map(v => <figure><figcaption><code>{`margin: ${v}px;`}</code></figcaption><iframe title={`Separación exterior ${v}`} sandbox="" srcdoc={preview('<div class="entorno"><div class="caja">Primera caja</div><div class="caja">Segunda caja</div></div>', `.entorno { display:flow-root; background:#F9DFED; padding:1px; } .caja { margin:${v}px; padding:10px; border:2px solid purple; background:#E9F6EF; }`)}></iframe></figure>)}</div>
+      <p>El rosa corresponde al fondo del contenedor, visible a través del margen transparente. El verde corresponde al fondo de las cajas.</p>
+      <h3>7.1. Márgenes por lados</h3>
+      <pre><code>{`.caja {
+    margin-top: 10px;
+    margin-right: 20px;
+    margin-bottom: 30px;
+    margin-left: 40px;
+}`}</code></pre>
+      <p>Estas cuatro propiedades permiten controlar la distancia exterior en cada dirección.</p>
+      <h3>7.2. Margin frente a padding</h3>
+      <div class="comparacion">{['padding:20px; margin:0;', 'padding:0; margin:20px;'].map(v => <figure><figcaption><code>{v}</code></figcaption><iframe title={`Comparación ${v}`} sandbox="" srcdoc={preview('<div class="entorno"><div class="caja">Contenido</div></div>', `.entorno { background:#F9DFED; display:flow-root; padding:1px; } .caja { background:#CDEADB; border:2px solid purple; ${v} }`)}></iframe></figure>)}</div>
+      <aside class="nota"><strong>Colapso de márgenes verticales.</strong> En el flujo normal, los márgenes verticales de ciertas cajas de bloque pueden fusionarse. Dos márgenes positivos adyacentes de 20px y 30px pueden dar una separación de 30px, no 50px. Los márgenes horizontales no colapsan. No confundas este comportamiento con el padding.</aside>
+      <details><summary>Ampliación: márgenes negativos</summary><p>Margin admite valores negativos, que pueden acercar o solapar elementos. No los utilices como solución automática para corregir problemas de maquetación. Padding no admite valores negativos.</p></details>
+      </details>
+    </section>
+
+    <section id="abreviaturas">
+      <details class="apartado-desplegable" open>
+      <summary><h2>8. Escribir uno, dos, tres o cuatro valores</h2></summary>
+      <p>Padding y margin permiten escribir los lados en una sola declaración. Con cuatro valores se empieza arriba y se continúa en sentido horario: arriba, derecha, abajo, izquierda.</p>
+      <div class="tabla-scroll"><table><thead><tr><th>Declaración</th><th>Arriba</th><th>Derecha</th><th>Abajo</th><th>Izquierda</th></tr></thead><tbody>{lados.map(([v,...medidas]) => <tr><td><code>{v}</code></td>{medidas.map(m => <td>{m}</td>)}</tr>)}</tbody></table></div>
+      <p>Un valor se repite en todos los lados; dos valores representan vertical y horizontal; tres representan arriba, horizontal y abajo; cuatro representan cada lado de manera independiente.</p>
+      <pre><code>{`/* Equivalentes */
+.caja {
+    padding: 10px 20px;
+}
+
+.caja {
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+}`}</code></pre>
+      <Practice><p>Escribe una sola declaración margin que establezca 5px arriba, 15px a ambos lados y 25px abajo.</p><details><summary>Solución</summary><pre><code>margin: 5px 15px 25px;</code></pre></details></Practice>
+      <div class="lab" data-sides><h3>Experimenta con los cuatro lados</h3><label>Relleno abreviado <select data-side-choice>{lados.map(([v]) => <option value={v}>{v}</option>)}</select></label><div class="side-demo" data-side-box><div>Contenido</div></div><pre><code data-side-code></code></pre><p data-side-description aria-live="polite"></p></div>
+      </details>
+    </section>
+
+    <section id="calculo">
+      <details class="apartado-desplegable" open>
+      <summary><h2>9. Calcular las dimensiones reales</h2></summary>
+      <p>Hasta ahora hemos estudiado cada propiedad por separado. Vamos a reunirlas para calcular cuánto espacio ocupa una caja. En estos cálculos utilizaremos content-box, sin restricciones adicionales de tamaño.</p>
+      <pre><code>{`.caja {
+    width: 200px;
+    height: 100px;
+    padding: 20px;
+    border: 5px solid purple;
+    margin: 15px;
+}`}</code></pre>
+      <h3>9.1. Cálculo horizontal</h3>
+      <table><thead><tr><th>Zona</th><th>Cálculo</th><th>Medida</th></tr></thead><tbody><tr><td>Contenido</td><td>width</td><td>200px</td></tr><tr><td>Relleno</td><td>20 + 20</td><td>40px</td></tr><tr><td>Borde</td><td>5 + 5</td><td>10px</td></tr><tr><td><strong>Anchura hasta el borde</strong></td><td>200 + 40 + 10</td><td><strong>250px</strong></td></tr><tr><td>Márgenes</td><td>15 + 15</td><td>30px</td></tr><tr><td>Extensión incluyendo márgenes</td><td>250 + 30</td><td>280px</td></tr></tbody></table>
+      <h3>9.2. Cálculo vertical</h3><p>Altura hasta el borde = 100 + 20 + 20 + 5 + 5 = <strong>150px</strong>. La extensión incluyendo ambos márgenes es 180px, aunque la separación efectiva con otras cajas puede variar por el colapso de márgenes.</p>
+      <aside class="nota"><strong>Fórmula general con content-box:</strong> dimensión de contenido + rellenos de ambos lados + bordes de ambos lados. Para obtener la extensión exterior, suma además los márgenes correspondientes.</aside>
+      <Practice><p>Una caja tiene width: 300px; padding: 10px 20px; border: 2px solid black; margin: 15px. Calcula su anchura hasta el borde y su extensión incluyendo márgenes.</p><details><summary>Solución razonada</summary><p>300 + 20 + 20 + 2 + 2 = 344px hasta el borde. 344 + 15 + 15 = 374px incluyendo márgenes.</p></details></Practice>
+      </details>
+    </section>
+
+    <section id="sizing">
+      <details class="apartado-desplegable" open>
+      <summary><h2>10. Box-sizing: dos formas de interpretar las dimensiones</h2></summary>
+      <p>Box-sizing indica si width y height se refieren a la zona de contenido o a la caja que incluye contenido, relleno y borde.</p>
+      <h3>10.1. Content-box</h3><p>Es el valor inicial de la propiedad, aunque algunos controles y tablas tienen estilos predeterminados diferentes. El relleno y el borde se añaden a la dimensión declarada.</p>
+      <h3>10.2. Border-box</h3><p>El relleno y el borde se incluyen dentro de la dimensión declarada. El espacio disponible para el contenido se reduce. Si el relleno y los bordes superan esa medida, la caja no puede tener contenido de tamaño negativo y puede superar el ancho declarado.</p>
+      <div class="comparacion">{['content-box','border-box'].map(v => <figure><figcaption><code>{`box-sizing: ${v};`}</code></figcaption><pre><code>{`.caja {\n    width: 200px;\n    padding: 20px;\n    border: 5px solid purple;\n    box-sizing: ${v};\n}`}</code></pre><iframe title={`Modelo ${v}`} sandbox="" srcdoc={preview('<div class="caja"><div>Contenido</div></div>', `.caja { width:200px; padding:20px; border:5px solid purple; background:#CDEADB; box-sizing:${v}; } .caja > div { background:white; }`)}></iframe><p class="pie">{v === 'content-box' ? 'Contenido: 200px. Caja: 250px.' : 'Contenido: 150px. Caja: 200px.'}</p></figure>)}</div>
+      <p>El margen queda fuera de width en los dos modelos. Border-box no elimina ni el relleno ni los bordes: cambia cómo se calcula el espacio.</p>
+      <h3>10.3. Aplicar border-box de manera general</h3>
+      <pre><code>{`* {
+    box-sizing: border-box;
+}`}</code></pre>
+      <p>Esta regla utiliza el selector universal estudiado en el Tema 2. Es habitual ampliar la regla para incluir también los pseudoelementos generados:</p>
+      <pre><code>{`*, *::before, *::after {
+    box-sizing: border-box;
+}`}</code></pre>
+      <aside class="nota"><strong>¿Por qué resulta práctico?</strong> Si declaramos width: 300px, normalmente queremos que la caja completa hasta el borde mida 300px, sin tener que restar manualmente el padding y el borde.</aside>
+      <Practice><p>Calcula el contenido de una caja con border-box, width: 280px, padding: 15px y border: 2px solid black.</p><details><summary>Solución</summary><p>280 − 15 − 15 − 2 − 2 = 246px.</p></details></Practice>
+      </details>
+    </section>
+
+    <section id="limites">
+      <details class="apartado-desplegable" open>
+      <summary><h2>11. Dimensiones mínimas y máximas</h2></summary>
+      <p>En una web adaptable no siempre interesa fijar un tamaño exacto. Podemos establecer límites para permitir que una caja crezca o se reduzca.</p>
+      <h3>11.1. Max-width</h3><p>Establece un límite superior a la anchura. Una combinación muy utilizada es width: 100% y max-width: 480px: la caja aprovecha el espacio disponible sin superar 480px, salvo otras restricciones incompatibles.</p>
+      <pre><code>{`.ficha {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 480px;
+    padding: 20px;
+    border: 2px solid purple;
+}`}</code></pre>
+      <h3>11.2. Min-width</h3><p>Establece una anchura mínima. Si el contenedor es más estrecho que ese mínimo, la caja puede sobresalir. No abuses de mínimos fijos en dispositivos pequeños.</p>
+      <pre><code>{`.caja {
+    width: 50%;
+    min-width: 180px;
+}`}</code></pre>
+      <h3>11.3. Min-height y max-height</h3><p>Min-height garantiza una altura mínima, pero permite que el contenido haga crecer la caja. Max-height limita la altura; no oculta automáticamente el contenido sobrante.</p>
+      <div class="comparacion">{['height:60px;','min-height:60px;'].map(v => <figure><figcaption><code>{v}</code></figcaption><iframe title={`Altura ${v}`} sandbox="" srcdoc={preview('<div class="caja">Este texto es largo. La caja necesita espacio para mostrar varias líneas de contenido sin perder legibilidad. Podemos añadir todavía más palabras para comprobar qué sucede.</div>', `.caja { width:155px; border:2px solid purple; background:#E9F6EF; ${v} }`)}></iframe></figure>)}</div>
+      <p>Si min-width y max-width entran en conflicto, prevalece el mínimo. Lo mismo sucede con los límites de altura. Las restricciones de tamaño pueden modificar el resultado de width o height.</p>
+      <Practice><p>Escribe una regla para una caja que ocupe toda la anchura disponible hasta un máximo de 600px y tenga una altura mínima de 120px.</p><details><summary>Solución</summary><pre><code>{`.caja {\n    box-sizing: border-box;\n    width: 100%;\n    max-width: 600px;\n    min-height: 120px;\n}`}</code></pre></details></Practice>
+      </details>
+    </section>
+
+    <section id="unidades">
+      <details class="apartado-desplegable" open>
+      <summary><h2>12. Unidades de medida</h2></summary>
+      <p>Ya conoces algunas unidades utilizadas en el tamaño del texto. También podemos aplicarlas a las dimensiones y a los espacios de las cajas. La referencia depende de la unidad y, en algunos casos, de la propiedad.</p>
+      <InfoGraphic src="/images/unidadesMedidas.png" alt="Guía visual de las unidades CSS px, rem, em, porcentaje, vw y vh y sus usos habituales" caption="Guía para elegir unidades de medida CSS" />
+      <h3>12.1. Px: píxeles CSS</h3><p>Es una unidad de longitud absoluta en CSS. Resulta útil para bordes y medidas concretas. Un píxel CSS no tiene por qué equivaler a un píxel físico y puede ampliarse con el zoom del navegador.</p><pre><code>border: 2px solid purple;</code></pre>
+      <h3>12.2. Porcentaje</h3><p>En width, el porcentaje se calcula normalmente respecto a la anchura del bloque contenedor. En el flujo normal, los porcentajes de padding y margin, incluso los verticales, se calculan respecto a la dimensión en línea del bloque contenedor (habitualmente su anchura). Un height porcentual necesita normalmente una altura de referencia definida.</p>
+      <pre><code>{`.contenedor { width: 300px; }
+.caja { width: 50%; } /* 150px de contenido */`}</code></pre>
+      <div class="resultado"><iframe title="Anchura porcentual" sandbox="" srcdoc={preview('<div class="contenedor"><div class="caja">50%</div></div>', '.contenedor { width:300px; max-width:100%; background:#F9DFED; } .caja { width:50%; background:#CDEADB; }')}></iframe></div>
+      <h3>12.3. Rem</h3><p>Se refiere al tamaño de letra de la raíz del documento. Si la raíz mide 16px, padding: 1.5rem equivale a 24px. Permite crear una escala de espacios relacionada con la tipografía general.</p>
+      <h3>12.4. Em</h3><p>En propiedades como padding, em se calcula a partir del tamaño de letra del propio elemento. En font-size, como vimos en el Tema 4, se calcula respecto al tamaño heredado.</p>
+      <pre><code>{`.caja {
+    font-size: 20px;
+    padding: 1em; /* 20px */
+}`}</code></pre>
+      <h3>12.5. Vw y vh</h3><p>Vw se relaciona con la anchura de la ventana gráfica y vh con su altura. 1vw representa el 1% de la anchura de referencia; 1vh, el 1% de la altura de referencia. En móviles, las barras del navegador pueden afectar a la altura visible: no siempre 100vh coincide con el espacio visible en ese momento.</p>
+      <pre><code>{`.cabecera {
+    min-height: 30vh;
+}`}</code></pre>
+      <table><thead><tr><th>Unidad</th><th>Referencia</th><th>Ejemplo</th></tr></thead><tbody>{[['px','Longitud CSS','2px'],['%','Depende de la propiedad; width suele referirse al contenedor','50%'],['rem','Tamaño de letra de la raíz','1.5rem'],['em','Tamaño de letra del elemento para padding','1em'],['vw','Anchura de la ventana gráfica','50vw'],['vh','Altura de referencia de la ventana gráfica','30vh']].map(row => <tr>{row.map(v => <td>{v}</td>)}</tr>)}</tbody></table>
+      <aside class="nota"><strong>Para empezar:</strong> utiliza px para bordes, rem para espacios reutilizables y porcentajes junto con max-width para cajas adaptables. No necesitas memorizar todas las unidades.</aside>
+      </details>
+    </section>
+
+    <section id="centrado">
+      <details class="apartado-desplegable" open>
+      <summary><h2>13. Centrar horizontalmente una caja</h2></summary>
+      <p>En el Tema 4 utilizamos text-align: center para centrar el texto. Ahora vamos a centrar la propia caja de bloque dentro de su contenedor, cuando su anchura es menor que el espacio disponible.</p>
+      <pre><code>{`.caja {
+    width: 180px;
+    margin-left: auto;
+    margin-right: auto;
+}`}</code></pre>
+      <p>Los márgenes automáticos reparten el espacio horizontal libre entre los dos lados. La forma abreviada margin: 0 auto establece cero arriba y abajo y márgenes automáticos a izquierda y derecha.</p>
+      <div class="comparacion">{['text-align:center; margin:0;', 'text-align:left; margin:0 auto;'].map(v => <figure><figcaption><code>{v}</code></figcaption><iframe title={`Centrado ${v}`} sandbox="" srcdoc={preview('<div class="entorno"><div class="caja">Contenido</div></div>', `.entorno { background:#F9DFED; padding:8px; } .caja { width:120px; max-width:100%; background:#CDEADB; border:2px solid purple; ${v} }`)}></iframe></figure>)}</div>
+      <p>El primer ejemplo centra el texto, pero no la caja. El segundo centra la caja, pero mantiene el texto alineado a la izquierda. Puedes combinar ambas técnicas.</p>
+      <aside class="nota">Margin: auto no centra verticalmente una caja de bloque en el flujo normal. Si la caja ocupa todo el ancho disponible no queda espacio horizontal que repartir.</aside>
+      </details>
+    </section>
+
+    <section id="sombras">
+      <details class="apartado-desplegable" open>
+      <summary><h2>14. Sombras de caja</h2></summary><p class="ampliacion">Contenido complementario</p>
+      <p>Box-shadow añade una sombra visual alrededor de una caja. A diferencia de border, no reserva espacio adicional en el flujo.</p>
+      <pre><code>{`.caja {
+    box-shadow: 2px 4px 8px 0 gray;
+}`}</code></pre>
+      <p>Los valores representan desplazamiento horizontal, desplazamiento vertical, desenfoque, expansión y color. La expansión es opcional. Con inset, la sombra se dibuja hacia el interior.</p>
+      <div class="comparacion">{['none','2px 4px 8px gray','0 0 0 4px #D94F91','inset 0 0 10px gray'].map(v => <figure><figcaption><code>{v}</code></figcaption><div class="muestra-sombra" style={`box-shadow:${v}`}>Contenido</div></figure>)}</div>
+      <p>Utiliza sombras discretas. No sustituyen al margen ni al relleno.</p>
+      </details>
+    </section>
+    <section id="laboratorios">
+      <details class="apartado-desplegable" open>
+      <summary><h2>15. Laboratorios interactivos</h2></summary>
+      <div class="lab" data-box-lab>
+        <h3>15.1. Construye y mide una caja</h3>
+        <p>Modifica una propiedad cada vez. Compara las dimensiones declaradas con las medidas reales del navegador. El fondo rosa representa el espacio exterior, el verde representa el relleno y el blanco el contenido.</p>
+        <form data-controls>
+          <div class="controles">
+            <label>Modelo de caja<select name="sizing"><option value="content-box">content-box</option><option value="border-box">border-box</option></select></label>
+            {[
+              ['width','Anchura',100,300,180], ['height','Altura',80,180,100],
+              ['padding','Relleno',0,35,20], ['border','Borde',0,12,5], ['margin','Margen',0,30,15]
+            ].map(([name,label,min,max,value]) => <label>{label}<input type="range" name={name} min={min} max={max} value={value}/><output data-value={name}>{value}px</output></label>)}
+          </div>
+          <div class="escenario" tabindex="0" aria-label="Demostración desplazable de una caja">
+            <div class="area-margen" data-margin-area><div class="caja-medida" data-box><div class="area-contenido" data-content>Contenido</div></div></div>
+          </div>
+          <table><thead><tr><th>Medida</th><th>Horizontal</th><th>Vertical</th></tr></thead><tbody>
+            <tr><td>Contenido</td><td data-measure="cw"></td><td data-measure="ch"></td></tr>
+            <tr><td>Caja hasta el borde</td><td data-measure="bw"></td><td data-measure="bh"></td></tr>
+            <tr><td>Incluyendo márgenes</td><td data-measure="mw"></td><td data-measure="mh"></td></tr>
+          </tbody></table>
+          <p data-formula aria-live="polite"></p>
+          <p class="nombre-archivo">CSS generado</p><pre><code data-box-code></code></pre>
+          <div class="buttons"><button type="reset">Restaurar</button><button type="button" data-copy-box>Copiar CSS</button></div><p data-status role="status"></p>
+        </form>
+        <Practice><p>Configura width: 200px, padding: 20px, border: 5px y margin: 15px. Primero selecciona content-box y después border-box. ¿Qué cambia? ¿Qué permanece igual?</p><details><summary>Solución</summary><p>El ancho hasta el borde pasa de 250px a 200px; el contenido pasa de 200px a 150px. El relleno, el grosor del borde y los márgenes mantienen sus valores.</p></details></Practice>
+      </div>
+      <div class="lab" data-spacing-lab>
+        <h3>15.2. Diferencia entre margen y relleno</h3>
+        <p>Las dos cajas tienen el mismo borde. Modifica el relleno de ambas y la separación exterior entre ellas. El margen inferior de la primera es el único margen vertical distinto de cero para evitar el colapso en este ejemplo.</p>
+        <form>
+          <div class="controles"><label>Padding de las cajas<input name="padding" type="range" min="0" max="30" value="12"/><output data-p>12px</output></label><label>Margin-bottom de la primera caja<input name="margin" type="range" min="0" max="60" value="20"/><output data-m>20px</output></label></div>
+          <div class="espacio-demo"><div data-first>Primera caja</div><div data-second>Segunda caja</div></div>
+          <pre><code data-spacing-code></code></pre><button type="reset">Restaurar</button>
+        </form>
+      </div>
+      <div class="lab" data-responsive-lab>
+        <h3>15.3. Anchura adaptable y max-width</h3>
+        <p>Simula un contenedor estrecho o ancho. La caja interior tiene width: 100%, padding: 12px y border: 2px solid purple. Activa y desactiva max-width y observa el resultado.</p>
+        <form><div class="controles"><label>Anchura del contenedor<input type="range" name="width" min="180" max="650" value="420"/><output data-container-value>420px</output></label><label class="casilla"><input type="checkbox" name="limit" checked/> Aplicar max-width: 300px</label><label>Modelo<select name="sizing"><option value="border-box">border-box</option><option value="content-box">content-box</option></select></label></div>
+          <div class="escenario" tabindex="0" aria-label="Contenedor de anchura variable"><div class="contenedor-variable" data-container><div class="caja-variable" data-inner>Contenido de la caja</div></div></div>
+          <p data-responsive-result aria-live="polite"></p><pre><code data-responsive-code></code></pre><button type="reset">Restaurar</button>
+        </form>
+      </div>
+      <div class="lab" data-border-lab>
+        <h3>15.4. Diseña un borde</h3>
+        <form><div class="controles"><label>Grosor<input name="width" type="range" min="0" max="12" value="3"/></label><label>Estilo<select name="style">{['solid','dashed','dotted','double','none'].map(v => <option value={v}>{v}</option>)}</select></label><label>Color<input name="color" type="color" value="#6d3fa9"/></label><label>Radio<input name="radius" type="range" min="0" max="50" value="12"/></label></div><div class="borde-lab" data-border>Mi caja</div><pre><code data-border-code></code></pre><button type="reset">Restaurar</button></form>
+      </div>
+      <h3>15.5. Comprueba el modelo de caja en el navegador</h3>
+      <ol><li>Haz clic derecho sobre una caja de tu propia página y selecciona Inspeccionar.</li><li>Busca el diagrama del modelo de caja en Estilos o Calculado (la ubicación depende del navegador).</li><li>Identifica contenido, padding, border y margin.</li><li>Cambia temporalmente un valor en el inspector y observa sus dimensiones.</li><li>Reproduce el cambio en tu archivo CSS para conservarlo.</li></ol>
+      </details>
+    </section>
+
+    <section id="errores">
+      <details class="apartado-desplegable" open>
+      <summary><h2>16. Errores habituales</h2></summary>
+      <div class="tabla-scroll"><table><thead><tr><th>Problema</th><th>Qué revisar</th></tr></thead><tbody>
+        {[
+          ['El texto está pegado al borde.', 'Añade padding, no margin.'],
+          ['Las cajas están demasiado juntas.', 'Revisa margin y el posible colapso vertical.'],
+          ['La caja mide más de lo previsto.', 'Comprueba box-sizing, padding, border y los límites de tamaño.'],
+          ['El borde no aparece.', 'Comprueba que border-style sea visible, por ejemplo solid.'],
+          ['El texto sobresale de la caja.', 'Revisa height fija y el comportamiento de overflow.'],
+          ['La caja sobresale del contenedor.', 'Revisa width, min-width, padding y box-sizing.'],
+          ['El texto está centrado pero la caja no.', 'Usa una anchura menor que el contenedor y márgenes horizontales auto.'],
+          ['Los espacios no cambian.', 'Comprueba que no has olvidado las unidades y que el selector coincide.']
+        ].map(([a,b]) => <tr><td>{a}</td><td>{b}</td></tr>)}
+      </tbody></table></div>
+      <h3>Corrige estas declaraciones</h3>
+      <Practice><pre><code>{`.caja {
+    width: 200;
+    padding: -10px;
+    border: 2px purple;
+    margin: 10px, 20px;
+}`}</code></pre><details><summary>Solución explicada</summary><pre><code>{`.caja {
+    width: 200px;
+    padding: 10px;
+    border: 2px solid purple;
+    margin: 10px 20px;
+}`}</code></pre><p>Faltaba la unidad de width; padding no admite negativos; el borde necesitaba un estilo visible y los valores de margin se separan con espacios, no con comas.</p></details></Practice>
+      </details>
+    </section>
+
+    <section id="resumen">
+      <details class="apartado-desplegable" open>
+      <summary><h2>17. Resumen de consulta</h2></summary>
+      <InfoGraphic src="/images/resumen2.png" alt="Resumen visual del modelo de caja, medidas, bordes, espaciado, alineación y box-sizing" caption="Guía de consulta del modelo de caja" />
+      <div class="tabla-scroll"><table><thead><tr><th>Propiedad</th><th>Función</th><th>Ejemplo</th></tr></thead><tbody>{propiedades.map(([p,f,e]) => <tr><td><code>{p}</code></td><td>{f}</td><td><code>{e}</code></td></tr>)}</tbody></table></div>
+      <aside class="nota"><strong>Qué debes dominar antes de continuar:</strong> distinguir el espacio interior del exterior, escribir valores abreviados, calcular anchuras, utilizar border-box y aplicar width junto con max-width.</aside>
+      </details>
+    </section>
+
+    <section id="practica">
+      <details class="apartado-desplegable" open>
+      <summary><h2>18. Práctica final: diseña una ficha informativa</h2></summary>
+      <p>Vas a crear dos fichas reutilizando una misma clase. Utilizarás los selectores del Tema 2, los colores y textos del Tema 4 y las propiedades de caja de este tema. No necesitas Flexbox ni Grid.</p>
+      <h3>Paso 1. Crea los archivos</h3><pre><code>{`fichas-curso/\n├── index.html\n└── estilos.css`}</code></pre>
+      <h3>Paso 2. Copia el HTML inicial</h3><pre><code>{htmlPractica}</code></pre>
+      <h3>Paso 3. Escribe la hoja de estilos</h3>
+      <ol><li>Aplica box-sizing: border-box a todos los elementos.</li><li>Establece Arial, texto oscuro, fondo #FCFAFD y margen general de 16px en body.</li><li>Las fichas tendrán width: 100%, max-width: 480px, fondo blanco y padding: 24px.</li><li>Añade borde sólido de 2px de color #6D3FA9 y radio de 12px.</li><li>Centra horizontalmente las fichas y aplica un margen vertical de 20px.</li><li>Los títulos serán morados y no tendrán margen superior.</li><li>El aviso tendrá relleno vertical de 10px y horizontal de 16px, borde izquierdo de 4px verde, fondo #E9F6EF y texto #17684F.</li><li>Los enlaces de las fichas serán morados.</li></ol>
+      <h3>Resultado visual esperado</h3><div class="resultado"><iframe class="practica-preview" title="Dos fichas de curso con estilos" sandbox="" srcdoc={htmlPractica.replace('<link rel="stylesheet" href="estilos.css">', `<style>${cssPractica}</style>`)}></iframe></div>
+      <details><summary>Consultar solución completa</summary><p class="nombre-archivo">estilos.css</p><pre><code>{cssPractica}</code></pre></details>
+      <Practice><p>Reduce la ventana del navegador. Comprueba que las fichas se adaptan al espacio disponible. Después añade un tercer bloque con class="ficha", modifica su contenido y observa cómo reutiliza las mismas reglas. Prueba a aumentar el padding y comparar content-box con border-box.</p></Practice>
+      </details>
+    </section>
+
+    <section id="quiz">
+      <details class="apartado-desplegable" open>
+      <summary><h2>19. Comprueba lo que has aprendido</h2></summary>
+      <p>Responde las 20 preguntas. No hay ninguna opción seleccionada inicialmente. Al corregir, podrás consultar la explicación de cada respuesta.</p>
+      <form data-quiz>
+        <label>Preguntas respondidas <progress max={preguntas.length} value="0" data-progress></progress><span data-progress-text>0 de {preguntas.length}</span></label>
+        {preguntas.map(([q, opciones, correcta, explicacion], i) => <fieldset data-question data-correct={correcta} data-explanation={explicacion}><legend>{i+1}. {q}</legend>{opciones.map((opcion,j) => <label class="opcion"><input type="radio" name={`caja-q${i}`} value={j}/><span>{String.fromCharCode(65+j)}. {opcion}</span></label>)}<p data-feedback hidden></p></fieldset>)}
+        <div class="buttons"><button type="submit">Corregir autoevaluación</button><button type="reset">Volver a empezar</button></div><p data-quiz-result role="status" aria-live="polite"></p>
+      </form>
+      <aside class="nota"><strong>Antes de continuar.</strong> Ya sabes controlar el tamaño y la separación de las cajas. En el siguiente tema aprenderás cómo se comportan los elementos de bloque y en línea y cómo se distribuyen en el flujo normal.</aside>
+      </details>
+    </section>
+    <TopicNav previous={{href:'/colores-texto/',label:'Tema 4: Colores, fondos y texto'}} next={{href:'/visualizacion/',label:'Tema 6: Flujo normal y visualización'}} />
+  </div>
+</Base>
+
+<script is:inline>
+(() => {
+  // Inicialización local: no utiliza variables globales con nombres de controles.
+  const root = document.querySelector('.tema-caja');
+  if (!root || root.dataset.initialized) return;
+  root.dataset.initialized = 'true';
+  const px = n => `${Math.round(n * 100) / 100}px`;
+  const setup = (selector, fn) => {
+    const lab = root.querySelector(selector);
+    if (!lab) return;
+    const form = lab.querySelector('form');
+    const update = () => fn(lab, form.elements);
+    form.addEventListener('input', update);
+    form.addEventListener('reset', () => setTimeout(update, 0));
+    const apartado = lab.closest('.apartado-desplegable');
+    apartado?.addEventListener('toggle', () => {
+      if (apartado.open) update();
+    });
+    update();
+  };
+  const sides = root.querySelector('[data-sides]');
+  if (sides) {
+    const choice = sides.querySelector('[data-side-choice]');
+    const box = sides.querySelector('[data-side-box]');
+    const update = () => {
+      box.style.padding = choice.value;
+      const style = getComputedStyle(box);
+      sides.querySelector('[data-side-code]').textContent = `.caja {\n    padding: ${choice.value};\n}`;
+      sides.querySelector('[data-side-description]').textContent = `Arriba: ${style.paddingTop}; derecha: ${style.paddingRight}; abajo: ${style.paddingBottom}; izquierda: ${style.paddingLeft}.`;
+    };
+    choice.addEventListener('change', update); update();
+  }
+  setup('[data-box-lab]', (lab, controls) => {
+    const n = name => Number(controls.namedItem(name).value);
+    const w=n('width'), h=n('height'), p=n('padding'), b=n('border'), m=n('margin');
+    const sizing=controls.namedItem('sizing').value;
+    const box=lab.querySelector('[data-box]');
+    Object.assign(box.style, {width:px(w), height:px(h), padding:px(p), borderWidth:px(b), margin:px(m), boxSizing:sizing});
+    const rect=box.getBoundingClientRect();
+    const cw=Math.max(0,rect.width-2*p-2*b), ch=Math.max(0,rect.height-2*p-2*b);
+    const measures={cw,ch,bw:rect.width,bh:rect.height,mw:rect.width+2*m,mh:rect.height+2*m};
+    Object.entries(measures).forEach(([key,value]) => lab.querySelector(`[data-measure="${key}"]`).textContent=px(value));
+    ['width','height','padding','border','margin'].forEach(key => lab.querySelector(`[data-value="${key}"]`).textContent=px(n(key)));
+    lab.querySelector('[data-formula]').textContent = sizing==='content-box' ? `Anchura de borde: ${w} + 2 × ${p} + 2 × ${b} = ${px(rect.width)}.` : `Anchura de contenido: máximo entre 0 y (${w} − 2 × ${p} − 2 × ${b}) = ${px(cw)}. Anchura de borde: ${px(rect.width)}.`;
+    lab.querySelector('[data-box-code]').textContent=`.caja {\n    box-sizing: ${sizing};\n    width: ${w}px;\n    height: ${h}px;\n    padding: ${p}px;\n    border: ${b}px solid #6D3FA9;\n    margin: ${m}px;\n}`;
+    lab.querySelector('[data-status]').textContent='';
+  });
+  const copy = root.querySelector('[data-copy-box]');
+  if(copy) copy.addEventListener('click', async () => {
+    const status=root.querySelector('[data-box-lab] [data-status]');
+    try { await navigator.clipboard.writeText(root.querySelector('[data-box-code]').textContent); status.textContent='CSS copiado.'; }
+    catch { status.textContent='Selecciona el código y cópialo manualmente.'; }
+  });
+  setup('[data-spacing-lab]', (lab, controls) => {
+    const p=controls.namedItem('padding').value, m=controls.namedItem('margin').value;
+    const first=lab.querySelector('[data-first]'), second=lab.querySelector('[data-second]');
+    first.style.padding=second.style.padding=`${p}px`; first.style.marginBottom=`${m}px`;
+    lab.querySelector('[data-p]').textContent=`${p}px`; lab.querySelector('[data-m]').textContent=`${m}px`;
+    lab.querySelector('[data-spacing-code]').textContent=`.caja {\n    padding: ${p}px;\n    border: 2px solid purple;\n    margin: 0;\n}\n.primera {\n    margin-bottom: ${m}px;\n}`;
+  });
+  setup('[data-responsive-lab]', (lab, controls) => {
+    const w=Number(controls.namedItem('width').value), limit=controls.namedItem('limit').checked, sizing=controls.namedItem('sizing').value;
+    const container=lab.querySelector('[data-container]'), inner=lab.querySelector('[data-inner]');
+    container.style.width=px(w); inner.style.maxWidth=limit?'300px':'none'; inner.style.boxSizing=sizing;
+    const actual=inner.getBoundingClientRect().width;
+    lab.querySelector('[data-container-value]').textContent=px(w);
+    lab.querySelector('[data-responsive-result]').textContent=`Contenedor: ${px(w)}. Caja hasta el borde: ${px(actual)}. ${actual>w?'La caja sobresale del contenedor.':'La caja cabe en el contenedor.'}`;
+    lab.querySelector('[data-responsive-code]').textContent=`.contenedor { width: ${w}px; }\n.caja {\n    width: 100%;\n    max-width: ${limit?'300px':'none'};\n    padding: 12px;\n    border: 2px solid purple;\n    box-sizing: ${sizing};\n}`;
+  });
+  setup('[data-border-lab]', (lab, controls) => {
+    const w=controls.namedItem('width').value, s=controls.namedItem('style').value, c=controls.namedItem('color').value, r=controls.namedItem('radius').value;
+    const box=lab.querySelector('[data-border]'); box.style.border=`${w}px ${s} ${c}`; box.style.borderRadius=`${r}px`;
+    lab.querySelector('[data-border-code]').textContent=`.caja {\n    border: ${w}px ${s} ${c};\n    border-radius: ${r}px;\n}`;
+  });
+  const quiz=root.querySelector('[data-quiz]');
+  if(quiz){
+    const fields=[...quiz.querySelectorAll('[data-question]')], result=quiz.querySelector('[data-quiz-result]');
+    function clear(){ fields.forEach(f=>{f.classList.remove('correct','wrong'); f.querySelectorAll('.opcion').forEach(l=>l.classList.remove('correct-answer','wrong-answer')); const p=f.querySelector('[data-feedback]');p.hidden=true;p.textContent='';});result.textContent=''; }
+    function progress(){const n=fields.filter(f=>f.querySelector('input:checked')).length;quiz.querySelector('[data-progress]').value=n;quiz.querySelector('[data-progress-text]').textContent=`${n} de ${fields.length}`;}
+    quiz.addEventListener('change',()=>{clear();progress();});
+    quiz.addEventListener('reset',()=>{clear();setTimeout(progress,0);});
+    quiz.addEventListener('submit',e=>{e.preventDefault();clear();const missing=fields.find(f=>!f.querySelector('input:checked'));if(missing){result.textContent='Responde todas las preguntas antes de corregir.';missing.querySelector('input').focus();return;}let score=0;fields.forEach(f=>{const correct=Number(f.dataset.correct), selected=Number(f.querySelector('input:checked').value), ok=selected===correct;if(ok)score++;f.classList.add(ok?'correct':'wrong');f.querySelectorAll('input').forEach(i=>{if(Number(i.value)===correct)i.closest('label').classList.add('correct-answer');else if(i.checked)i.closest('label').classList.add('wrong-answer');});const p=f.querySelector('[data-feedback]');p.hidden=false;p.textContent=`${ok?'Correcto.':'Incorrecto.'} Respuesta ${String.fromCharCode(65+correct)}. ${f.dataset.explanation}`;});result.textContent=`Resultado: ${score} de ${fields.length} (${Math.round(score/fields.length*100)}%).`;});
+    progress();
+  }
+})();
+</script>
+
+<style>
+  .tema-caja { --morado:#6D3FA9; --rosa:#F9DFED; --verde:#CDEADB; --tinta:#272332; min-width:0; }
+  .tema-caja section[id] { margin-top:3rem; scroll-margin-top:5rem; }
+  .tema-caja section[id]:has(> .apartado-desplegable) { margin-top:.75rem; scroll-margin-top:1rem; }
+  .tema-caja section[id]>h2 { border-bottom:1px solid #dfd5eb; padding-bottom:.6rem; }
+  .tema-caja h3 { margin-top:1.8rem; }
+  .indice { background:#fcfafd; border-left:4px solid var(--morado); padding:1rem 1.4rem; margin:2rem 0; color:var(--tinta); }
+  .indice h2 { margin-top:0; font-size:1.15rem; }
+  .indice ol { columns:2; column-gap:2rem; }
+  .indice li { margin:.4rem 0; break-inside:avoid; }
+  .indice a { color:var(--morado); text-underline-offset:3px; }
+  .tema-caja pre { max-width:100%; overflow:auto; }
+  .comparacion { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.3rem 0; }
+  .comparacion figure { min-width:0; margin:0; border:1px solid #dfd5eb; background:white; color:var(--tinta); }
+  .comparacion figcaption { padding:.7rem; background:#f2ebfa; color:var(--morado); font-size:.9rem; overflow-wrap:anywhere; }
+  .comparacion pre { margin:.65rem; }
+  .comparacion iframe,.resultado iframe { width:100%; height:205px; display:block; border:0; background:white; }
+  .resultado { border:1px solid #bbdccc; margin:1rem 0; padding:.75rem; background:white; color:var(--tinta); }
+  .resultado iframe.practica-preview { height:560px; }
+  .pie { padding:.5rem .75rem; font-size:.85rem; }
+  .definiciones dt { font-weight:700; color:var(--morado); margin-top:1rem; }
+  .definiciones dd { margin-left:0; margin-top:.35rem; }
+  .nota { background:#f2ebfa; border-left:4px solid var(--morado); padding:1rem 1.2rem; margin:1.3rem 0; color:var(--tinta); }
+  .anatomia { background:#fcfafd; border:1px solid #dfd5eb; padding:1.2rem; color:var(--tinta); }
+  .rosa { color:#93345f; }.verde { color:#17684f; }.morado { color:var(--morado); }
+  .muestra-borde,.muestra-radio,.muestra-sombra { box-sizing:border-box; background:#e9f6ef; color:var(--tinta); padding:1rem; margin:1.2rem; text-align:center; }
+  .muestra-radio { width:100px; height:100px; max-width:100%; border:2px solid var(--morado); padding:35px 0 0; }
+  .muestra-sombra { margin:1.4rem; }
+  .tabla-scroll { overflow-x:auto; max-width:100%; }
+  .ampliacion,.nombre-archivo { color:var(--morado); font-weight:600; font-size:.85rem; }
+  .lab { border:1px solid #c9b8de; border-top:4px solid var(--morado); background:#fcfafd; color:var(--tinta); padding:1.2rem; margin:1.8rem 0; }
+  .lab>h3:first-child { margin-top:0; color:var(--morado); }
+  .controles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1rem 0; }
+  .controles label { display:flex; flex-direction:column; gap:.4rem; font-size:.9rem; min-width:0; }
+  .controles label.casilla { flex-direction:row; align-items:center; }
+  .controles input[type=range] { width:100%; accent-color:var(--morado); }
+  .controles output { color:var(--morado); font-weight:600; }
+  .lab select { max-width:100%; padding:.45rem; background:white; color:var(--tinta); border:1px solid #b9a8d1; font:inherit; }
+  .buttons { display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1rem; }
+  .escenario { overflow:auto; max-width:100%; background:#fff; border:1px solid #dfd5eb; padding:12px; margin:1rem 0; }
+  .area-margen { display:inline-block; background:var(--rosa); vertical-align:top; outline:1px dashed #93345f; }
+  .caja-medida { display:block; min-width:0; max-width:none; min-height:0; max-height:none; border-style:solid; border-color:var(--morado); background:var(--verde); overflow:hidden; }
+  .area-contenido { box-sizing:border-box; width:100%; height:100%; background:white; color:var(--tinta); font:14px/1.3 Arial,sans-serif; overflow:hidden; margin:0; padding:0; border:0; }
+  .side-demo { display:inline-block; box-sizing:content-box; margin:1rem; border:3px solid var(--morado); background:var(--verde); }
+  .side-demo>div { background:white; padding:0; border:0; }
+  .espacio-demo { background:var(--rosa); padding:12px; margin:1rem 0; }
+  .espacio-demo>div { margin:0; background:var(--verde); border:2px solid purple; color:var(--tinta); }
+  .contenedor-variable { box-sizing:content-box; max-width:none; background:var(--rosa); outline:1px dashed #93345f; }
+  .caja-variable { width:100%; padding:12px; border:2px solid purple; background:var(--verde); max-width:none; min-width:0; color:var(--tinta); }
+  .borde-lab { padding:1rem; margin:1rem 0; background:var(--verde); }
+  .tema-caja details { margin:1rem 0; padding:.8rem 1rem; border:1px solid #bbdccc; background:#f5faf7; color:var(--tinta); }
+  .tema-caja summary { cursor:pointer; font-weight:600; color:#17684f; }
+  .tema-caja details[open] summary { margin-bottom:.8rem; }
+  [data-quiz] fieldset { min-width:0; border:1px solid #dfd5eb; margin:1.2rem 0; padding:1rem; }
+  [data-quiz] legend { font-weight:600; }
+  .opcion { display:flex; align-items:flex-start; gap:.6rem; padding:.65rem; cursor:pointer; }
+  .opcion input { margin-top:.3rem; accent-color:var(--morado); flex-shrink:0; }
+  .correct-answer { background:#e9f6ef; color:#17684f; }
+  .wrong-answer { background:#fceaf3; color:#93345f; }
+  [data-quiz] fieldset.correct { border-color:#24856a; }
+  [data-quiz] fieldset.wrong { border-color:#b83c79; }
+  [data-feedback]:not([hidden]) { background:#f2ebfa; padding:.8rem; color:var(--tinta); }
+  [data-progress] { display:block; width:100%; accent-color:var(--morado); }
+  [data-quiz-result]:not(:empty) { background:#f2ebfa; border-left:4px solid var(--morado); padding:1rem; color:var(--morado); font-weight:700; }
+  .tema-caja :is(a,button,input,select,summary,[tabindex]):focus-visible { outline:2px solid var(--morado); outline-offset:3px; }
+  @media(max-width:650px){.comparacion,.controles{grid-template-columns:1fr}.indice ol{columns:1}.lab{padding:.8rem}.tema-caja section[id]{scroll-margin-top:2rem}.resultado iframe.practica-preview{height:680px}}
+</style>

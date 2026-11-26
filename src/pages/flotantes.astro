@@ -1,0 +1,421 @@
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+const svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\"><rect width=\"160\" height=\"120\" fill=\"#F2EBFA\"/><circle cx=\"125\" cy=\"26\" r=\"13\" fill=\"#D94F91\"/><path d=\"M0 120V85L48 30 115 120Z\" fill=\"#6D3FA9\"/><path d=\"M65 120L120 57 160 100V120Z\" fill=\"#24856A\"/></svg>";
+const imagen = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+const preview = (html: string, css = "") => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:16px;font:16px/1.5 Arial,sans-serif;color:#272332;background:white} ${css}</style></head><body>${html.replaceAll("imagen.svg", imagen)}</body></html>`;
+const comparacionHTML = `<article class="noticia">
+    <img class="foto" src="imagen.svg" alt="Paisaje ilustrado">
+    <p>Un artículo puede combinar texto e imágenes para presentar sus ideas. Al cambiar la anchura de la ventana, observa cómo se distribuyen las líneas y qué sucede cuando el texto supera la altura de la imagen. Esta comparación permite elegir la técnica según el resultado que necesitamos.</p>
+</article>`;
+const comparacionFloat = `.noticia { display: flow-root; }
+.foto {
+    float: left;
+    width: 130px;
+    margin: 0 15px 10px 0;
+}`;
+const comparacionFlex = `.noticia {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+.foto { width: 130px; max-width: 35%; height: auto; }`;
+const temas = ["Recordatorio del flujo normal", "Qué es float y para qué sirve", "Float: left", "Float: right y float: none", "Varias cajas flotantes", "Clear: interrumpir el rodeo", "El problema de la altura del contenedor", "Contener flotantes con display: flow-root", "Clearfix y overflow: soluciones tradicionales", "Float y el modelo de caja", "Maquetación tradicional con float", "Float frente a position y display", "Buenas prácticas y errores habituales", "Resumen de propiedades", "Práctica final: revista digital", "Autoevaluación"];
+const finalHTML = "<!doctype html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Revista de desarrollo web</title>\n    <link rel=\"stylesheet\" href=\"estilos.css\">\n</head>\n<body>\n    <header><h1>Revista de desarrollo web</h1></header>\n    <main>\n        <article class=\"noticia\">\n            <h2>Aprender HTML</h2>\n            <img class=\"izquierda\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n            <p>HTML permite organizar el contenido de una página web. Aprender su estructura es el primer paso para crear documentos accesibles y fáciles de mantener.</p>\n            <p>Practica con encabezados, enlaces y listas.</p>\n            <h3 class=\"siguiente\">Actividad recomendada</h3>\n            <p>Crea un documento con contenido semántico.</p>\n        </article>\n        <article class=\"noticia\">\n            <h2>Aprender CSS</h2>\n            <img class=\"derecha\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n            <p>CSS permite modificar colores, fuentes, espacios y la distribución de los elementos. Practica colocando una imagen junto al texto.</p>\n        </article>\n    </main>\n    <footer>Escuela web</footer>\n</body>\n</html>";
+const finalCSS = "* { box-sizing: border-box; }\nbody { margin: 0; font: 16px/1.6 Arial, sans-serif; color: #272332; background: #FCFAFD; }\nheader { padding: 20px; background: #6D3FA9; color: white; text-align: center; }\nmain { max-width: 850px; margin: 20px auto; padding: 12px; }\n.noticia { display: flow-root; padding: 16px; margin-bottom: 18px; border: 1px solid #6D3FA9; background: white; }\nh2 { color: #6D3FA9; }\n.noticia img { width: 130px; max-width: 45%; height: auto; }\n.izquierda { float: left; margin: 0 16px 10px 0; }\n.derecha { float: right; margin: 0 0 10px 16px; }\n.siguiente { clear: both; }\nfooter { padding: 15px; text-align: center; background: #E9F6EF; color: #17684F; }";
+const preguntas = [
+  [
+    "¿Para qué es especialmente útil float?",
+    [
+      "Cifrar datos",
+      "Rodear una imagen con texto",
+      "Cambiar la fuente",
+      "Crear animaciones"
+    ],
+    1,
+    "Float permite que las líneas rodeen una caja flotante."
+  ],
+  [
+    "¿Cuál es el valor inicial de float?",
+    [
+      "left",
+      "right",
+      "both",
+      "none"
+    ],
+    3,
+    "None desactiva el flotado."
+  ],
+  [
+    "¿Qué declaración sitúa una caja flotante a la izquierda?",
+    [
+      "float: left",
+      "clear: left",
+      "position: left",
+      "display: left"
+    ],
+    0,
+    "Float controla el lado."
+  ],
+  [
+    "¿Qué propiedad separa una imagen flotante del texto?",
+    [
+      "margin",
+      "color",
+      "font-weight",
+      "z-index"
+    ],
+    0,
+    "El margen crea separación exterior."
+  ],
+  [
+    "¿Qué ocurre con las líneas junto a un flotante?",
+    [
+      "Desaparecen",
+      "Se vuelven absolutas",
+      "Reducen su espacio disponible para rodearlo",
+      "Siempre ocupan toda la anchura"
+    ],
+    2,
+    "Las líneas se ajustan al espacio disponible."
+  ],
+  [
+    "¿Qué propiedad evita flotantes anteriores?",
+    [
+      "position",
+      "clear",
+      "padding",
+      "display"
+    ],
+    1,
+    "Clear desplaza la caja si es necesario."
+  ],
+  [
+    "¿Qué valor de clear evita ambos lados?",
+    [
+      "none",
+      "left",
+      "both",
+      "right"
+    ],
+    2,
+    "Both considera ambos lados."
+  ],
+  [
+    "¿Qué declaración contiene flotantes en un padre de bloque?",
+    [
+      "color: inherit",
+      "float: none",
+      "position: static",
+      "display: flow-root"
+    ],
+    3,
+    "Flow-root establece un BFC."
+  ],
+  [
+    "¿Qué puede pasar si todos los hijos flotan?",
+    [
+      "El padre siempre mide 100px",
+      "Los hijos desaparecen",
+      "El padre se vuelve fijo",
+      "La altura de contenido del padre puede ser cero"
+    ],
+    3,
+    "Un bloque ordinario puede no incluir sus flotantes."
+  ],
+  [
+    "¿Qué técnica tradicional usa un pseudoelemento final?",
+    [
+      "Flexbox",
+      "Grid",
+      "Clearfix",
+      "Sticky"
+    ],
+    2,
+    "Clearfix usa una caja generada con clear."
+  ],
+  [
+    "¿Qué inconveniente puede tener overflow: hidden?",
+    [
+      "Aumentar siempre el ancho",
+      "Recortar contenido o sombras",
+      "Eliminar el HTML",
+      "Cambiar el idioma"
+    ],
+    1,
+    "Hidden recorta el desbordamiento."
+  ],
+  [
+    "¿Qué incluye border-box en el ancho declarado?",
+    [
+      "Borde y relleno",
+      "Margen exterior",
+      "Solo texto",
+      "Todos los hermanos"
+    ],
+    0,
+    "El margen queda fuera."
+  ],
+  [
+    "Dos flotantes de 50% con margen derecho de 2% cada uno, ¿caben necesariamente juntos?",
+    [
+      "No, su anchura exterior puede superar el 100%",
+      "Sí siempre",
+      "Sí si son div",
+      "Sí si son imágenes"
+    ],
+    0,
+    "Los márgenes se añaden a la anchura."
+  ],
+  [
+    "¿Qué sucede si un flotante no cabe junto al anterior?",
+    [
+      "Se borra",
+      "Puede bajar hasta encontrar espacio",
+      "Cambia a fixed",
+      "Pierde su borde"
+    ],
+    1,
+    "La colocación depende del espacio disponible."
+  ],
+  [
+    "¿Qué declaración desactiva el flotado del propio elemento?",
+    [
+      "clear: both",
+      "position: relative",
+      "overflow: auto",
+      "float: none"
+    ],
+    3,
+    "Float none restaura el comportamiento no flotante."
+  ],
+  [
+    "¿Qué diferencia a float de position: absolute?",
+    [
+      "Ambos rodean texto igual",
+      "Absolute siempre hereda color",
+      "Float permite rodeo de líneas",
+      "Float no admite dimensiones"
+    ],
+    2,
+    "Absolute no provoca rodeo de texto."
+  ],
+  [
+    "¿Qué margen conviene en una imagen flotante a la derecha?",
+    [
+      "Solo margin-top",
+      "Ninguno siempre",
+      "Margin-left para separar el texto",
+      "Solo padding-right"
+    ],
+    2,
+    "El texto queda a la izquierda."
+  ],
+  [
+    "¿Qué técnica conviene para nuevas maquetaciones complejas?",
+    [
+      "Float obligatorio",
+      "Clear en todos los elementos",
+      "Alturas fijas",
+      "Flexbox o Grid según el diseño"
+    ],
+    3,
+    "Son sistemas diseñados para maquetación."
+  ],
+  [
+    "¿Qué debe conservar una imagen informativa?",
+    [
+      "Texto alternativo adecuado",
+      "Un ID obligatorio",
+      "Float obligatorio",
+      "Un borde negro"
+    ],
+    0,
+    "El texto alternativo proporciona información equivalente."
+  ],
+  [
+    "¿Dónde se aplica clear para que un título quede debajo de un flotante?",
+    [
+      "En body siempre",
+      "En el título que debe evitarlo",
+      "En la imagen obligatoriamente",
+      "En la hoja HTML mediante un atributo clear"
+    ],
+    1,
+    "Clear se aplica a la caja que debe quedar debajo."
+  ]
+];
+---
+<Base title="Tema 10 · Elementos flotantes">
+<div class="tema-flotantes">
+<p class="tag">Tema 10</p><h1>Elementos flotantes: float y clear</h1>
+<p class="lead">Aprende a rodear imágenes con texto, controlar los flotantes y reconocer las técnicas tradicionales de maquetación.</p>
+<Objetivos items={['Comprender cómo float modifica el flujo normal.','Aplicar float: left, right y none.','Utilizar clear para evitar flotantes anteriores.','Contener flotantes mediante flow-root y reconocer clearfix.','Diferenciar float de las técnicas modernas de maquetación.']} />
+<nav class="indice" aria-label="Índice de elementos flotantes"><h2>En este tema</h2><ol>{temas.map((t,i)=><li><a href={`#float-${i+1}`}>{t}</a></li>)}</ol></nav>
+<div class="acciones"><button type="button" data-open-all>Desplegar todos los apartados</button><button type="button" data-close-all>Contraer todos</button></div>
+<p class="ayuda">Abre el apartado que quieras estudiar. El índice abre automáticamente su contenido.</p>
+<section id="float-1"><details class="apartado-desplegable" open><summary><h2>1. Recordatorio del flujo normal</h2></summary><div class="contenido">
+<p>Antes de estudiar float, recuerda que un párrafo genera normalmente una caja de bloque y una imagen participa en el flujo en línea. Si colocamos una imagen en su propio párrafo, el siguiente párrafo aparece debajo.</p><p>El objetivo de un flotante es distinto: queremos que una caja se sitúe hacia un lado y que el contenido en línea que viene después pueda rodearla.</p><p class="nombre-archivo">HTML</p><pre><code>{"<p><img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\"></p>\n<p>CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.</p>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".foto { width: 130px; height: auto; }"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:310px" srcdoc={preview("<p><img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\"></p>\n<p>CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.</p>",".foto { width: 130px; height: auto; }")}></iframe><aside class="nota">Float no es un valor de position ni de display. Es una propiedad independiente. No confundas rodear una imagen con crear una estructura de columnas.</aside>
+</div></details></section>
+<section id="float-2"><details class="apartado-desplegable"><summary><h2>2. Qué es float y para qué sirve</h2></summary><div class="contenido">
+<InfoGraphic src="/images/float.png" alt="Guía visual de float: valores, texto alrededor de imágenes, clear y contención de flotantes" caption="Float: texto alrededor de elementos y contención" />
+<p><strong>Cómo interpretar la infografía:</strong> las columnas y tarjetas creadas con <code>float</code> son técnicas tradicionales, no la opción habitual para maquetar una web nueva. Para contener flotantes en ejemplos sencillos preferiremos <code>display: flow-root</code>; <code>clear</code> aplicado a un elemento posterior evita el flotante, pero no siempre resuelve por sí solo la altura del padre. Veremos la diferencia en los apartados 6 a 9.</p>
+<p><code>float</code> sigue siendo una propiedad válida de CSS: no está obsoleta ni eliminada. Su uso más característico es permitir que el texto rodee una imagen u otra caja. Para distribuir los componentes de una página, Flexbox y Grid suelen ofrecer controles más directos y adaptables.</p>
+<p>La propiedad <code>float</code> desplaza una caja hacia un lado de su contenedor. La caja deja de participar en el flujo normal de bloques, pero las líneas de texto que la encuentran reducen su anchura para rodearla. Esta es la diferencia esencial respecto a position: absolute: un elemento absoluto no provoca ese rodeo del texto.</p><table><thead><tr><th>Valor</th><th>Comportamiento</th></tr></thead><tbody><tr><td>none</td><td>No flota (valor inicial).</td></tr><tr><td>left</td><td>Flota hacia la izquierda.</td></tr><tr><td>right</td><td>Flota hacia la derecha.</td></tr><tr><td>inline-start / inline-end</td><td>Valores lógicos según la dirección de escritura; ampliación.</td></tr></tbody></table><p>La caja se desplaza hasta encontrar el límite del contenedor u otro flotante que condiciona su ubicación. Si no cabe, puede bajar hasta encontrar espacio.</p>
+</div></details></section>
+<section id="float-3"><details class="apartado-desplegable"><summary><h2>3. Float: left</h2></summary><div class="contenido">
+<p>Coloca la imagen antes del texto en el HTML. Con float: left la imagen se sitúa a la izquierda y las líneas del párrafo la rodean por la derecha. El margen derecho evita que las letras queden pegadas a la imagen.</p><p class="nombre-archivo">HTML</p><pre><code>{"<img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n<p>CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.</p>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".foto {\n    float: left;\n    width: 130px;\n    height: auto;\n    margin: 0 16px 10px 0;\n}"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:290px" srcdoc={preview("<img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n<p>CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.</p>",".foto {\n    float: left;\n    width: 130px;\n    height: auto;\n    margin: 0 16px 10px 0;\n}")}></iframe><p>Observa que no hemos reducido el ancho del párrafo: son sus líneas las que se ajustan alrededor del flotante.</p><Practice><p>Cambia el margen derecho a 25px y observa la separación. Después devuelve el margen a 16px.</p><details><summary>Consultar solución</summary><pre><code>{".foto { float: left; width: 130px; margin: 0 25px 10px 0; }"}</code></pre></details></Practice>
+</div></details></section>
+<section id="float-4"><details class="apartado-desplegable"><summary><h2>4. Float: right y float: none</h2></summary><div class="contenido">
+<p>Con right, la imagen se coloca hacia la derecha y el texto la rodea por la izquierda. Ahora interesa separar el texto con margin-left. Con none recuperamos el comportamiento no flotante.</p><p class="nombre-archivo">HTML</p><pre><code>{"<img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n<p>CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.</p>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".foto {\n    float: right;\n    width: 130px;\n    height: auto;\n    margin: 0 0 10px 16px;\n}"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:290px" srcdoc={preview("<img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n<p>CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.</p>",".foto {\n    float: right;\n    width: 130px;\n    height: auto;\n    margin: 0 0 10px 16px;\n}")}></iframe><div class="lab" data-lab="lado"><h3>Laboratorio 1. Rodear imágenes con texto</h3><p>Cambia el lado, la anchura y el margen. Observa cómo cambia la distribución de las líneas.</p><label>float <select name="lado"><option value="left">left</option><option value="right">right</option><option value="none">none</option></select></label><label>Anchura (px) <input type="range" name="ancho" min="70" max="180" value="130"></label><label>Separación (px) <input type="range" name="margen" min="0" max="30" value="16"></label><iframe data-frame title="Laboratorio 1. Rodear imágenes con texto" sandbox="" style="height:310px"></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+</div></details></section>
+<section id="float-5"><details class="apartado-desplegable"><summary><h2>5. Varias cajas flotantes</h2></summary><div class="contenido">
+<p>Podemos hacer flotar varios elementos hacia el mismo lado. Si existe espacio suficiente, pueden quedar uno junto a otro. Si no caben, los siguientes bajan. Esto depende de su anchura exterior, incluidos márgenes, bordes y rellenos.</p><p class="nombre-archivo">HTML</p><pre><code>{"<div class=\"caja\">A</div>\n<div class=\"caja\">B</div>\n<div class=\"caja\">C</div>\n<p>Texto que rodea las cajas flotantes.</p>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".caja {\n    float: left;\n    box-sizing: border-box;\n    width: 90px;\n    padding: 15px;\n    margin: 0 8px 8px 0;\n    border: 1px solid purple;\n    background: lavender;\n}"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:200px" srcdoc={preview("<div class=\"caja\">A</div>\n<div class=\"caja\">B</div>\n<div class=\"caja\">C</div>\n<p>Texto que rodea las cajas flotantes.</p>",".caja {\n    float: left;\n    box-sizing: border-box;\n    width: 90px;\n    padding: 15px;\n    margin: 0 8px 8px 0;\n    border: 1px solid purple;\n    background: lavender;\n}")}></iframe><p>Los flotantes hacia la derecha se colocan empezando por el lado derecho. No utilices float para invertir el orden de lectura: el orden del HTML sigue siendo el mismo.</p>
+</div></details></section>
+<section id="float-6"><details class="apartado-desplegable"><summary><h2>6. Clear: interrumpir el rodeo</h2></summary><div class="contenido">
+<p>La propiedad <code>clear</code> se aplica al elemento que debe quedar debajo de los flotantes anteriores relevantes. No elimina float de la imagen. Desplaza la caja que tiene clear cuando es necesario para evitar los flotantes del lado indicado.</p><table><thead><tr><th>Valor</th><th>Función</th></tr></thead><tbody><tr><td>none</td><td>No exige separación.</td></tr><tr><td>left</td><td>Evita flotantes anteriores a la izquierda.</td></tr><tr><td>right</td><td>Evita flotantes anteriores a la derecha.</td></tr><tr><td>both</td><td>Evita flotantes anteriores de ambos lados.</td></tr></tbody></table><p class="nombre-archivo">HTML</p><pre><code>{"<img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n<p>Texto breve que rodea la imagen.</p>\n<h2 class=\"siguiente\">Siguiente apartado</h2>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".foto { float: left; width: 130px; margin-right: 16px; }\n.siguiente { clear: both; }"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:240px" srcdoc={preview("<img class=\"foto\" src=\"imagen.svg\" alt=\"Paisaje ilustrado\">\n<p>Texto breve que rodea la imagen.</p>\n<h2 class=\"siguiente\">Siguiente apartado</h2>",".foto { float: left; width: 130px; margin-right: 16px; }\n.siguiente { clear: both; }")}></iframe><div class="lab" data-lab="clear"><h3>Laboratorio 2. Experimenta con clear</h3><p>Selecciona el lado del flotante y el valor de clear del segundo encabezado.</p><label>float <select name="lado"><option value="left">left</option><option value="right">right</option></select></label><label>clear <select name="clear"><option value="none">none</option><option value="left">left</option><option value="right">right</option><option value="both">both</option></select></label><iframe data-frame title="Laboratorio 2. Experimenta con clear" sandbox="" style="height:310px"></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div><Practice><p>Coloca una imagen a la derecha y consigue que el siguiente encabezado aparezca debajo de ella.</p><details><summary>Consultar solución</summary><pre><code>{".foto { float: right; }\nh2 { clear: right; }"}</code></pre></details></Practice>
+</div></details></section>
+<section id="float-7"><details class="apartado-desplegable"><summary><h2>7. El problema de la altura del contenedor</h2></summary><div class="contenido">
+<p>Un contenedor de bloque ordinario cuya altura es automática puede no incluir la altura de sus hijos flotantes. Si todos los hijos flotan, su altura de contenido puede llegar a cero. Si hay texto normal, la caja puede crecer solo hasta la altura de ese texto.</p><p>Esto explica por qué a veces el borde del padre parece quedarse arriba mientras las imágenes sobresalen. No es un fallo del navegador.</p><p class="nombre-archivo">HTML</p><pre><code>{"<div class=\"contenedor\">\n    <div class=\"caja\">Flotante</div>\n</div>\n<p>Contenido posterior.</p>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".contenedor { border: 3px solid purple; }\n.caja { float: left; width: 120px; height: 90px; background: lavender; }"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:220px" srcdoc={preview("<div class=\"contenedor\">\n    <div class=\"caja\">Flotante</div>\n</div>\n<p>Contenido posterior.</p>",".contenedor { border: 3px solid purple; }\n.caja { float: left; width: 120px; height: 90px; background: lavender; }")}></iframe><aside class="nota">No arregles este problema añadiendo una altura fija: el contenido puede cambiar. Necesitamos que el padre incluya los flotantes en el cálculo de su altura.</aside>
+</div></details></section>
+<section id="float-8"><details class="apartado-desplegable"><summary><h2>8. Contener flotantes con display: flow-root</h2></summary><div class="contenido">
+<p>La solución moderna y explícita consiste en aplicar <code>display: flow-root</code> al padre. Esta declaración crea un nuevo contexto de formato de bloque (BFC). Su altura automática incluye sus flotantes internos relevantes.</p><p class="nombre-archivo">HTML</p><pre><code>{"<div class=\"contenedor\">\n    <div class=\"caja\">Flotante</div>\n</div>\n<p>Contenido posterior.</p>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".contenedor {\n    display: flow-root;\n    border: 3px solid purple;\n}\n.caja { float: left; width: 120px; height: 90px; background: lavender; }"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:220px" srcdoc={preview("<div class=\"contenedor\">\n    <div class=\"caja\">Flotante</div>\n</div>\n<p>Contenido posterior.</p>",".contenedor {\n    display: flow-root;\n    border: 3px solid purple;\n}\n.caja { float: left; width: 120px; height: 90px; background: lavender; }")}></iframe><p>El flotante continúa flotando dentro del contenedor, pero el borde del padre ahora lo envuelve. El contenido posterior comienza después del padre.</p>
+</div></details></section>
+<section id="float-9"><details class="apartado-desplegable"><summary><h2>9. Clearfix y overflow: soluciones tradicionales</h2></summary><div class="contenido">
+<p>En proyectos antiguos encontrarás otras formas de contener flotantes. Conviene reconocerlas, aunque para nuevos ejemplos sencillos preferiremos flow-root.</p><h3>Clearfix mediante pseudoelemento</h3><p>Se añade una caja de bloque generada al final del contenedor. Al aplicarle clear: both, esa caja queda debajo de los flotantes y contribuye a la altura del padre.</p><p class="nombre-archivo">HTML</p><pre><code>{"<div class=\"contenedor\">\n    <div class=\"caja\">Flotante</div>\n</div>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".contenedor { border: 3px solid purple; }\n.caja { float: left; width: 120px; height: 90px; background: lavender; }\n.contenedor::after {\n    content: \"\";\n    display: block;\n    clear: both;\n}"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:180px" srcdoc={preview("<div class=\"contenedor\">\n    <div class=\"caja\">Flotante</div>\n</div>",".contenedor { border: 3px solid purple; }\n.caja { float: left; width: 120px; height: 90px; background: lavender; }\n.contenedor::after {\n    content: \"\";\n    display: block;\n    clear: both;\n}")}></iframe><h3>Overflow</h3><p>Overflow: hidden o auto también pueden crear un contexto de formato de bloque en una caja de bloque ordinaria. Sin embargo, hidden puede recortar sombras o contenido y auto puede crear desplazamiento. No conviene usarlos solo para contener flotantes cuando flow-root expresa mejor la intención.</p><div class="lab" data-lab="contener"><h3>Laboratorio 3. La altura del padre</h3><p>Compara el borde morado del padre y el contenido posterior con cada técnica.</p><label>Solución <select name="modo"><option value="normal">Sin solución</option><option value="flow">display: flow-root</option><option value="clearfix">Clearfix</option><option value="hidden">overflow: hidden</option><option value="auto">overflow: auto</option></select></label><iframe data-frame title="Laboratorio 3. La altura del padre" sandbox="" style="height:310px"></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+<h3>Cómo interpretar el laboratorio 3</h3>
+<p>La caja lavanda es el <strong>hijo flotante</strong>. El borde morado pertenece a su <strong>contenedor padre</strong> y el párrafo «Contenido posterior» está fuera de ese contenedor. Cambia la opción del laboratorio anterior y observa el borde, el párrafo y el CSS generado:</p>
+<ol>
+  <li><strong>Sin solución:</strong> el padre tiene altura automática y solo contiene un flotante. Como este no contribuye a su altura normal, el borde queda estrecho y la caja sobresale. El texto posterior puede situarse a su lado.</li>
+  <li><strong>display: flow-root:</strong> el padre crea un contexto de formato que incluye el flotante al calcular su altura. El borde lo rodea y el párrafo posterior queda debajo del contenedor.</li>
+  <li><strong>Clearfix:</strong> observa en el CSS el pseudoelemento <code>::after</code> con <code>clear: both</code>. Este se coloca debajo del flotante y hace que el padre lo abarque; es una técnica habitual en código antiguo.</li>
+  <li><strong>overflow: hidden</strong> y <strong>overflow: auto:</strong> en este ejemplo también hacen que el padre contenga el flotante. A simple vista el resultado puede parecer igual al de las otras opciones.</li>
+</ol>
+<p><strong>Conclusión:</strong> si solo necesitas contener flotantes en una caja como esta, <code>display: flow-root</code> expresa esa intención sin tener que recurrir a un pseudoelemento o a <code>overflow</code>. Usa el botón «Restaurar» para volver al caso inicial y comparar de nuevo.</p>
+<p>Este laboratorio no muestra todos los efectos secundarios: <code>overflow: hidden</code> puede recortar contenido que sobresale, mientras que <code>overflow: auto</code> puede permitir desplazamiento cuando hay desbordamiento. Por eso no son intercambiables en todos los diseños.</p>
+</div></details></section>
+<section id="float-10"><details class="apartado-desplegable"><summary><h2>10. Float y el modelo de caja</h2></summary><div class="contenido">
+<p>Al calcular si dos flotantes caben, considera su anchura exterior. Con box-sizing: border-box, el ancho declarado incluye borde y relleno, pero no el margen. Por ejemplo, dos cajas de 140px con margen derecho de 10px necesitan 300px en total.</p><p>Si utilizamos porcentajes, los márgenes adicionales pueden hacer que las cajas no quepan. Una solución tradicional es reservar espacio para ellos en los porcentajes.</p><p class="nombre-archivo">HTML</p><pre><code>{"<div class=\"grupo\">\n    <div class=\"columna\">Columna A</div>\n    <div class=\"columna\">Columna B</div>\n</div>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{".grupo { display: flow-root; }\n.columna {\n    float: left;\n    box-sizing: border-box;\n    width: 48%;\n    margin-right: 2%;\n    padding: 12px;\n    border: 1px solid purple;\n    background: lavender;\n}"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:190px" srcdoc={preview("<div class=\"grupo\">\n    <div class=\"columna\">Columna A</div>\n    <div class=\"columna\">Columna B</div>\n</div>",".grupo { display: flow-root; }\n.columna {\n    float: left;\n    box-sizing: border-box;\n    width: 48%;\n    margin-right: 2%;\n    padding: 12px;\n    border: 1px solid purple;\n    background: lavender;\n}")}></iframe><div class="lab" data-lab="ancho"><h3>Laboratorio 4. ¿Caben las dos cajas?</h3><p>Modifica el ancho porcentual y el margen de las dos cajas. Prueba 50% con margen 2%, después 48%.</p><label>Anchura (%) <input type="range" name="ancho" min="25" max="65" value="48"></label><label>Margen derecho (%) <input type="range" name="margen" min="0" max="10" value="2"></label><iframe data-frame title="Laboratorio 4. ¿Caben las dos cajas?" sandbox="" style="height:310px"></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+</div></details></section>
+<section id="float-11"><details class="apartado-desplegable"><summary><h2>11. Maquetación tradicional con float</h2></summary><div class="contenido">
+<p>Antes de Flexbox y Grid era frecuente construir columnas con float. Vamos a reconocer esta técnica con una zona principal y una barra lateral. No es la opción recomendada para nuevos diseños complejos.</p><p class="nombre-archivo">HTML</p><pre><code>{"<div class=\"layout\">\n    <main>Contenido principal</main>\n    <aside>Barra lateral</aside>\n</div>\n<footer>Pie de página</footer>"}</code></pre><p class="nombre-archivo">CSS</p><pre><code>{"* { box-sizing: border-box; }\n.layout { display: flow-root; }\nmain { float: left; width: 68%; padding: 15px; background: lavender; }\naside { float: right; width: 30%; padding: 15px; background: #e9f6ef; }\nfooter { padding: 12px; background: #fceaf3; }"}</code></pre><iframe title="Resultado del ejemplo" sandbox="" style="height:220px" srcdoc={preview("<div class=\"layout\">\n    <main>Contenido principal</main>\n    <aside>Barra lateral</aside>\n</div>\n<footer>Pie de página</footer>","* { box-sizing: border-box; }\n.layout { display: flow-root; }\nmain { float: left; width: 68%; padding: 15px; background: lavender; }\naside { float: right; width: 30%; padding: 15px; background: #e9f6ef; }\nfooter { padding: 12px; background: #fceaf3; }")}></iframe><p>Esta distribución exige calcular anchuras, gestionar la altura del contenedor y considerar pantallas estrechas. En los siguientes temas utilizaremos herramientas diseñadas específicamente para maquetar.</p>
+</div></details></section>
+<section id="float-12"><details class="apartado-desplegable"><summary><h2>12. Float frente a position y display</h2></summary><div class="contenido">
+<table><thead><tr><th>Técnica</th><th>Flujo y comportamiento</th></tr></thead><tbody><tr><td>float: left / right</td><td>Sale del flujo normal de bloques, pero el texto puede rodearlo.</td></tr><tr><td>position: relative</td><td>Conserva su espacio original aunque se desplace visualmente.</td></tr><tr><td>position: absolute</td><td>Sale del flujo y no provoca rodeo de texto.</td></tr><tr><td>display: inline-block</td><td>Participa en una línea como caja dimensionable.</td></tr></tbody></table><p>Elige float si deseas rodear una imagen con texto. Para colocar un distintivo en una esquina, usa posicionamiento. Para distribuir componentes, veremos Flexbox y Grid.</p>
+<h3>¿Qué técnica elijo?</h3>
+<table><thead><tr><th>Técnica</th><th>Uso habitual</th></tr></thead><tbody>
+<tr><td><code>float</code></td><td>Permitir que el texto rodee una imagen u otra caja.</td></tr>
+<tr><td><code>inline-block</code></td><td>Colocar cajas sencillas dentro de una línea de texto.</td></tr>
+<tr><td><code>position</code></td><td>Posicionar o superponer elementos concretos respecto a una referencia.</td></tr>
+<tr><td><code>display: flex</code></td><td>Distribuir y alinear elementos principalmente en una fila o columna.</td></tr>
+<tr><td><code>display: grid</code></td><td>Organizar elementos en filas y columnas relacionadas.</td></tr>
+</tbody></table>
+<p>Son herramientas con propósitos distintos y pueden combinarse. Por ejemplo, una página puede usar Grid para su estructura y, dentro de un artículo, <code>float</code> para que el texto rodee una imagen.</p>
+
+<h3>El mismo contenido: float frente a Flexbox</h3>
+<p>Observa la misma imagen y el mismo párrafo en ambos ejemplos. Reduce y amplía la ventana si necesitas ver cómo cambia el reparto del espacio.</p>
+<p class="nombre-archivo">HTML compartido</p><pre><code>{comparacionHTML}</code></pre>
+<div class="comparacion">
+  <figure><figcaption>Float: el texto rodea la imagen</figcaption><pre><code>{comparacionFloat}</code></pre><iframe title="Comparación: imagen flotante rodeada de texto" sandbox="" loading="lazy" style="height:300px" srcdoc={preview(comparacionHTML, comparacionFloat)}></iframe></figure>
+  <figure><figcaption>Flexbox: imagen y párrafo son elementos flexibles separados</figcaption><pre><code>{comparacionFlex}</code></pre><iframe title="Comparación: imagen y párrafo distribuidos con Flexbox" sandbox="" loading="lazy" style="height:300px" srcdoc={preview(comparacionHTML, comparacionFlex)}></iframe></figure>
+</div>
+<p>Con <code>float</code>, las líneas rodean la imagen y pueden volver a ocupar toda la anchura por debajo de ella. Con Flexbox, la imagen y el párrafo ocupan cajas independientes: las líneas del párrafo no rodean la imagen ni se extienden debajo de ella dentro del mismo párrafo. Flexbox no reproduce ese rodeo directamente.</p>
+
+<h3>¿Por qué no se suele maquetar una página con float?</h3>
+<p>Durante años se usaron flotantes para crear columnas porque no existían las herramientas actuales. La técnica funciona, pero exige calcular anchuras y márgenes, controlar que las cajas quepan y resolver la altura del contenedor. Cambiar la distribución para otras pantallas también requiere trabajo adicional.</p>
+<p>Flexbox facilita la distribución y alineación de elementos en un eje; Grid permite controlar filas y columnas conjuntamente. Ambos ofrecen <code>gap</code> y herramientas de dimensionamiento pensadas para distribuir componentes. Los estudiaremos en los <a href="/flexbox/">temas 11: Flexbox</a> y <a href="/grid/">12: Grid</a>. Una web adaptable requiere probar el contenido y, cuando haga falta, usar otras técnicas como media queries: ninguna propiedad la hace responsive automáticamente.</p>
+
+<h3>¿Qué ocurre con float dentro de Flexbox?</h3>
+<p>Un hijo directo de un contenedor flexible es un <strong>elemento flexible</strong>. Sobre él, <code>float</code> y <code>clear</code> no alteran su colocación: esa distribución la controla Flexbox.</p>
+<pre><code>{`<div class="contenedor">
+    <div class="caja">Caja 1</div>
+    <div class="caja">Caja 2</div>
+</div>`}</code></pre>
+<pre><code>{`.contenedor { display: flex; }
+.caja { float: right; } /* No modifica la colocación del elemento flexible. */`}</code></pre>
+<p>En cambio, una imagen dentro de una de esas cajas puede flotar y ser rodeada por texto si participa en un contexto de flujo normal y no es a su vez un elemento flexible. Ser descendiente de Flexbox no convierte automáticamente a todos los elementos interiores en elementos flexibles.</p>
+
+<aside class="nota"><strong>Qué conviene dominar:</strong> usa <code>float: left</code>, <code>right</code> y <code>none</code> para comprender el rodeo; aprende <code>clear</code> y <code>flow-root</code> para controlar los flotantes. Conviene reconocer <code>clearfix</code> al leer proyectos antiguos, pero no necesitas memorizarlo para maquetar una página nueva.</aside>
+<Practice><p>Quieres que el texto de una noticia rodee una foto y, además, organizar tres tarjetas en columnas. ¿Qué técnica elegirías para cada tarea?</p><details><summary>Consultar solución</summary><p>Usa <code>float</code> para que el texto rodee la foto. Para las tarjetas, utiliza Flexbox si las distribuyes principalmente en una dirección o Grid si necesitas controlar filas y columnas.</p></details></Practice>
+</div></details></section>
+<section id="float-13"><details class="apartado-desplegable"><summary><h2>13. Buenas prácticas y errores habituales</h2></summary><div class="contenido">
+<h3>No confundir clear con float: none</h3><p>Clear se aplica a la caja que debe evitar flotantes anteriores; float: none desactiva el flotado de la propia caja.</p><h3>No olvidar el margen de separación</h3><p>El borde de la imagen no debe tocar las letras. Utiliza margin en el lado donde está el texto.</p><h3>No fijar la altura del padre para contener una imagen</h3><p>Usa flow-root y permite que el contenido determine la altura.</p><h3>No aplicar float a todos los elementos</h3><p>Utiliza una clase específica y evita reglas globales como img &#123; float: left; &#125; si no todas las imágenes deben flotar.</p><h3>Accesibilidad y pantallas estrechas</h3><p>Mantén un orden HTML comprensible, texto alternativo adecuado y una anchura de imagen limitada. Si el espacio resulta demasiado estrecho, conviene eliminar el flotado mediante una media query; estudiaremos esta técnica en el Tema 13.</p>
+</div></details></section>
+<section id="float-14"><details class="apartado-desplegable"><summary><h2>14. Resumen de propiedades</h2></summary><div class="contenido">
+<table><thead><tr><th>Declaración</th><th>Uso</th></tr></thead><tbody><tr><td>float: left</td><td>Flotar a la izquierda.</td></tr><tr><td>float: right</td><td>Flotar a la derecha.</td></tr><tr><td>float: none</td><td>Desactivar el flotado.</td></tr><tr><td>clear: left / right / both</td><td>Evitar flotantes anteriores del lado correspondiente.</td></tr><tr><td>display: flow-root</td><td>Crear un contexto de formato de bloque y contener flotantes.</td></tr><tr><td>margin</td><td>Separar la caja flotante del texto.</td></tr></tbody></table>
+</div></details></section>
+<section id="float-15"><details class="apartado-desplegable"><summary><h2>15. Práctica final: revista digital</h2></summary><div class="contenido">
+<p>Crea una página con dos noticias. Utiliza tres archivos: index.html, estilos.css e imagen.svg (puedes sustituir esta imagen por una propia y actualizar su ruta y texto alternativo).</p><details><summary>Ver HTML completo</summary><pre><code>{finalHTML}</code></pre></details><details><summary>Ver imagen SVG de ejemplo</summary><pre><code>{svg}</code></pre></details><h3>Pasos de trabajo</h3><ol><li>Vincula la hoja de estilos externa.</li><li>Establece border-box y la tipografía general.</li><li>Crea una cabecera morada y limita el ancho de main a 850px.</li><li>Aplica a cada noticia borde, padding y margin-bottom.</li><li>Limita las imágenes a 130px y a un máximo del 45% de su contenedor.</li><li>Haz flotar la primera imagen a la izquierda y la segunda a la derecha.</li><li>Añade márgenes junto al texto.</li><li>Aplica flow-root a cada noticia para contener sus flotantes.</li><li>Aplica clear: both al encabezado de actividad.</li><li>Comprueba el resultado reduciendo el ancho del navegador.</li></ol><h3>Resultado esperado</h3><iframe class="final-preview" title="Revista digital terminada" sandbox="" srcdoc={finalHTML.replace('<link rel="stylesheet" href="estilos.css">',`<style>${finalCSS}</style>`).replaceAll('imagen.svg', imagen)}></iframe><details><summary>Consultar solución CSS completa</summary><pre><code>{finalCSS}</code></pre></details><Practice><p>Elimina flow-root de la segunda noticia y comprueba el borde. Recupera la declaración. Cambia el lado de las imágenes y ajusta sus márgenes. Elimina clear del encabezado y observa la diferencia.</p></Practice>
+</div></details></section>
+<section id="float-16"><details class="apartado-desplegable"><summary><h2>16. Autoevaluación interactiva</h2></summary><div class="contenido"><p>Responde las veinte preguntas. No hay ninguna opción marcada inicialmente. Al corregir podrás consultar la explicación de cada respuesta.</p>
+<form id="quiz-flotantes"><label for="progreso-flotantes">Preguntas respondidas</label><progress id="progreso-flotantes" max={preguntas.length} value="0"></progress><p data-progress>0 de 20</p>{preguntas.map(([q,opciones,correcta,explicacion],i)=><fieldset data-question data-correct={correcta} data-explanation={explicacion}><legend>{i+1}. {q}</legend>{(opciones as string[]).map((op,j)=><label class="quiz-op"><input type="radio" name={`q-${i}`} value={j}/><span>{String.fromCharCode(65+j)}. {op}</span></label>)}<p data-feedback hidden></p></fieldset>)}<div class="acciones"><button type="submit">Corregir</button><button type="reset">Volver a empezar</button></div><p role="status" data-result></p></form></div></details></section>
+<TopicNav previous={{href:"/posicionamiento/",label:"Tema 9: Posicionamiento CSS"}} next={{href:"/flexbox/",label:"Tema 11: Flexbox"}} />
+</div></Base>
+<script is:inline>
+(() => {
+  const root = document.querySelector('.tema-flotantes');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = 'true';
+  const sections = [...root.querySelectorAll('.apartado-desplegable')];
+  root.querySelector('[data-open-all]').addEventListener('click', () => sections.forEach(d => d.open = true));
+  root.querySelector('[data-close-all]').addEventListener('click', () => sections.forEach(d => d.open = false));
+
+  function openHash() { const id=location.hash.slice(1); const target=document.getElementById(id); if(!target || !root.contains(target))return; const detail=target.querySelector('.apartado-desplegable'); if(detail)detail.open=true; requestAnimationFrame(()=>target.scrollIntoView({block:'start'})); }
+  root.querySelectorAll('.indice a').forEach(a=>a.addEventListener('click',()=>{const target=document.getElementById(a.hash.slice(1));const detail=target?.querySelector('.apartado-desplegable');if(detail)detail.open=true;}));
+  window.addEventListener('hashchange',openHash); if(location.hash)openHash();
+  const base = 'body{margin:16px;font:16px/1.5 Arial,sans-serif;color:#272332;background:white}';
+  const imagen = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20120%22%3E%3Crect%20width%3D%22160%22%20height%3D%22120%22%20fill%3D%22%23F2EBFA%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2226%22%20r%3D%2213%22%20fill%3D%22%23D94F91%22%2F%3E%3Cpath%20d%3D%22M0%20120V85L48%2030%20115%20120Z%22%20fill%3D%22%236D3FA9%22%2F%3E%3Cpath%20d%3D%22M65%20120L120%2057%20160%20100V120Z%22%20fill%3D%22%2324856A%22%2F%3E%3C%2Fsvg%3E";
+  const foto = `<img class="foto" src="${imagen}" alt="Paisaje ilustrado">`;
+  const texto = "CSS permite organizar el contenido de una página web. Los elementos flotantes resultan especialmente útiles para colocar una imagen junto a un texto y permitir que las líneas rodeen la imagen. Cuando el texto supera la altura de la imagen, vuelve a ocupar toda la anchura disponible.";
+  const builders = {
+    lado: v => ({html:foto+`<p>${texto}</p>`,css:`.foto {\n    float: ${v.lado};\n    width: ${v.ancho}px;\n    max-width: 60%;\n    height: auto;\n    margin: ${v.lado==='left'?'0 '+v.margen+'px 10px 0':v.lado==='right'?'0 0 10px '+v.margen+'px':'0'};\n}`}),
+    clear: v => ({html:foto+'<p>Texto breve junto a la imagen.</p><h2 class="siguiente">Siguiente apartado</h2><p>Nuevo contenido.</p>',css:`.foto { float: ${v.lado}; width: 150px; margin: 0 12px 8px; }\n.siguiente { clear: ${v.clear}; }`}),
+    contener: v => ({html:'<div class="contenedor"><div class="caja">Flotante</div></div><p>Contenido posterior.</p>',css:'.contenedor { border: 3px solid purple; '+({normal:'',flow:'display: flow-root;',clearfix:'',hidden:'overflow: hidden;',auto:'overflow: auto;'}[v.modo])+' }\n.caja { float: left; width: 120px; height: 100px; background: lavender; }'+(v.modo==='clearfix'?'\n.contenedor::after { content: ""; display: block; clear: both; }':'')}),
+    ancho: v => ({html:'<div class="grupo"><div class="columna">A</div><div class="columna">B</div></div>',css:`.grupo { display: flow-root; border: 1px dashed purple; }\n.columna { float: left; box-sizing: border-box; width: ${v.ancho}%; margin-right: ${v.margen}%; padding: 12px; border: 1px solid purple; background: lavender; }`})
+  };
+  root.querySelectorAll('[data-lab]').forEach(lab => {
+    const controls = [...lab.querySelectorAll('input,select')];
+    const defaults = controls.map(c => c.value);
+    const frame = lab.querySelector('[data-frame]');
+    const code = lab.querySelector('[data-code]');
+    const status = lab.querySelector('[data-status]');
+    function update() {
+      const values = Object.fromEntries(controls.map(c => [c.name,c.value]));
+      const {html,css} = builders[lab.dataset.lab](values);
+      code.textContent = css;
+      frame.srcdoc = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}\n${css}</style></head><body>${html}</body></html>`;
+      status.textContent = '';
+    }
+    controls.forEach(c => c.addEventListener('input', update));
+    lab.querySelector('[data-reset]').addEventListener('click', () => {controls.forEach((c,i)=>c.value=defaults[i]);update();status.textContent='Valores iniciales restaurados.';});
+    lab.querySelector('[data-copy]').addEventListener('click', async () => {try{await navigator.clipboard.writeText(code.textContent);status.textContent='CSS copiado.';}catch{status.textContent='Selecciona y copia el código manualmente.';}});
+    update();
+  });
+  const quiz = root.querySelector('#quiz-flotantes');
+  const fields = [...quiz.querySelectorAll('[data-question]')];
+  const result = quiz.querySelector('[data-result]');
+  function progress() {const n=fields.filter(f=>f.querySelector('input:checked')).length;quiz.querySelector('progress').value=n;quiz.querySelector('[data-progress]').textContent=`${n} de ${fields.length}`;}
+  function clear() {fields.forEach(f=>{f.querySelector('[data-feedback]').hidden=true;f.querySelectorAll('label').forEach(l=>l.classList.remove('acierto','fallo'));});result.textContent='';}
+  quiz.addEventListener('change',()=>{clear();progress();});
+  quiz.addEventListener('reset',()=>{clear();setTimeout(progress,0);});
+  quiz.addEventListener('submit',e=>{e.preventDefault();clear();const missing=fields.find(f=>!f.querySelector('input:checked'));if(missing){result.textContent='Responde todas las preguntas.';missing.querySelector('input').focus();return;}let score=0;fields.forEach(f=>{const correct=Number(f.dataset.correct);const chosen=f.querySelector('input:checked');const ok=Number(chosen.value)===correct;if(ok)score++;f.querySelectorAll('input').forEach(i=>{if(Number(i.value)===correct)i.closest('label').classList.add('acierto');else if(i.checked)i.closest('label').classList.add('fallo');});const feedback=f.querySelector('[data-feedback]');feedback.textContent=`${ok?'Correcto':'Incorrecto'}. Respuesta ${String.fromCharCode(65+correct)}. ${f.dataset.explanation}`;feedback.hidden=false;});result.textContent=`Resultado: ${score} de ${fields.length} (${Math.round(score/fields.length*100)} %).`;});
+  progress();
+})();
+</script>
+<style>
+.tema-flotantes{--morado:#6d3fa9;--verde:#17684f;--rosa:#93345f;--linea:#dfd5eb;min-width:0;color:#272332}
+.indice{margin:1.5rem 0;padding:1rem 1.5rem;border-left:4px solid var(--morado);background:#f2ebfa}
+.indice h2{margin-top:0;font-size:1.15rem}.indice ol{columns:2;column-gap:2rem}.indice li{break-inside:avoid;margin:.35rem 0}.indice a{color:var(--morado);text-underline-offset:3px}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.acciones button{font:inherit;font-size:.9rem;border:1px solid var(--morado);border-radius:4px;padding:.6rem .85rem;background:white;color:var(--morado);cursor:pointer}.acciones button:hover{background:#f2ebfa}.ayuda{font-size:.9rem;color:#625a6c}
+.contenido{min-width:0}.contenido h3{margin-top:1.5rem}.contenido pre{max-width:100%;overflow:auto}.contenido table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}.contenido th,.contenido td{padding:.6rem;border:1px solid var(--linea);text-align:left}.contenido th{background:#f2ebfa;color:var(--morado)}
+.comparacion{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.comparacion figure{min-width:0;margin:0}.comparacion figcaption{font-weight:600}
+.contenido iframe{display:block;box-sizing:border-box;width:100%;height:220px;border:1px solid #bbdccc;margin:1rem 0;background:white}.contenido iframe.final-preview{height:680px}.contenido details{padding:.75rem;margin:1rem 0;border:1px solid #bbdccc;background:#f5faf7}.contenido details summary{cursor:pointer;color:var(--verde);font-weight:600}
+.lab{padding:1rem;border:1px solid #c9b8de;border-top:4px solid var(--morado);background:#fcfafd;margin:1.5rem 0}.lab h3{margin-top:0;color:var(--morado)}.lab>label{display:block;margin:.8rem 0}.lab input[type=range]{display:block;width:100%;accent-color:var(--morado)}.lab select{font:inherit;max-width:100%;padding:.5rem}.lab [data-status]{font-size:.85rem;color:var(--verde)}
+.nota{padding:1rem;border-left:4px solid #24856a;background:#e9f6ef;color:var(--verde);margin:1rem 0}.error-ejemplo{border-bottom:1px solid var(--linea);padding-bottom:1rem}.mal{color:var(--rosa);font-weight:600}.bien{color:var(--verde);font-weight:600}
+#quiz-flotantes fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--linea)}#quiz-flotantes legend{font-weight:600;padding:0 .3rem}.quiz-op{display:flex;align-items:flex-start;gap:.6rem;padding:.65rem;margin:.3rem 0;cursor:pointer}.quiz-op input{flex-shrink:0;margin-top:.3rem;accent-color:var(--morado)}.quiz-op.acierto{background:#e9f6ef;color:var(--verde)}.quiz-op.fallo{background:#fceaf3;color:var(--rosa)}[data-feedback]:not([hidden]){padding:.75rem;background:#f2ebfa;border-left:3px solid var(--morado)}[data-feedback][hidden]{display:none}#quiz-flotantes progress{width:100%;accent-color:var(--morado)}[data-result]:not(:empty){padding:1rem;background:#f2ebfa;font-weight:bold;color:var(--morado)}
+.tema-flotantes :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--morado);outline-offset:3px}
+@media(max-width:650px){.indice ol{columns:1}.contenido iframe.final-preview{height:850px}.lab{padding:.8rem}}
+</style>

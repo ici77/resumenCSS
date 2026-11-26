@@ -1,0 +1,4 @@
+---
+const { title, html, css, children } = Astro.props;
+---
+<section class="example"><h2>{title}</h2><div class="code-grid"><div><h3>HTML</h3><pre><code>{html}</code></pre></div><div><h3>CSS</h3><pre><code>{css}</code></pre></div></div><div class="result"><h3>Resultado</h3><slot /></div></section>

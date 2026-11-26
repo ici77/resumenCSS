@@ -1,0 +1,7408 @@
+
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+// ==========================================
+// ÍNDICE DEL TEMA
+// ==========================================
+
+const apartados = [
+  ['interpretacion', 'Cómo interpreta CSS el navegador'],
+  ['cascada', 'Qué es la cascada'],
+  ['orden', 'El orden de aparición de las reglas'],
+  ['especificidad', 'Qué es la especificidad'],
+  ['calculo', 'Cómo calcular la especificidad'],
+  ['selectores-complejos', 'Especificidad de otros selectores'],
+  ['inline', 'Estilos en línea'],
+  ['herencia', 'Qué es la herencia'],
+  ['propiedades-heredables', 'Propiedades heredables y no heredables'],
+  ['diferencias', 'Diferencias entre cascada y herencia'],
+  ['valores-especiales', 'Inherit, initial y unset'],
+  ['important', 'La declaración !important'],
+  ['resolucion', 'Cómo resuelve el navegador los conflictos'],
+  ['devtools', 'Inspeccionar estilos en el navegador'],
+  ['errores', 'Errores habituales'],
+  ['resumen', 'Resumen de conceptos'],
+  ['practica-final', 'Práctica final'],
+  ['autoevaluacion', 'Autoevaluación']
+];
+
+// ==========================================
+// GENERADOR DE DEMOSTRACIONES AISLADAS
+// ==========================================
+
+const preview = (html: string, css = '') => `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      margin: 15px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #272332;
+    }
+
+    ${css}
+  </style>
+</head>
+
+<body>
+  ${html}
+</body>
+</html>`;
+
+// ==========================================
+// EJEMPLOS DE SELECTORES Y ESPECIFICIDAD
+// ==========================================
+
+const ejemplosEspecificidad = [
+  ['*', '0, 0, 0', 'El selector universal no suma especificidad.'],
+  ['p', '0, 0, 1', 'Una etiqueta.'],
+  ['article p', '0, 0, 2', 'Dos etiquetas.'],
+  ['.aviso', '0, 1, 0', 'Una clase.'],
+  ['p.aviso', '0, 1, 1', 'Una clase y una etiqueta.'],
+  ['.aviso.urgente', '0, 2, 0', 'Dos clases.'],
+  ['article .aviso', '0, 1, 1', 'Una etiqueta y una clase.'],
+  ['#mensaje', '1, 0, 0', 'Un identificador.'],
+  ['#mensaje.aviso', '1, 1, 0', 'Un identificador y una clase.'],
+  ['#contenido p.aviso', '1, 1, 1', 'Un ID, una clase y una etiqueta.'],
+  ['a:hover', '0, 1, 1', 'Una pseudoclase y una etiqueta.'],
+  ['li:first-child', '0, 1, 1', 'Una pseudoclase y una etiqueta.'],
+  ['input[type="email"]', '0, 1, 1', 'Un atributo y una etiqueta.'],
+  ['p::first-letter', '0, 0, 2', 'Un pseudoelemento y una etiqueta.'],
+  ['.menu > li', '0, 1, 1', 'Una clase y una etiqueta. El combinador no suma.']
+];
+
+const propiedadesHeredables = [
+  ['color', 'Color del texto'],
+  ['font-family', 'Familia tipográfica'],
+  ['font-size', 'Tamaño de letra'],
+  ['font-weight', 'Grosor de letra'],
+  ['font-style', 'Estilo de letra'],
+  ['line-height', 'Altura de línea'],
+  ['text-align', 'Alineación del texto'],
+  ['text-transform', 'Transformación del texto'],
+  ['letter-spacing', 'Separación entre caracteres'],
+  ['word-spacing', 'Separación entre palabras'],
+  ['visibility', 'Visibilidad'],
+  ['cursor', 'Forma del cursor']
+];
+
+const propiedadesNoHeredables = [
+  ['background-color', 'Color de fondo'],
+  ['background-image', 'Imagen de fondo'],
+  ['width', 'Anchura'],
+  ['height', 'Altura'],
+  ['margin', 'Margen exterior'],
+  ['padding', 'Relleno interior'],
+  ['border', 'Borde'],
+  ['border-radius', 'Esquinas redondeadas'],
+  ['box-shadow', 'Sombra de caja'],
+  ['display', 'Comportamiento visual'],
+  ['opacity', 'Opacidad'],
+  ['overflow', 'Desbordamiento']
+];
+
+// ==========================================
+// PRÁCTICA FINAL
+// ==========================================
+
+const htmlPractica = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Escuela de desarrollo web</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Escuela de desarrollo web</h1>
+        <p>Aprende HTML y CSS.</p>
+    </header>
+
+    <main id="contenido">
+
+        <h2>Información del curso</h2>
+
+        <p>
+            Bienvenido a nuestro curso de
+            creación de páginas web.
+        </p>
+
+        <p class="aviso">
+            Recuerda consultar los contenidos.
+        </p>
+
+        <p class="aviso urgente">
+            El plazo de entrega termina pronto.
+        </p>
+
+        <p class="aviso" id="mensaje">
+            Actividad obligatoria.
+        </p>
+
+        <section class="informacion">
+
+            <h2>Contenidos</h2>
+
+            <p>
+                Aprende a utilizar
+                <strong>hojas de estilos CSS.</strong>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Formación en desarrollo web</p>
+    </footer>
+
+</body>
+</html>`;
+
+const cssPractica = `/* Estilos generales heredables */
+
+body {
+    color: #272332;
+    font-family: Arial, sans-serif;
+}
+
+/* Cabecera */
+
+header {
+    color: purple;
+}
+
+/* Regla general para los párrafos */
+
+p {
+    color: blue;
+}
+
+/* Avisos */
+
+.aviso {
+    color: purple;
+    font-weight: bold;
+}
+
+/* Avisos urgentes */
+
+.aviso.urgente {
+    color: red;
+}
+
+/* Mensaje concreto */
+
+#mensaje {
+    color: green;
+}
+
+/* Herencia dentro de la sección */
+
+.informacion {
+    color: #17684F;
+}
+
+.informacion p {
+    color: inherit;
+}
+
+/* Recuperar el color del padre */
+
+header p {
+    color: inherit;
+}
+
+footer p {
+    color: inherit;
+}`;
+
+// ==========================================
+// AUTOEVALUACIÓN
+// ==========================================
+
+const preguntas = [
+  {
+    q: '¿Qué es la cascada CSS?',
+    opciones: [
+      'Un sistema para crear imágenes de fondo',
+      'Un tipo de selector HTML',
+      'El mecanismo que resuelve qué declaraciones se aplican',
+      'Una propiedad para modificar el tamaño'
+    ],
+    correcta: 2,
+    explicacion: 'La cascada resuelve los conflictos entre declaraciones CSS aplicables a una propiedad de un elemento.'
+  },
+  {
+    q: 'Si dos reglas normales tienen la misma especificidad y las mismas condiciones de cascada, ¿cuál gana?',
+    opciones: [
+      'La que aparece después',
+      'La que contiene más propiedades',
+      'La que aparece primero',
+      'Las dos simultáneamente para esa propiedad'
+    ],
+    correcta: 0,
+    explicacion: 'Cuando los criterios anteriores empatan, el orden de aparición decide y gana la última declaración.'
+  },
+  {
+    q: '¿Cuál de estos selectores tiene mayor especificidad?',
+    opciones: ['p', '.aviso', 'article p', '#mensaje'],
+    correcta: 3,
+    explicacion: 'El selector de ID tiene mayor especificidad que las clases y las etiquetas de estos ejemplos.'
+  },
+  {
+    q: '¿Cuál es la especificidad del selector p.aviso?',
+    opciones: ['0, 0, 2', '0, 1, 1', '1, 0, 1', '0, 2, 0'],
+    correcta: 1,
+    explicacion: 'Contiene una clase y una etiqueta: 0, 1, 1.'
+  },
+  {
+    q: '¿Cuál es la especificidad del selector universal *?',
+    opciones: ['0, 0, 0', '0, 0, 1', '0, 1, 0', '1, 0, 0'],
+    correcta: 0,
+    explicacion: 'El selector universal no aporta especificidad.'
+  },
+  {
+    q: '¿Cuál es la especificidad de .aviso.urgente?',
+    opciones: ['0, 0, 2', '1, 1, 0', '0, 2, 0', '2, 0, 0'],
+    correcta: 2,
+    explicacion: 'El selector contiene dos clases y ninguna etiqueta ni identificador.'
+  },
+  {
+    q: '¿En qué grupo se contabilizan normalmente las pseudoclases?',
+    opciones: [
+      'En el grupo de identificadores',
+      'En el grupo de etiquetas',
+      'No aportan especificidad',
+      'En el grupo de las clases y atributos'
+    ],
+    correcta: 3,
+    explicacion: 'Pseudoclases como :hover y :first-child aportan especificidad al segundo componente.'
+  },
+  {
+    q: '¿Cuál es la especificidad de input[type="email"]?',
+    opciones: ['1, 0, 0', '0, 1, 1', '0, 0, 2', '0, 1, 0'],
+    correcta: 1,
+    explicacion: 'Contiene una etiqueta y un selector de atributo.'
+  },
+  {
+    q: '¿Los combinadores como > o + aportan especificidad?',
+    opciones: [
+      'No',
+      'Sí, como una clase',
+      'Sí, como una etiqueta',
+      'Sí, como un identificador'
+    ],
+    correcta: 0,
+    explicacion: 'Los combinadores expresan relaciones entre elementos, pero no aportan especificidad.'
+  },
+  {
+    q: '¿Cuál de estas propiedades se hereda normalmente?',
+    opciones: ['margin', 'border', 'color', 'background-color'],
+    correcta: 2,
+    explicacion: 'Color es una propiedad heredable. Los márgenes, bordes y fondos no lo son normalmente.'
+  },
+  {
+    q: '¿Qué propiedad no se hereda de forma natural?',
+    opciones: ['font-family', 'font-size', 'color', 'padding'],
+    correcta: 3,
+    explicacion: 'Cada elemento tiene su propio relleno interior. Padding no se hereda automáticamente.'
+  },
+  {
+    q: 'Si el padre tiene color morado y el hijo tiene una declaración propia de color verde, ¿qué color tendrá el hijo?',
+    opciones: [
+      'Morado, siempre',
+      'Verde, si esa declaración es la ganadora para el hijo',
+      'Una mezcla de ambos',
+      'El color no se puede determinar nunca'
+    ],
+    correcta: 1,
+    explicacion: 'Un valor declarado directamente sobre el hijo prevalece frente al valor que recibiría por herencia.'
+  },
+  {
+    q: '¿Qué hace el valor inherit?',
+    opciones: [
+      'Solicita el valor calculado de esa propiedad en el padre',
+      'Elimina la propiedad del navegador',
+      'Aumenta la especificidad',
+      'Aplica siempre el valor cero'
+    ],
+    correcta: 0,
+    explicacion: 'Inherit fuerza la herencia de una propiedad, incluso cuando normalmente no es heredable.'
+  },
+  {
+    q: '¿Qué hace el valor initial?',
+    opciones: [
+      'Copia el valor del padre',
+      'Recupera siempre el estilo HTML predeterminado',
+      'Aplica el valor inicial definido por CSS para esa propiedad',
+      'Elimina toda la hoja de estilos'
+    ],
+    correcta: 2,
+    explicacion: 'Initial establece el valor inicial de la propiedad definido por CSS.'
+  },
+  {
+    q: '¿Cómo funciona unset?',
+    opciones: [
+      'Siempre equivale a inherit',
+      'Siempre equivale a initial',
+      'Convierte el valor en importante',
+      'Hereda si la propiedad es heredable; en caso contrario utiliza su valor inicial'
+    ],
+    correcta: 3,
+    explicacion: 'Unset actúa como inherit para las propiedades heredables y como initial para las demás.'
+  },
+  {
+    q: '¿Qué ocurre normalmente si una declaración de autor contiene !important y compite con otra normal de autor?',
+    opciones: [
+      'Gana siempre la normal',
+      'La declaración importante tiene prioridad',
+      'Las dos se eliminan',
+      'Gana la que contiene menos caracteres'
+    ],
+    correcta: 1,
+    explicacion: 'La importancia se considera antes que la especificidad.'
+  },
+  {
+    q: '¿Cuál es la especificidad de p::first-letter?',
+    opciones: ['0, 0, 2', '0, 1, 1', '0, 2, 0', '1, 0, 1'],
+    correcta: 0,
+    explicacion: 'La etiqueta p y el pseudoelemento aportan una unidad cada uno al tercer componente.'
+  },
+  {
+    q: '¿Qué debemos hacer primero cuando una declaración CSS no produce el resultado esperado?',
+    opciones: [
+      'Añadir !important a todas las reglas',
+      'Eliminar el HTML',
+      'Inspeccionar el elemento y comprobar las reglas aplicables',
+      'Cambiar todas las clases por identificadores'
+    ],
+    correcta: 2,
+    explicacion: 'Las herramientas de desarrollo permiten identificar las declaraciones ganadoras, las sobrescritas y las heredadas.'
+  },
+  {
+    q: 'Un elemento tiene color y font-size definidos en una regla. Otra regla ganadora cambia solo color. ¿Qué sucede con font-size?',
+    opciones: [
+      'Se elimina automáticamente',
+      'Se convierte en el valor de color',
+      'Deja de existir el elemento',
+      'Puede mantenerse porque la cascada resuelve cada propiedad por separado'
+    ],
+    correcta: 3,
+    explicacion: 'La cascada no selecciona una regla completa y elimina las demás; resuelve los conflictos propiedad por propiedad.'
+  },
+  {
+    q: 'Entre .aviso.urgente y #mensaje, ¿cuál tiene mayor especificidad?',
+    opciones: [
+      '.aviso.urgente',
+      '#mensaje',
+      'Tienen exactamente la misma',
+      'Depende del número de declaraciones'
+    ],
+    correcta: 1,
+    explicacion: 'Se compara primero el componente de identificadores. Un ID supera a dos clases.'
+  }
+];
+---
+
+<Base title="Tema 3 · Cascada, herencia y especificidad">
+
+  <p class="tag">Tema 3</p>
+
+  <h1>Cascada, herencia y especificidad</h1>
+
+  <p class="lead">
+    Ya sabemos escribir reglas CSS y seleccionar
+    los elementos de un documento HTML.
+    Ahora vamos a comprender cómo decide el navegador
+    qué estilos debe aplicar cuando existen varias
+    declaraciones que afectan a un mismo elemento.
+  </p>
+
+  <Objetivos items={[
+    'Comprender qué es la cascada CSS.',
+    'Identificar conflictos entre declaraciones.',
+    'Entender cuándo importa el orden de las reglas.',
+    'Calcular la especificidad de los selectores.',
+    'Diferenciar cascada, especificidad y herencia.',
+    'Reconocer propiedades heredables y no heredables.',
+    'Utilizar inherit, initial y unset.',
+    'Comprender el funcionamiento de !important.',
+    'Resolver conflictos mediante las herramientas del navegador.'
+  ]} />
+
+  <nav class="indice-tema" aria-label="Contenido del tema">
+
+    <h2>En este tema</h2>
+
+    <ol>
+
+      {apartados.map(([id, texto]) => (
+
+        <li>
+          <a href={`#${id}`}>{texto}</a>
+        </li>
+
+      ))}
+
+    </ol>
+
+  </nav>
+
+  <!-- =========================================
+       1. INTERPRETACIÓN DE CSS
+       ========================================= -->
+
+  <section id="interpretacion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>1. Cómo interpreta CSS el navegador</h2></summary>
+
+    <p>
+      Una hoja de estilos puede contener muchas reglas.
+      Es habitual que diferentes selectores coincidan
+      con un mismo elemento HTML.
+    </p>
+
+    <p>
+      Imagina que tenemos el siguiente párrafo.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<p class="aviso" id="mensaje">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <p>
+      Podemos seleccionarlo de diferentes maneras,
+      utilizando su etiqueta, su clase o su identificador.
+    </p>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`p {
+    color: blue;
+}
+
+.aviso {
+    color: purple;
+}
+
+#mensaje {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      Los tres selectores coinciden con el mismo párrafo.
+      Sin embargo, el texto no puede tener simultáneamente
+      tres valores diferentes para la propiedad color.
+    </p>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Resultado en el navegador
+      </span>
+
+      <iframe
+        class="preview-corta"
+        title="Conflicto entre tres declaraciones CSS"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso" id="mensaje">Actividad pendiente</p>',
+          'p { color: blue; } .aviso { color: purple; } #mensaje { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El navegador necesita decidir cuál de las
+      declaraciones debe aplicar.
+    </p>
+
+    <p>
+      Para comprender esa decisión estudiaremos
+      tres conceptos fundamentales.
+    </p>
+
+    <div class="conceptos">
+
+      <article>
+
+        <h3>Cascada</h3>
+
+        <p>
+          Es el mecanismo que establece qué declaración
+          tiene prioridad cuando varias declaraciones
+          afectan a la misma propiedad.
+        </p>
+
+      </article>
+
+      <article>
+
+        <h3>Especificidad</h3>
+
+        <p>
+          Es uno de los criterios que utiliza la cascada
+          para comparar selectores.
+        </p>
+
+      </article>
+
+      <article>
+
+        <h3>Herencia</h3>
+
+        <p>
+          Es el mecanismo por el que determinadas
+          propiedades reciben valores procedentes
+          de su elemento padre.
+        </p>
+
+      </article>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Idea fundamental</strong>
+
+      <p>
+        La especificidad forma parte de la cascada.
+        La herencia es un mecanismo diferente.
+        No debemos utilizar estos tres términos
+        como si significaran lo mismo.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       2. LA CASCADA
+       ========================================= -->
+
+  <section id="cascada">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>2. Qué es la cascada CSS</h2></summary>
+
+    <p>
+      CSS significa Cascading Style Sheets:
+      hojas de estilos en cascada.
+    </p>
+
+    <p>
+      La palabra cascada hace referencia al mecanismo
+      utilizado por el navegador para resolver qué
+      declaraciones prevalecen cuando existen varias
+      opciones aplicables a un elemento.
+    </p>
+
+    <h3>2.1. Los estilos pueden proceder de diferentes lugares</h3>
+
+    <p>
+      Cuando abrimos una página, el navegador puede
+      encontrar estilos procedentes de distintas fuentes.
+    </p>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Origen</th>
+          <th>Descripción</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Navegador</td>
+          <td>
+            Estilos predeterminados que permiten
+            presentar un documento HTML aunque no
+            hayamos escrito CSS.
+          </td>
+        </tr>
+
+        <tr>
+          <td>Autor</td>
+          <td>
+            Estilos definidos por la persona
+            que desarrolla la página web.
+          </td>
+        </tr>
+
+        <tr>
+          <td>Usuario</td>
+          <td>
+            Estilos y personalizaciones que puede
+            establecer el usuario mediante mecanismos
+            compatibles con su navegador.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>2.2. Los estilos del navegador</h3>
+
+    <p>
+      Aunque no creemos una hoja de estilos,
+      los títulos aparecen con un tamaño mayor,
+      los enlaces suelen aparecer subrayados
+      y las listas muestran viñetas.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        title="Estilos predeterminados del navegador"
+        sandbox=""
+        srcdoc={`<!DOCTYPE html>
+          <html lang="es">
+          <body>
+            <h1>Un encabezado</h1>
+            <p>Un párrafo de texto.</p>
+            <a href="#">Un enlace</a>
+            <ul>
+              <li>Primer elemento</li>
+              <li>Segundo elemento</li>
+            </ul>
+          </body>
+          </html>`}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Estos estilos proceden de la hoja de estilos
+      predeterminada del navegador.
+    </p>
+
+    <h3>2.3. Los estilos definidos por el autor</h3>
+
+    <p>
+      Cuando escribimos nuestras propias reglas CSS,
+      podemos modificar muchos de los estilos
+      predeterminados del navegador.
+    </p>
+
+    <pre><code>{`h1 {
+    color: purple;
+}
+
+a {
+    color: green;
+    text-decoration: none;
+}`}</code></pre>
+
+    <p>
+      Los estilos normales del autor tienen prioridad
+      sobre los estilos normales del navegador
+      cuando compiten por la misma propiedad.
+    </p>
+
+    <h3>2.4. La cascada actúa propiedad por propiedad</h3>
+
+    <p>
+      Un error frecuente consiste en pensar que
+      el navegador elige una regla completa
+      y descarta todas las demás.
+    </p>
+
+    <p>
+      En realidad, los conflictos se resuelven
+      individualmente para cada propiedad.
+    </p>
+
+    <pre><code>{`p {
+    color: blue;
+    font-size: 20px;
+}
+
+.aviso {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <pre><code>{`<p class="aviso">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Combinación de declaraciones de diferentes reglas"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso">Actividad pendiente</p>',
+          `p {
+            color: blue;
+            font-size: 20px;
+          }
+
+          .aviso {
+            color: purple;
+            font-weight: bold;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Valor aplicado</th>
+          <th>Procedencia</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>color</td>
+          <td>purple</td>
+          <td>.aviso</td>
+        </tr>
+
+        <tr>
+          <td>font-size</td>
+          <td>20px</td>
+          <td>p</td>
+        </tr>
+
+        <tr>
+          <td>font-weight</td>
+          <td>bold</td>
+          <td>.aviso</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <aside class="nota-esencial">
+
+      <strong>Recuerda</strong>
+
+      <p>
+        Que una regla pierda el conflicto para color
+        no significa que pierdan todas sus declaraciones.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       3. ORDEN DE APARICIÓN
+       ========================================= -->
+
+  <section id="orden">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>3. El orden de aparición de las reglas</h2></summary>
+
+    <p>
+      Vamos a comenzar con el conflicto más sencillo:
+      dos reglas con el mismo selector que modifican
+      una misma propiedad.
+    </p>
+
+    <pre><code>{`p {
+    color: blue;
+}
+
+p {
+    color: green;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Dos reglas con idéntica especificidad"
+        sandbox=""
+        srcdoc={preview(
+          '<p>¿De qué color será este párrafo?</p>',
+          'p { color: blue; } p { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El párrafo aparece de color verde.
+    </p>
+
+    <p>
+      Las declaraciones tienen el mismo origen,
+      la misma importancia y la misma especificidad.
+      Como los demás criterios de cascada también
+      coinciden, gana la que aparece después.
+    </p>
+
+    <h3>3.1. ¿Qué sucede si invertimos las reglas?</h3>
+
+    <pre><code>{`p {
+    color: green;
+}
+
+p {
+    color: blue;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Reglas anteriores con el orden invertido"
+        sandbox=""
+        srcdoc={preview(
+          '<p>¿De qué color será este párrafo?</p>',
+          'p { color: green; } p { color: blue; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Ahora gana la declaración de color azul.
+    </p>
+
+    <h3>3.2. El orden también importa entre diferentes clases</h3>
+
+    <pre><code>{`<p class="aviso urgente">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`.aviso {
+    color: purple;
+}
+
+.urgente {
+    color: red;
+}`}</code></pre>
+
+    <p>
+      Los dos selectores tienen la misma especificidad,
+      puesto que cada uno contiene una clase.
+    </p>
+
+    <p>
+      En estas condiciones gana .urgente,
+      porque su declaración aparece después.
+    </p>
+
+    <p>
+      El orden de los nombres de clase en el atributo
+      class del HTML no determina qué regla gana.
+    </p>
+
+    <!-- LABORATORIO 1 -->
+
+    <div class="laboratorio" id="lab-orden">
+
+      <h3>Laboratorio 1. Experimenta con el orden</h3>
+
+      <p>
+        Las dos reglas siguientes tienen exactamente
+        la misma especificidad.
+        Invierte su orden y observa el resultado.
+      </p>
+
+      <pre><code>{`<p class="aviso urgente">
+    Actividad pendiente
+</p>`}</code></pre>
+
+      <div class="lab-controles">
+
+        <label class="control-checkbox">
+
+          <input type="checkbox" data-invertir />
+
+          Invertir el orden de las reglas CSS
+
+        </label>
+
+        <label class="control-checkbox">
+
+          <input type="checkbox" data-html-invertido />
+
+          Invertir el orden de las clases en HTML
+
+        </label>
+
+      </div>
+
+      <p class="nombre-archivo">HTML utilizado</p>
+
+      <pre><code data-html></code></pre>
+
+      <p class="nombre-archivo">CSS activo</p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="resultado">
+
+        <iframe
+          class="preview-corta"
+          data-preview
+          title="Resultado del laboratorio de orden"
+          sandbox=""
+        ></iframe>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <Practice>
+
+      <p>
+        Escribe tres reglas CSS para seleccionar
+        todos los párrafos de un documento.
+      </p>
+
+      <p>
+        En cada regla establece un color diferente:
+        azul, verde y morado, respectivamente.
+      </p>
+
+      <p>
+        Antes de abrir el navegador,
+        intenta predecir el resultado.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`p {
+    color: blue;
+}
+
+p {
+    color: green;
+}
+
+p {
+    color: purple;
+}`}</code></pre>
+
+        <p>
+          El texto será morado porque todas
+          las declaraciones compiten en las mismas
+          condiciones y la última prevalece.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    <aside class="error">
+
+      <strong>No siempre gana la última regla</strong>
+
+      <p>
+        El orden de aparición solo resuelve
+        el conflicto cuando los criterios anteriores
+        de la cascada no han determinado un ganador.
+      </p>
+
+      <p>
+        A continuación estudiaremos uno de esos
+        criterios: la especificidad.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       4. ESPECIFICIDAD
+       ========================================= -->
+
+  <section id="especificidad">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>4. Qué es la especificidad</h2></summary>
+
+    <p>
+      La especificidad es un valor asociado a
+      los selectores CSS que permite comparar
+      su prioridad dentro de determinadas
+      condiciones de la cascada.
+    </p>
+
+    <p>
+      En los ejemplos habituales de una misma
+      hoja de estilos, cuando las declaraciones
+      tienen el mismo origen, importancia y capa,
+      un selector con mayor especificidad prevalece
+      sobre otro de menor especificidad.
+    </p>
+
+    <h3>4.1. Especificidad de los selectores básicos</h3>
+
+    <div class="jerarquia">
+
+      <div class="nivel nivel-id">
+
+        <strong>Mayor especificidad</strong>
+
+        <code>#mensaje</code>
+
+        <span>Selector de identificador</span>
+
+      </div>
+
+      <div class="nivel nivel-clase">
+
+        <code>.aviso</code>
+
+        <span>Selector de clase</span>
+
+      </div>
+
+      <div class="nivel nivel-etiqueta">
+
+        <code>p</code>
+
+        <span>Selector de etiqueta</span>
+
+      </div>
+
+      <div class="nivel nivel-universal">
+
+        <code>*</code>
+
+        <span>Selector universal</span>
+
+        <strong>Menor especificidad</strong>
+
+      </div>
+
+    </div>
+
+    <h3>4.2. Una clase frente a una etiqueta</h3>
+
+    <pre><code>{`<p class="aviso">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`.aviso {
+    color: purple;
+}
+
+p {
+    color: blue;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Una clase prevalece sobre una etiqueta"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso">Actividad pendiente</p>',
+          '.aviso { color: purple; } p { color: blue; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El resultado es morado.
+      Aunque el selector p aparece después,
+      .aviso tiene mayor especificidad.
+    </p>
+
+    <h3>4.3. Un identificador frente a una clase</h3>
+
+    <pre><code>{`<p class="aviso" id="mensaje">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`#mensaje {
+    color: green;
+}
+
+.aviso {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Un ID prevalece sobre una clase"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso" id="mensaje">Actividad pendiente</p>',
+          '#mensaje { color: green; } .aviso { color: purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El resultado es verde porque el selector
+      de identificador tiene mayor especificidad.
+    </p>
+
+    <!-- LABORATORIO 2 -->
+
+    <div class="laboratorio" id="lab-especificidad">
+
+      <h3>Laboratorio 2. Reglas CSS que compiten</h3>
+
+      <p>
+        Activa o desactiva las reglas.
+        También puedes invertir su orden para comprobar
+        si el resultado cambia.
+      </p>
+
+      <pre><code>{`<p class="aviso" id="mensaje">
+    Actividad pendiente
+</p>`}</code></pre>
+
+      <div class="reglas-lab">
+
+        <label class="regla-control">
+
+          <input
+            type="checkbox"
+            data-rule="etiqueta"
+            checked
+          />
+
+          <span>
+
+            <strong>p</strong>
+
+            <small>Especificidad: 0, 0, 1</small>
+
+            <code>color: blue;</code>
+
+          </span>
+
+        </label>
+
+        <label class="regla-control">
+
+          <input
+            type="checkbox"
+            data-rule="clase"
+            checked
+          />
+
+          <span>
+
+            <strong>.aviso</strong>
+
+            <small>Especificidad: 0, 1, 0</small>
+
+            <code>color: purple;</code>
+
+          </span>
+
+        </label>
+
+        <label class="regla-control">
+
+          <input
+            type="checkbox"
+            data-rule="id"
+            checked
+          />
+
+          <span>
+
+            <strong>#mensaje</strong>
+
+            <small>Especificidad: 1, 0, 0</small>
+
+            <code>color: green;</code>
+
+          </span>
+
+        </label>
+
+      </div>
+
+      <label class="control-checkbox">
+
+        <input type="checkbox" data-invertir />
+
+        Invertir el orden de las reglas CSS
+
+      </label>
+
+      <p class="nombre-archivo">CSS activo</p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="resultado">
+
+        <iframe
+          class="preview-corta"
+          data-preview
+          title="Resultado del laboratorio de especificidad"
+          sandbox=""
+        ></iframe>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <Practice>
+
+      <p>Realiza los siguientes experimentos:</p>
+
+      <ol>
+
+        <li>
+          Activa las tres reglas.
+          Comprueba qué color aparece.
+        </li>
+
+        <li>
+          Invierte su orden.
+          Comprueba si cambia el resultado.
+        </li>
+
+        <li>
+          Desactiva el selector de identificador.
+        </li>
+
+        <li>
+          Desactiva el selector de clase.
+        </li>
+
+        <li>
+          Desactiva todas las reglas.
+        </li>
+
+      </ol>
+
+      <details>
+
+        <summary>Conclusiones del laboratorio</summary>
+
+        <p>
+          El identificador gana mientras esté activo.
+          Si se elimina, prevalece la clase.
+          Si solamente queda la etiqueta,
+          se aplica su declaración.
+        </p>
+
+        <p>
+          Cuando no existe ninguna de esas reglas,
+          el párrafo recibe el color heredado de su padre.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       5. CÁLCULO DE ESPECIFICIDAD
+       ========================================= -->
+
+  <section id="calculo">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>5. Cómo calcular la especificidad</h2></summary>
+
+    <p>
+      Hasta ahora hemos comparado selectores
+      individuales. Sin embargo, una regla CSS
+      puede utilizar selectores que contienen
+      varias etiquetas, clases o identificadores.
+    </p>
+
+    <p>
+      Para calcular la especificidad de un selector
+      utilizamos tres componentes.
+    </p>
+
+    <div class="especificidad-diagrama">
+
+      <div class="componente-id">
+
+        <strong>A</strong>
+
+        <span>Identificadores</span>
+
+        <code>#id</code>
+
+      </div>
+
+      <div class="componente-clase">
+
+        <strong>B</strong>
+
+        <span>Clases, atributos y pseudoclases</span>
+
+        <code>.clase</code>
+
+        <code>[atributo]</code>
+
+        <code>:hover</code>
+
+      </div>
+
+      <div class="componente-etiqueta">
+
+        <strong>C</strong>
+
+        <span>Etiquetas y pseudoelementos</span>
+
+        <code>p</code>
+
+        <code>::before</code>
+
+      </div>
+
+    </div>
+
+    <p>
+      La especificidad se representa mediante
+      una combinación de tres números:
+      <strong>(A, B, C)</strong>.
+    </p>
+
+    <h3>5.1. Primer ejemplo: selector de etiqueta</h3>
+
+    <pre><code>p</code></pre>
+
+    <div class="contador-especificidad">
+
+      <span class="componente-id">0</span>
+      <span class="componente-clase">0</span>
+      <span class="componente-etiqueta">1</span>
+
+    </div>
+
+    <p>
+      No contiene identificadores ni clases.
+      Contiene una etiqueta.
+    </p>
+
+    <p>
+      Su especificidad es <strong>(0, 0, 1)</strong>.
+    </p>
+
+    <h3>5.2. Segundo ejemplo: selector de clase</h3>
+
+    <pre><code>.aviso</code></pre>
+
+    <div class="contador-especificidad">
+
+      <span class="componente-id">0</span>
+      <span class="componente-clase">1</span>
+      <span class="componente-etiqueta">0</span>
+
+    </div>
+
+    <p>
+      Contiene una clase y ningún identificador
+      ni etiqueta.
+    </p>
+
+    <p>
+      Su especificidad es <strong>(0, 1, 0)</strong>.
+    </p>
+
+    <h3>5.3. Tercer ejemplo: selector de identificador</h3>
+
+    <pre><code>#mensaje</code></pre>
+
+    <div class="contador-especificidad">
+
+      <span class="componente-id">1</span>
+      <span class="componente-clase">0</span>
+      <span class="componente-etiqueta">0</span>
+
+    </div>
+
+    <p>
+      Contiene un identificador.
+    </p>
+
+    <p>
+      Su especificidad es <strong>(1, 0, 0)</strong>.
+    </p>
+
+    <h3>5.4. Cuarto ejemplo: selector compuesto</h3>
+
+    <pre><code>p.aviso</code></pre>
+
+    <div class="contador-especificidad">
+
+      <span class="componente-id">0</span>
+      <span class="componente-clase">1</span>
+      <span class="componente-etiqueta">1</span>
+
+    </div>
+
+    <p>
+      Contiene una clase y una etiqueta.
+    </p>
+
+    <p>
+      Su especificidad es <strong>(0, 1, 1)</strong>.
+    </p>
+
+    <h3>5.5. Quinto ejemplo: selector complejo</h3>
+
+    <pre><code>#contenido article p.aviso</code></pre>
+
+    <div class="contador-especificidad">
+
+      <span class="componente-id">1</span>
+      <span class="componente-clase">1</span>
+      <span class="componente-etiqueta">2</span>
+
+    </div>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Parte del selector</th>
+          <th>Tipo</th>
+          <th>Componente</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>#contenido</td>
+          <td>Identificador</td>
+          <td>A</td>
+        </tr>
+
+        <tr>
+          <td>article</td>
+          <td>Etiqueta</td>
+          <td>C</td>
+        </tr>
+
+        <tr>
+          <td>p</td>
+          <td>Etiqueta</td>
+          <td>C</td>
+        </tr>
+
+        <tr>
+          <td>.aviso</td>
+          <td>Clase</td>
+          <td>B</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p>
+      Su especificidad es <strong>(1, 1, 2)</strong>.
+    </p>
+
+    <h3>5.6. Cómo se comparan los valores</h3>
+
+    <p>
+      Los componentes se comparan de izquierda a derecha.
+    </p>
+
+    <div class="pasos-comparacion">
+
+      <div>
+
+        <span class="numero">1</span>
+
+        <div>
+
+          <strong>Comparar identificadores</strong>
+
+          <p>
+            Si uno de los selectores tiene más
+            identificadores, tiene mayor especificidad.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <span class="numero">2</span>
+
+        <div>
+
+          <strong>Comparar clases, atributos y pseudoclases</strong>
+
+          <p>
+            Solo se compara este componente si
+            el número de identificadores coincide.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <span class="numero">3</span>
+
+        <div>
+
+          <strong>Comparar etiquetas y pseudoelementos</strong>
+
+          <p>
+            Solo se compara este componente si
+            los dos anteriores coinciden.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <h3>5.7. Ejemplos de comparación</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Selector A</th>
+          <th>Selector B</th>
+          <th>Mayor especificidad</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {[
+          ['p (0, 0, 1)', '.aviso (0, 1, 0)', '.aviso'],
+          ['.aviso (0, 1, 0)', 'p.aviso (0, 1, 1)', 'p.aviso'],
+          ['p.aviso (0, 1, 1)', '.aviso.urgente (0, 2, 0)', '.aviso.urgente'],
+          ['.aviso.urgente (0, 2, 0)', '#mensaje (1, 0, 0)', '#mensaje'],
+          ['article p (0, 0, 2)', 'p (0, 0, 1)', 'article p'],
+          ['p.aviso (0, 1, 1)', 'div .aviso (0, 1, 1)', 'Empate']
+        ].map(([a, b, ganador]) => (
+
+          <tr>
+            <td><code>{a}</code></td>
+            <td><code>{b}</code></td>
+            <td class="celda-ganadora">
+              <code>{ganador}</code>
+            </td>
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <aside class="error">
+
+      <strong>La especificidad no es un número decimal</strong>
+
+      <p>
+        En algunos manuales se utiliza una aproximación
+        que asigna 100 puntos a un ID, 10 puntos a una
+        clase y 1 punto a una etiqueta.
+      </p>
+
+      <p>
+        Puede servir como recurso de memorización
+        en ejemplos sencillos, pero no representa
+        correctamente todos los casos.
+      </p>
+
+      <p>
+        Diez clases no equivalen a un identificador.
+        Los componentes de especificidad se comparan
+        por separado y de izquierda a derecha.
+      </p>
+
+    </aside>
+
+    <!-- LABORATORIO 3 -->
+
+    <div class="laboratorio" id="lab-calculo">
+
+      <h3>Laboratorio 3. Comparador de especificidad</h3>
+
+      <p>
+        Selecciona dos selectores y comprueba
+        cuál tiene mayor especificidad.
+      </p>
+
+      <p>
+        Este laboratorio compara selectores.
+        Para que exista un conflicto real,
+        ambos deben coincidir con el mismo elemento
+        y competir por una misma propiedad.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          Selector A
+
+          <select data-selector-a>
+
+            {ejemplosEspecificidad.map(([selector, valor]) => (
+
+              <option
+                value={selector}
+                data-specificity={valor}
+                selected={selector === 'p.aviso'}
+              >
+                {selector}
+              </option>
+
+            ))}
+
+          </select>
+
+        </label>
+
+        <label>
+
+          Selector B
+
+          <select data-selector-b>
+
+            {ejemplosEspecificidad.map(([selector, valor]) => (
+
+              <option
+                value={selector}
+                data-specificity={valor}
+                selected={selector === '#mensaje'}
+              >
+                {selector}
+              </option>
+
+            ))}
+
+          </select>
+
+        </label>
+
+      </div>
+
+      <div class="comparacion-especificidad">
+
+        <div>
+
+          <strong>Selector A</strong>
+
+          <code data-name-a></code>
+
+          <div class="contador-especificidad">
+
+            <span class="componente-id" data-a="0">0</span>
+
+            <span class="componente-clase" data-a="1">0</span>
+
+            <span class="componente-etiqueta" data-a="2">0</span>
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <strong>Selector B</strong>
+
+          <code data-name-b></code>
+
+          <div class="contador-especificidad">
+
+            <span class="componente-id" data-b="0">0</span>
+
+            <span class="componente-clase" data-b="1">0</span>
+
+            <span class="componente-etiqueta" data-b="2">0</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+      </div>
+
+    </div>
+
+    <Practice>
+
+      <p>
+        Calcula la especificidad de los siguientes
+        selectores sin utilizar el laboratorio.
+      </p>
+
+      <ol>
+        <li><code>h2</code></li>
+        <li><code>.destacado</code></li>
+        <li><code>p.destacado</code></li>
+        <li><code>.aviso.urgente</code></li>
+        <li><code>#principal p</code></li>
+        <li><code>#principal article .aviso</code></li>
+      </ol>
+
+      <details>
+
+        <summary>Consultar soluciones</summary>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Selector</th>
+              <th>Especificidad</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr><td>h2</td><td>0, 0, 1</td></tr>
+            <tr><td>.destacado</td><td>0, 1, 0</td></tr>
+            <tr><td>p.destacado</td><td>0, 1, 1</td></tr>
+            <tr><td>.aviso.urgente</td><td>0, 2, 0</td></tr>
+            <tr><td>#principal p</td><td>1, 0, 1</td></tr>
+            <tr><td>#principal article .aviso</td><td>1, 1, 1</td></tr>
+
+          </tbody>
+
+        </table>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       6. OTROS SELECTORES
+       ========================================= -->
+
+  <section id="selectores-complejos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>6. Especificidad de otros selectores</h2></summary>
+
+    <p>
+      En el tema anterior estudiamos selectores
+      de atributo, pseudoclases, pseudoelementos
+      y combinadores.
+    </p>
+
+    <p>
+      Vamos a comprobar cómo afectan estos
+      selectores a la especificidad.
+    </p>
+
+    <h3>6.1. Selectores de atributo</h3>
+
+    <p>
+      Los selectores de atributo tienen el mismo
+      peso de especificidad que una clase.
+    </p>
+
+    <pre><code>{`[disabled]`}</code></pre>
+
+    <p>
+      Especificidad: <strong>(0, 1, 0)</strong>.
+    </p>
+
+    <pre><code>{`input[type="email"]`}</code></pre>
+
+    <p>
+      Contiene una etiqueta y un selector de atributo.
+    </p>
+
+    <p>
+      Especificidad: <strong>(0, 1, 1)</strong>.
+    </p>
+
+    <h3>6.2. Pseudoclases</h3>
+
+    <p>
+      Pseudoclases habituales como :hover, :focus,
+      :first-child y :nth-child() se contabilizan
+      en el componente de las clases.
+    </p>
+
+    <pre><code>{`a:hover {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      Contiene una etiqueta y una pseudoclase.
+    </p>
+
+    <p>
+      Especificidad: <strong>(0, 1, 1)</strong>.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Demostración de una pseudoclase hover"
+        sandbox=""
+        srcdoc={preview(
+          '<a href="#">Sitúa el puntero sobre este enlace</a>',
+          'a { color: blue; } a:hover { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Cuando situamos el puntero encima del enlace,
+      ambas reglas coinciden con el elemento.
+      La regla a:hover tiene mayor especificidad.
+    </p>
+
+    <p>
+      Cuando retiramos el puntero,
+      la pseudoclase :hover deja de coincidir.
+    </p>
+
+    <h3>6.3. Pseudoelementos</h3>
+
+    <p>
+      Los pseudoelementos se contabilizan
+      en el componente de las etiquetas.
+    </p>
+
+    <pre><code>{`p::first-letter {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      El selector contiene una etiqueta
+      y un pseudoelemento.
+    </p>
+
+    <p>
+      Especificidad: <strong>(0, 0, 2)</strong>.
+    </p>
+
+    <h3>6.4. Combinadores</h3>
+
+    <p>
+      Los combinadores expresan relaciones
+      entre elementos HTML.
+      No añaden especificidad por sí mismos.
+    </p>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Selector</th>
+          <th>Especificidad</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr><td>article p</td><td>0, 0, 2</td></tr>
+
+        <tr><td>article &gt; p</td><td>0, 0, 2</td></tr>
+
+        <tr><td>h2 + p</td><td>0, 0, 2</td></tr>
+
+        <tr><td>h2 ~ p</td><td>0, 0, 2</td></tr>
+
+      </tbody>
+
+    </table>
+
+    <p>
+      Aunque estos selectores tienen la misma
+      especificidad, no seleccionan necesariamente
+      los mismos elementos.
+    </p>
+
+    <h3>6.5. Selectores agrupados</h3>
+
+    <pre><code>{`h1, .aviso, #mensaje {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      La coma permite agrupar varios selectores
+      que comparten las mismas declaraciones.
+    </p>
+
+    <p>
+      No debemos sumar las especificidades
+      de todos los selectores de la lista.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Especificidad</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr><td>h1</td><td>0, 0, 1</td></tr>
+        <tr><td>.aviso</td><td>0, 1, 0</td></tr>
+        <tr><td>#mensaje</td><td>1, 0, 0</td></tr>
+
+      </tbody>
+
+    </table>
+
+    <p>
+      Cada selector conserva su especificidad.
+      Si varios selectores de la lista coinciden
+      con un elemento, se considera el de mayor
+      especificidad entre los que coinciden.
+    </p>
+
+    <details>
+
+      <summary>
+        Ampliación: pseudoclases con reglas especiales
+      </summary>
+
+      <p>
+        Algunas pseudoclases modernas tienen
+        un comportamiento especial al calcular
+        su especificidad.
+      </p>
+
+      <ul>
+
+        <li>
+          :is(), :not() y :has() toman la especificidad
+          del selector más específico de sus argumentos.
+        </li>
+
+        <li>
+          :where() tiene especificidad cero,
+          independientemente de sus argumentos.
+        </li>
+
+        <li>
+          :nth-child() y :nth-last-child() cuentan
+          como pseudoclases. Si incorporan una lista
+          de selectores mediante of, también suman
+          la mayor especificidad de esa lista.
+        </li>
+
+      </ul>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Selector</th>
+            <th>Especificidad</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td><code>p:not(.aviso)</code></td>
+            <td>0, 1, 1</td>
+          </tr>
+
+          <tr>
+            <td><code>:is(p, #mensaje)</code></td>
+            <td>1, 0, 0</td>
+          </tr>
+
+          <tr>
+            <td><code>:where(#mensaje)</code></td>
+            <td>0, 0, 0</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <p>
+        Estas particularidades se incluyen como
+        material de consulta. No es necesario
+        memorizarlas para los primeros ejercicios.
+      </p>
+
+    </details>
+
+    <h3>6.6. Tabla general de especificidades</h3>
+
+    <div class="tabla-scroll">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Selector</th>
+            <th>Especificidad</th>
+            <th>Explicación</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          {ejemplosEspecificidad.map(([selector, valor, explicacion]) => (
+
+            <tr>
+
+              <td><code>{selector}</code></td>
+
+              <td><strong>({valor})</strong></td>
+
+              <td>{explicacion}</td>
+
+            </tr>
+
+          ))}
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       7. ESTILOS EN LÍNEA
+       ========================================= -->
+
+  <section id="inline">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>7. Estilos en línea</h2></summary>
+
+    <p>
+      En el primer tema estudiamos tres formas
+      de incorporar CSS a un documento HTML:
+      estilos externos, internos y en línea.
+    </p>
+
+    <p>
+      Los estilos en línea se escriben mediante
+      el atributo style de un elemento.
+    </p>
+
+    <pre><code>{`<p style="color: red;">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <h3>7.1. Prioridad de los estilos en línea</h3>
+
+    <p>
+      Los estilos en línea normales tienen prioridad
+      sobre las declaraciones normales de autor
+      escritas mediante selectores.
+    </p>
+
+    <pre><code>{`<p id="mensaje" style="color: red;">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`#mensaje {
+    color: green;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Prioridad de un estilo en línea normal"
+        sandbox=""
+        srcdoc={preview(
+          '<p id="mensaje" style="color: red;">Actividad pendiente</p>',
+          '#mensaje { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El texto aparece de color rojo.
+      El estilo en línea normal prevalece
+      sobre la declaración normal del selector de ID.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Una aclaración técnica</strong>
+
+      <p>
+        Algunos manuales representan los estilos
+        en línea mediante un cuarto componente:
+        (1, 0, 0, 0).
+      </p>
+
+      <p>
+        Esta representación es una ayuda didáctica.
+        Los estilos en línea tienen una posición
+        especial en la cascada porque están asociados
+        directamente al elemento, no porque exista
+        un cuarto tipo de selector.
+      </p>
+
+    </aside>
+
+    <h3>7.2. CSS interno frente a CSS externo</h3>
+
+    <p>
+      Un estilo interno no tiene automáticamente
+      más prioridad que un estilo externo.
+    </p>
+
+    <p>
+      Ambos pueden pertenecer al mismo origen
+      de autor y competir según los criterios
+      habituales de la cascada.
+    </p>
+
+    <pre><code>{`<head>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        p {
+            color: green;
+        }
+    </style>
+
+</head>`}</code></pre>
+
+    <p>
+      Supongamos que estilos.css contiene:
+    </p>
+
+    <pre><code>{`p {
+    color: blue;
+}`}</code></pre>
+
+    <p>
+      Si no intervienen otros criterios de prioridad,
+      prevalece el verde porque la hoja interna
+      aparece después en el documento.
+    </p>
+
+    <p>
+      Si intercambiamos el orden del enlace
+      y del elemento style, el resultado
+      puede ser diferente.
+    </p>
+
+    <p>
+      El orden depende de la posición de las hojas
+      de estilos, no de cuál termina de descargarse antes.
+    </p>
+
+    <h3>7.3. Por qué recomendamos hojas de estilos externas</h3>
+
+    <p>
+      Los estilos externos permiten centralizar
+      las reglas CSS, reutilizarlas en varias páginas
+      y mantener separado el contenido HTML
+      de su presentación.
+    </p>
+
+    <p>
+      Utilizar estilos en línea de manera habitual
+      dificulta la reutilización y puede complicar
+      la resolución de conflictos.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       8. HERENCIA
+       ========================================= -->
+
+  <section id="herencia">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>8. Qué es la herencia en CSS</h2></summary>
+
+    <p>
+      En HTML los elementos se organizan
+      formando una estructura jerárquica.
+    </p>
+
+    <p>
+      Un elemento puede contener otros elementos
+      que se denominan hijos o descendientes.
+    </p>
+
+    <pre><code>{`<div class="contenedor">
+
+    <h2>Información</h2>
+
+    <p>
+        Estoy aprendiendo
+        <strong>CSS</strong>.
+    </p>
+
+</div>`}</code></pre>
+
+    <h3>8.1. Relaciones de parentesco en HTML</h3>
+
+    <figure class="arbol-herencia">
+
+      <svg
+        viewBox="0 0 420 270"
+        role="img"
+        aria-labelledby="titulo-arbol"
+      >
+
+        <title id="titulo-arbol">
+          Árbol de elementos padre e hijos
+        </title>
+
+        <g
+          fill="none"
+          stroke="#9683B1"
+          stroke-width="2"
+        >
+
+          <path d="M210 62 V90 H100 V120" />
+
+          <path d="M210 90 H320 V120" />
+
+          <path d="M320 168 V210" />
+
+        </g>
+
+        <rect
+          x="135" y="12"
+          width="150" height="50"
+          rx="4"
+          fill="#F2EBFA"
+          stroke="#6D3FA9"
+        />
+
+        <text
+          x="210" y="32"
+          text-anchor="middle"
+          font-size="15"
+          font-weight="bold"
+          fill="#6D3FA9"
+        >
+          div
+        </text>
+
+        <text
+          x="210" y="50"
+          text-anchor="middle"
+          font-size="12"
+          fill="#272332"
+        >
+          Elemento padre
+        </text>
+
+        <rect
+          x="30" y="120"
+          width="140" height="48"
+          rx="4"
+          fill="#E9F6EF"
+          stroke="#24856A"
+        />
+
+        <text
+          x="100" y="140"
+          text-anchor="middle"
+          font-size="15"
+          font-weight="bold"
+          fill="#17684F"
+        >
+          h2
+        </text>
+
+        <text
+          x="100" y="156"
+          text-anchor="middle"
+          font-size="12"
+          fill="#272332"
+        >
+          Hijo de div
+        </text>
+
+        <rect
+          x="250" y="120"
+          width="140" height="48"
+          rx="4"
+          fill="#E9F6EF"
+          stroke="#24856A"
+        />
+
+        <text
+          x="320" y="140"
+          text-anchor="middle"
+          font-size="15"
+          font-weight="bold"
+          fill="#17684F"
+        >
+          p
+        </text>
+
+        <text
+          x="320" y="156"
+          text-anchor="middle"
+          font-size="12"
+          fill="#272332"
+        >
+          Hijo de div
+        </text>
+
+        <rect
+          x="250" y="210"
+          width="140" height="48"
+          rx="4"
+          fill="#FCEAF3"
+          stroke="#D94F91"
+        />
+
+        <text
+          x="320" y="230"
+          text-anchor="middle"
+          font-size="15"
+          font-weight="bold"
+          fill="#93345F"
+        >
+          strong
+        </text>
+
+        <text
+          x="320" y="247"
+          text-anchor="middle"
+          font-size="12"
+          fill="#272332"
+        >
+          Hijo de p
+        </text>
+
+      </svg>
+
+      <figcaption>
+
+        El encabezado y el párrafo son hijos
+        del div. Strong es hijo del párrafo
+        y descendiente del div.
+
+      </figcaption>
+
+    </figure>
+
+    <h3>8.2. La transmisión de propiedades</h3>
+
+    <p>
+      Algunas propiedades CSS pueden transmitir
+      sus valores desde un elemento padre
+      hacia sus hijos.
+    </p>
+
+    <p>
+      Este comportamiento se denomina herencia.
+    </p>
+
+    <pre><code>{`.contenedor {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Herencia del color desde un elemento padre"
+        sandbox=""
+        srcdoc={preview(
+          `<div class="contenedor">
+             <h2>Información</h2>
+             <p>Estoy aprendiendo <strong>CSS</strong>.</p>
+           </div>`,
+          '.contenedor { color: purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Aunque solamente hemos seleccionado el div,
+      el encabezado, el párrafo y el elemento strong
+      aparecen de color morado.
+    </p>
+
+    <p>
+      Esto sucede porque color es una propiedad
+      que se hereda de forma natural.
+    </p>
+
+    <h3>8.3. La herencia se produce de padre a hijo</h3>
+
+    <p>
+      El párrafo recibe el color de su padre,
+      y el elemento strong recibe el color
+      del párrafo.
+    </p>
+
+    <p>
+      Los valores pueden transmitirse sucesivamente
+      a través de varios niveles del documento.
+    </p>
+
+    <div class="cadena-herencia">
+
+      <div>
+
+        <strong>div</strong>
+
+        <code>color: purple;</code>
+
+        <small>Valor declarado</small>
+
+      </div>
+
+      <span aria-hidden="true">↓</span>
+
+      <div>
+
+        <strong>p</strong>
+
+        <code>color: purple;</code>
+
+        <small>Valor heredado</small>
+
+      </div>
+
+      <span aria-hidden="true">↓</span>
+
+      <div>
+
+        <strong>strong</strong>
+
+        <code>color: purple;</code>
+
+        <small>Valor heredado</small>
+
+      </div>
+
+    </div>
+
+    <h3>8.4. Utilizar body para establecer estilos generales</h3>
+
+    <p>
+      La herencia permite establecer determinados
+      estilos generales para todo el documento
+      sin repetirlos en cada elemento.
+    </p>
+
+    <pre><code>{`body {
+    color: #272332;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}`}</code></pre>
+
+    <p>
+      Muchas etiquetas del documento recibirán
+      estos valores a través de la herencia,
+      siempre que no tengan otras declaraciones
+      aplicables que establezcan valores diferentes.
+    </p>
+
+    <p>
+      Por ejemplo, un encabezado puede conservar
+      un tamaño de letra propio debido a las reglas
+      predeterminadas del navegador.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Ventaja de la herencia</strong>
+
+      <p>
+        Permite crear hojas de estilos más sencillas,
+        coherentes y fáciles de mantener,
+        evitando repetir las mismas declaraciones.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       9. PROPIEDADES HEREDABLES
+       ========================================= -->
+
+  <section id="propiedades-heredables">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>9. Propiedades heredables y no heredables</h2></summary>
+
+    <p>
+      No todas las propiedades CSS se heredan.
+      Cada propiedad tiene definido si su
+      comportamiento natural es heredable o no.
+    </p>
+
+    <p>
+      En general, muchas propiedades relacionadas
+      con el texto se heredan, mientras que las
+      relacionadas con las dimensiones y los espacios
+      de una caja no suelen hacerlo.
+    </p>
+
+    <h3>9.1. Propiedades que se heredan</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Propiedad</th>
+          <th>Función</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {propiedadesHeredables.map(([propiedad, descripcion]) => (
+
+          <tr>
+
+            <td><code>{propiedad}</code></td>
+
+            <td>{descripcion}</td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h3>9.2. Propiedades que no se heredan</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Propiedad</th>
+          <th>Función</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {propiedadesNoHeredables.map(([propiedad, descripcion]) => (
+
+          <tr>
+
+            <td><code>{propiedad}</code></td>
+
+            <td>{descripcion}</td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <p>
+      Estudiaremos estas propiedades con mayor
+      profundidad en los siguientes temas.
+      Por ahora basta con comprender la diferencia
+      entre su comportamiento heredable y no heredable.
+    </p>
+
+    <h3>9.3. Ejemplo de una propiedad heredable</h3>
+
+    <pre><code>{`div {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="El hijo hereda el color del padre"
+        sandbox=""
+        srcdoc={preview(
+          `<div>
+             Texto del padre
+             <p>Texto del hijo</p>
+           </div>`,
+          'div { color: purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Tanto el texto del padre como el del hijo
+      aparecen de color morado.
+    </p>
+
+    <h3>9.4. Ejemplo de una propiedad no heredable</h3>
+
+    <pre><code>{`div {
+    border: 3px solid purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="El hijo no hereda el borde del padre"
+        sandbox=""
+        srcdoc={preview(
+          `<div>
+             Texto del padre
+             <p>Texto del hijo</p>
+           </div>`,
+          'div { border: 3px solid purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El div tiene un borde, pero el párrafo
+      no recibe un borde propio.
+    </p>
+
+    <h3>9.5. Ver el fondo del padre no significa heredarlo</h3>
+
+    <p>
+      Existe una confusión frecuente cuando
+      trabajamos con los colores de fondo.
+    </p>
+
+    <pre><code>{`div {
+    background-color: lavender;
+}`}</code></pre>
+
+    <pre><code>{`<div>
+    Texto del padre
+    <p>Texto del hijo</p>
+</div>`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Fondo del padre visible a través del hijo"
+        sandbox=""
+        srcdoc={preview(
+          '<div>Texto del padre<p>Texto del hijo</p></div>',
+          'div { background-color: lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Parece que el párrafo también tiene fondo lavanda.
+      Sin embargo, background-color no es heredable.
+    </p>
+
+    <p>
+      El fondo inicial del párrafo es transparente.
+      Por eso podemos ver a través de él el fondo
+      que pertenece a su elemento padre.
+    </p>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>Fondo transparente del hijo</figcaption>
+
+        <div class="padre-fondo">
+
+          Elemento padre
+
+          <p class="hijo-transparente">
+            Hijo transparente
+          </p>
+
+        </div>
+
+        <p class="pie-muestra">
+          Se ve el fondo del padre.
+        </p>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>Fondo propio del hijo</figcaption>
+
+        <div class="padre-fondo">
+
+          Elemento padre
+
+          <p class="hijo-fondo-propio">
+            Hijo con fondo blanco
+          </p>
+
+        </div>
+
+        <p class="pie-muestra">
+          El fondo blanco pertenece al hijo.
+        </p>
+
+      </figure>
+
+    </div>
+
+    <aside class="error">
+
+      <strong>Apariencia visual y herencia no son lo mismo</strong>
+
+      <p>
+        Una propiedad puede afectar visualmente
+        al conjunto de un elemento y sus descendientes
+        sin que los hijos estén heredando su valor.
+      </p>
+
+      <p>
+        Esto sucede, por ejemplo, con opacity.
+        Si aplicamos opacidad al padre, también
+        se atenúa visualmente su contenido,
+        pero opacity no es una propiedad heredable.
+      </p>
+
+    </aside>
+
+    <!-- LABORATORIO 4 -->
+
+    <div class="laboratorio" id="lab-herencia">
+
+      <h3>Laboratorio 4. Comprueba qué propiedades se heredan</h3>
+
+      <p>
+        Selecciona una propiedad para aplicarla
+        exclusivamente al elemento padre.
+        Observa qué sucede con el párrafo hijo.
+      </p>
+
+      <pre><code>{`<div class="padre">
+    Texto del padre
+
+    <p class="hijo">
+        Texto del hijo
+    </p>
+</div>`}</code></pre>
+
+      <label class="control">
+
+        Propiedad aplicada al padre
+
+        <select data-property>
+
+          <option value="color">color</option>
+
+          <option value="font-family">font-family</option>
+
+          <option value="font-size">font-size</option>
+
+          <option value="font-weight">font-weight</option>
+
+          <option value="text-align">text-align</option>
+
+          <option value="background-color">background-color</option>
+
+          <option value="border">border</option>
+
+          <option value="padding">padding</option>
+
+          <option value="opacity">opacity</option>
+
+        </select>
+
+      </label>
+
+      <label class="control-checkbox">
+
+        <input type="checkbox" data-override />
+
+        Aplicar un valor propio a la misma propiedad en el hijo
+
+      </label>
+
+      <p class="nombre-archivo">CSS activo</p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="resultado">
+
+        <iframe
+          data-preview
+          title="Laboratorio de propiedades heredables"
+          sandbox=""
+        ></iframe>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <Practice>
+
+      <p>
+        Crea un div que contenga un encabezado
+        y dos párrafos.
+      </p>
+
+      <p>
+        Aplica al div las siguientes declaraciones:
+      </p>
+
+      <pre><code>{`div {
+    color: green;
+    font-family: Arial, sans-serif;
+    border: 2px solid purple;
+}`}</code></pre>
+
+      <p>
+        Antes de abrir el navegador, responde:
+        ¿qué propiedades recibirán automáticamente
+        el encabezado y los párrafos?
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <p>
+          Los elementos hijos heredarán color y
+          font-family, siempre que no tengan
+          otras declaraciones aplicables.
+        </p>
+
+        <p>
+          El borde pertenece únicamente al div.
+          Los hijos no tendrán un borde propio.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       10. CASCADA FRENTE A HERENCIA
+       ========================================= -->
+
+  <section id="diferencias">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>10. Diferencias entre cascada y herencia</h2></summary>
+
+    <p>
+      Este apartado es especialmente importante.
+      Comprender esta diferencia nos permitirá
+      resolver numerosos problemas de CSS.
+    </p>
+
+    <h3>10.1. Conflicto de especificidad</h3>
+
+    <pre><code>{`<p class="aviso">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`p {
+    color: blue;
+}
+
+.aviso {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      Las dos reglas seleccionan directamente
+      el mismo párrafo.
+    </p>
+
+    <p>
+      Ambas modifican la propiedad color.
+      Existe un conflicto que se resuelve
+      mediante la cascada.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Conflicto de especificidad sobre el mismo elemento"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso">Actividad pendiente</p>',
+          'p { color: blue; } .aviso { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Gana .aviso porque tiene mayor especificidad
+      en las condiciones de este ejemplo.
+    </p>
+
+    <h3>10.2. Herencia entre elementos diferentes</h3>
+
+    <pre><code>{`<div id="contenedor">
+
+    Texto del padre
+
+    <p>Texto del hijo</p>
+
+</div>`}</code></pre>
+
+    <pre><code>{`#contenedor {
+    color: purple;
+}
+
+p {
+    color: green;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Una declaración directa prevalece frente a la herencia"
+        sandbox=""
+        srcdoc={preview(
+          '<div id="contenedor">Texto del padre<p>Texto del hijo</p></div>',
+          '#contenedor { color: purple; } p { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El div aparece morado, pero el párrafo
+      aparece verde.
+    </p>
+
+    <p>
+      El selector #contenedor tiene mayor
+      especificidad que p.
+      Sin embargo, no seleccionan el mismo elemento.
+    </p>
+
+    <p>
+      El ID selecciona al padre y p selecciona al hijo.
+    </p>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>Competición de especificidad</figcaption>
+
+        <svg viewBox="0 0 280 180" role="img"
+          aria-label="Dos selectores compiten por el color del mismo párrafo">
+
+          <rect x="12" y="12" width="120" height="45"
+            fill="#F2EBFA" stroke="#6D3FA9" rx="3" />
+
+          <rect x="148" y="12" width="120" height="45"
+            fill="#E9F6EF" stroke="#24856A" rx="3" />
+
+          <text x="72" y="30" text-anchor="middle"
+            font-size="14" fill="#6D3FA9">p</text>
+
+          <text x="72" y="46" text-anchor="middle"
+            font-size="11" fill="#272332">color: blue</text>
+
+          <text x="208" y="30" text-anchor="middle"
+            font-size="14" fill="#17684F">.aviso</text>
+
+          <text x="208" y="46" text-anchor="middle"
+            font-size="11" fill="#272332">color: green</text>
+
+          <path d="M72 57 V85 L140 112"
+            stroke="#9683B1" fill="none" stroke-width="2" />
+
+          <path d="M208 57 V85 L140 112"
+            stroke="#24856A" fill="none" stroke-width="3" />
+
+          <rect x="45" y="112" width="190" height="53"
+            fill="#E9F6EF" stroke="#24856A" rx="3" />
+
+          <text x="140" y="134" text-anchor="middle"
+            font-size="14" font-weight="bold" fill="#17684F">
+            p.aviso
+          </text>
+
+          <text x="140" y="151" text-anchor="middle"
+            font-size="11" fill="#17684F">
+            Gana color: green
+          </text>
+
+        </svg>
+
+        <p class="pie-muestra">
+          Dos declaraciones compiten por la misma
+          propiedad del mismo elemento.
+        </p>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>Herencia y declaración directa</figcaption>
+
+        <svg viewBox="0 0 280 180" role="img"
+          aria-label="El padre tiene color morado y el hijo tiene un color verde declarado">
+
+          <rect x="45" y="12" width="190" height="55"
+            fill="#F2EBFA" stroke="#6D3FA9" rx="3" />
+
+          <text x="140" y="34" text-anchor="middle"
+            font-size="14" font-weight="bold" fill="#6D3FA9">
+            #contenedor
+          </text>
+
+          <text x="140" y="52" text-anchor="middle"
+            font-size="12" fill="#6D3FA9">
+            color: purple
+          </text>
+
+          <line x1="140" y1="67" x2="140" y2="111"
+            stroke="#9683B1" stroke-width="2"
+            stroke-dasharray="4 4" />
+
+          <rect x="45" y="111" width="190" height="55"
+            fill="#E9F6EF" stroke="#24856A" rx="3" />
+
+          <text x="140" y="133" text-anchor="middle"
+            font-size="14" font-weight="bold" fill="#17684F">
+            p
+          </text>
+
+          <text x="140" y="151" text-anchor="middle"
+            font-size="12" fill="#17684F">
+            color: green propio
+          </text>
+
+        </svg>
+
+        <p class="pie-muestra">
+          Son elementos diferentes. No existe
+          una competición de especificidad entre ellos.
+        </p>
+
+      </figure>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Regla fundamental</strong>
+
+      <p>
+        Un valor declarado directamente sobre
+        un elemento prevalece frente al valor
+        que recibiría naturalmente por herencia.
+      </p>
+
+      <p>
+        No importa que el selector utilizado
+        en el padre tenga mayor especificidad.
+      </p>
+
+    </aside>
+
+    <h3>10.3. Incluso !important en el padre tiene un límite</h3>
+
+    <pre><code>{`#contenedor {
+    color: purple !important;
+}
+
+p {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      Si el párrafo está dentro del contenedor,
+      seguirá siendo verde en este ejemplo.
+    </p>
+
+    <p>
+      La importancia de una declaración
+      no se transmite por herencia.
+      El hijo tiene su propia declaración de color.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        title="Una declaración del hijo frente a un valor heredable importante del padre"
+        sandbox=""
+        srcdoc={preview(
+          '<div id="contenedor">Texto del padre<p>Texto del hijo</p></div>',
+          '#contenedor { color: purple !important; } p { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <Practice>
+
+      <p>
+        Analiza el siguiente código e indica
+        qué color tendrá cada elemento.
+      </p>
+
+      <pre><code>{`<section id="principal">
+
+    <h2>Información</h2>
+
+    <p>Primer párrafo</p>
+
+    <p class="aviso">Segundo párrafo</p>
+
+</section>`}</code></pre>
+
+      <pre><code>{`#principal {
+    color: purple;
+}
+
+p {
+    color: blue;
+}
+
+.aviso {
+    color: green;
+}`}</code></pre>
+
+      <details>
+
+        <summary>Consultar solución razonada</summary>
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Elemento</th>
+              <th>Color</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>section</td>
+              <td>Morado</td>
+              <td>Declaración propia.</td>
+            </tr>
+
+            <tr>
+              <td>h2</td>
+              <td>Morado</td>
+              <td>Herencia.</td>
+            </tr>
+
+            <tr>
+              <td>Primer párrafo</td>
+              <td>Azul</td>
+              <td>Declaración directa mediante p.</td>
+            </tr>
+
+            <tr>
+              <td>Segundo párrafo</td>
+              <td>Verde</td>
+              <td>.aviso prevalece sobre p.</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       11. VALORES ESPECIALES
+       ========================================= -->
+
+  <section id="valores-especiales">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>11. Los valores inherit, initial y unset</h2></summary>
+
+    <p>
+      CSS permite utilizar determinados valores
+      especiales para controlar cómo obtiene
+      un elemento el valor de una propiedad.
+    </p>
+
+    <p>
+      Estos valores pueden aplicarse a muchas
+      propiedades CSS.
+    </p>
+
+    <h3>11.1. inherit</h3>
+
+    <p>
+      El valor inherit permite solicitar
+      el valor calculado de esa propiedad
+      en el elemento padre.
+    </p>
+
+    <pre><code>{`div {
+    color: purple;
+}
+
+p {
+    color: inherit;
+}`}</code></pre>
+
+    <p>
+      El párrafo utilizará el color de su padre.
+    </p>
+
+    <h4>Forzar la herencia de una propiedad no heredable</h4>
+
+    <pre><code>{`.padre {
+    border: 3px solid purple;
+}
+
+.hijo {
+    border: inherit;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Forzar la herencia de un borde"
+        sandbox=""
+        srcdoc={preview(
+          '<div class="padre">Padre<p class="hijo">Hijo</p></div>',
+          '.padre { border: 3px solid purple; } .hijo { border: inherit; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Aunque border no se hereda de forma natural,
+      inherit permite que el hijo utilice los
+      valores correspondientes del borde del padre.
+    </p>
+
+    <h3>11.2. initial</h3>
+
+    <p>
+      El valor initial establece el valor inicial
+      definido por CSS para una propiedad.
+    </p>
+
+    <pre><code>{`.padre {
+    color: purple;
+}
+
+.hijo {
+    color: initial;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Aplicación del valor initial"
+        sandbox=""
+        srcdoc={preview(
+          '<div class="padre">Padre<p class="hijo">Hijo</p></div>',
+          '.padre { color: purple; } .hijo { color: initial; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El hijo no recibe el color morado del padre.
+      Utiliza el valor inicial de color definido
+      por CSS, que en una presentación normal clara
+      suele corresponder a un color oscuro.
+    </p>
+
+    <aside class="error">
+
+      <strong>Initial no significa estilo HTML predeterminado</strong>
+
+      <p>
+        El valor inicial de font-weight es normal.
+        Si aplicamos font-weight: initial a un h1,
+        podemos eliminar su negrita habitual.
+      </p>
+
+      <p>
+        Esto demuestra que el valor inicial
+        de una propiedad no tiene por qué coincidir
+        con el estilo predeterminado de una etiqueta.
+      </p>
+
+    </aside>
+
+    <h3>11.3. unset</h3>
+
+    <p>
+      El valor unset se comporta de dos maneras
+      dependiendo de la propiedad.
+    </p>
+
+    <ul>
+
+      <li>
+        Si la propiedad es heredable,
+        actúa como inherit.
+      </li>
+
+      <li>
+        Si la propiedad no es heredable,
+        actúa como initial.
+      </li>
+
+    </ul>
+
+    <pre><code>{`.padre {
+    color: purple;
+    border: 3px solid purple;
+}
+
+.hijo {
+    color: unset;
+    border: unset;
+}`}</code></pre>
+
+    <p>
+      El hijo recibe el color del padre
+      porque color es heredable.
+    </p>
+
+    <p>
+      En cambio, no recibe un borde propio
+      porque border no es heredable.
+    </p>
+
+    <h3>11.4. Tabla comparativa</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Valor</th>
+          <th>Comportamiento</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td><code>inherit</code></td>
+          <td>Solicita el valor del padre.</td>
+        </tr>
+
+        <tr>
+          <td><code>initial</code></td>
+          <td>Solicita el valor inicial de CSS.</td>
+        </tr>
+
+        <tr>
+          <td><code>unset</code></td>
+          <td>
+            Hereda si la propiedad es heredable.
+            En caso contrario utiliza su valor inicial.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- LABORATORIO 5 -->
+
+    <div class="laboratorio" id="lab-valores">
+
+      <h3>Laboratorio 5. Valores especiales</h3>
+
+      <p>
+        El elemento padre tiene texto morado y
+        borde morado. Cambia el valor que se aplica
+        a las propiedades del hijo.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          Propiedad
+
+          <select data-property>
+
+            <option value="color">color</option>
+
+            <option value="border">border</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          Valor aplicado al hijo
+
+          <select data-value>
+
+            <option value="normal">Sin declaración propia</option>
+
+            <option value="inherit">inherit</option>
+
+            <option value="initial">initial</option>
+
+            <option value="unset">unset</option>
+
+          </select>
+
+        </label>
+
+      </div>
+
+      <p class="nombre-archivo">CSS activo</p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="resultado">
+
+        <iframe
+          data-preview
+          title="Demostración de inherit, initial y unset"
+          sandbox=""
+        ></iframe>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       12. IMPORTANT
+       ========================================= -->
+
+  <section id="important">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>12. La declaración !important</h2></summary>
+
+    <p>
+      Hasta ahora hemos comparado declaraciones
+      normales de una misma procedencia.
+    </p>
+
+    <p>
+      CSS permite marcar una declaración
+      como importante mediante !important.
+    </p>
+
+    <pre><code>{`p {
+    color: red !important;
+}`}</code></pre>
+
+    <p>
+      Important no modifica la especificidad
+      del selector.
+    </p>
+
+    <p>
+      Modifica la importancia de la declaración,
+      que es un criterio considerado antes
+      que la especificidad.
+    </p>
+
+    <h3>12.1. Una declaración importante frente a una normal</h3>
+
+    <pre><code>{`<p id="mensaje">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`p {
+    color: red !important;
+}
+
+#mensaje {
+    color: green;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Una declaración importante frente a un ID normal"
+        sandbox=""
+        srcdoc={preview(
+          '<p id="mensaje">Actividad pendiente</p>',
+          'p { color: red !important; } #mensaje { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El texto será rojo.
+    </p>
+
+    <p>
+      Aunque #mensaje tiene mayor especificidad,
+      su declaración es normal.
+      En este ejemplo, la declaración importante
+      tiene prioridad.
+    </p>
+
+    <h3>12.2. Cuando ambas declaraciones son importantes</h3>
+
+    <pre><code>{`p {
+    color: red !important;
+}
+
+#mensaje {
+    color: green !important;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Dos declaraciones importantes en conflicto"
+        sandbox=""
+        srcdoc={preview(
+          '<p id="mensaje">Actividad pendiente</p>',
+          'p { color: red !important; } #mensaje { color: green !important; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Ahora ambas declaraciones tienen la misma
+      importancia y pertenecen al mismo origen
+      y a la misma capa.
+    </p>
+
+    <p>
+      Se compara la especificidad.
+      Gana #mensaje y el resultado es verde.
+    </p>
+
+    <h3>12.3. Important frente a un estilo en línea normal</h3>
+
+    <pre><code>{`<p style="color: blue;">
+    Actividad pendiente
+</p>`}</code></pre>
+
+    <pre><code>{`p {
+    color: red !important;
+}`}</code></pre>
+
+    <p>
+      En este caso el texto será rojo.
+      La declaración importante del autor
+      tiene prioridad sobre el estilo
+      en línea normal.
+    </p>
+
+    <aside class="error">
+
+      <strong>Important no significa prioridad absoluta</strong>
+
+      <p>
+        Existen otros criterios de cascada, como
+        los orígenes, las capas y las transiciones,
+        que pueden influir en el resultado.
+      </p>
+
+      <p>
+        Por ejemplo, las declaraciones importantes
+        del usuario tienen prioridad sobre las
+        declaraciones importantes del autor.
+      </p>
+
+    </aside>
+
+    <!-- LABORATORIO 6 -->
+
+    <div class="laboratorio" id="lab-important">
+
+      <h3>Laboratorio 6. Importancia frente a especificidad</h3>
+
+      <p>
+        Las dos reglas seleccionan el mismo párrafo.
+        Marca una o las dos declaraciones como
+        importantes y observa el resultado.
+      </p>
+
+      <pre><code>{`<p class="aviso" id="mensaje">
+    Actividad pendiente
+</p>`}</code></pre>
+
+      <div class="lab-controles">
+
+        <label class="control-checkbox">
+
+          <input type="checkbox" data-important="clase" />
+
+          Añadir !important a la declaración de .aviso
+
+        </label>
+
+        <label class="control-checkbox">
+
+          <input type="checkbox" data-important="id" />
+
+          Añadir !important a la declaración de #mensaje
+
+        </label>
+
+        <label class="control-checkbox">
+
+          <input type="checkbox" data-invertir />
+
+          Invertir el orden de las reglas
+
+        </label>
+
+      </div>
+
+      <pre><code data-code></code></pre>
+
+      <div class="resultado">
+
+        <iframe
+          class="preview-corta"
+          data-preview
+          title="Resultado del laboratorio de importancia"
+          sandbox=""
+        ></iframe>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <h3>12.4. Por qué debemos evitar abusar de !important</h3>
+
+    <p>
+      Si utilizamos !important cada vez que
+      encontramos un conflicto, la hoja de estilos
+      puede volverse difícil de mantener.
+    </p>
+
+    <pre><code>{`/* Evita convertir esto en una práctica habitual */
+
+p {
+    color: blue !important;
+}
+
+.aviso {
+    color: green !important;
+}
+
+#mensaje {
+    color: red !important;
+}`}</code></pre>
+
+    <p>
+      Antes de añadir !important debemos comprobar:
+    </p>
+
+    <ul>
+
+      <li>Si estamos seleccionando el elemento correcto.</li>
+
+      <li>Si existe otra declaración más específica.</li>
+
+      <li>Si el orden de las reglas es adecuado.</li>
+
+      <li>Si existe un estilo en línea.</li>
+
+      <li>Si podemos simplificar la estructura del CSS.</li>
+
+    </ul>
+
+    <p>
+      Important es una herramienta válida que
+      puede resultar necesaria en situaciones concretas.
+      No debe utilizarse como solución automática
+      a cualquier problema de estilos.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       13. RESOLUCIÓN DE CONFLICTOS
+       ========================================= -->
+
+  <section id="resolucion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>13. Cómo resuelve el navegador los conflictos</h2></summary>
+
+    <p>
+      Ya conocemos los conceptos principales.
+      Vamos a reunirlos para comprender cómo
+      determina el navegador el valor de una propiedad.
+    </p>
+
+    <h3>13.1. Primer paso: identificar las reglas aplicables</h3>
+
+    <p>
+      El navegador identifica las declaraciones
+      que pueden aplicarse a un elemento.
+    </p>
+
+    <p>
+      No basta con que un selector tenga mucha
+      especificidad. Debe coincidir con el elemento.
+    </p>
+
+    <pre><code>{`<p class="aviso">Actividad pendiente</p>`}</code></pre>
+
+    <pre><code>{`#mensaje {
+    color: red;
+}
+
+.aviso {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      La primera regla no coincide con el párrafo,
+      porque este no tiene id="mensaje".
+    </p>
+
+    <p>
+      Solamente la segunda regla puede
+      establecer su color en este ejemplo.
+    </p>
+
+    <h3>13.2. Segundo paso: resolver la cascada</h3>
+
+    <p>
+      Para los ejercicios de este manual,
+      trabajaremos principalmente con declaraciones
+      de autor sin capas ni otros mecanismos avanzados.
+    </p>
+
+    <div class="flujo-cascada">
+
+      <div class="flujo-paso">
+
+        <span>1</span>
+
+        <strong>Relevancia</strong>
+
+        <p>
+          ¿Coincide la regla con el elemento?
+          ¿Se cumplen sus condiciones de aplicación?
+        </p>
+
+      </div>
+
+      <div class="flujo-flecha" aria-hidden="true">↓</div>
+
+      <div class="flujo-paso">
+
+        <span>2</span>
+
+        <strong>Origen e importancia</strong>
+
+        <p>
+          Se considera la procedencia de las declaraciones,
+          su importancia y las capas cuando existen.
+        </p>
+
+      </div>
+
+      <div class="flujo-flecha" aria-hidden="true">↓</div>
+
+      <div class="flujo-paso">
+
+        <span>3</span>
+
+        <strong>Especificidad</strong>
+
+        <p>
+          Se comparan los selectores que continúan
+          compitiendo en las mismas condiciones.
+        </p>
+
+      </div>
+
+      <div class="flujo-flecha" aria-hidden="true">↓</div>
+
+      <div class="flujo-paso">
+
+        <span>4</span>
+
+        <strong>Orden de aparición</strong>
+
+        <p>
+          Cuando los criterios anteriores empatan,
+          prevalece la última declaración.
+        </p>
+
+      </div>
+
+      <div class="flujo-flecha" aria-hidden="true">↓</div>
+
+      <div class="flujo-paso flujo-resultado">
+
+        <strong>Declaración ganadora</strong>
+
+        <p>
+          Se obtiene el valor que corresponde
+          a la propiedad del elemento.
+        </p>
+
+      </div>
+
+    </div>
+
+    <h3>13.3. Tercer paso: determinar los valores no declarados</h3>
+
+    <p>
+      ¿Qué sucede cuando no existe ninguna
+      declaración aplicable a una propiedad?
+    </p>
+
+    <div class="comparacion">
+
+      <div class="decision">
+
+        <h4>Propiedad heredable</h4>
+
+        <p>
+          Recibe normalmente el valor calculado
+          de su elemento padre.
+        </p>
+
+        <code>color</code>
+
+        <code>font-family</code>
+
+      </div>
+
+      <div class="decision">
+
+        <h4>Propiedad no heredable</h4>
+
+        <p>
+          Utiliza normalmente su valor inicial.
+        </p>
+
+        <code>border</code>
+
+        <code>background-color</code>
+
+      </div>
+
+    </div>
+
+    <p>
+      También podemos controlar este comportamiento
+      mediante valores especiales como inherit,
+      initial y unset.
+    </p>
+
+    <details>
+
+      <summary>
+        Ampliación: el orden completo de la cascada
+      </summary>
+
+      <p>
+        El modelo anterior está simplificado
+        para los primeros ejercicios.
+      </p>
+
+      <p>
+        La cascada completa considera, entre otros
+        aspectos, los siguientes niveles de prioridad,
+        ordenados aquí de menor a mayor:
+      </p>
+
+      <ol>
+
+        <li>Declaraciones normales del navegador.</li>
+
+        <li>Declaraciones normales del usuario.</li>
+
+        <li>Declaraciones normales del autor.</li>
+
+        <li>Valores procedentes de animaciones CSS.</li>
+
+        <li>Declaraciones importantes del autor.</li>
+
+        <li>Declaraciones importantes del usuario.</li>
+
+        <li>Declaraciones importantes del navegador.</li>
+
+        <li>Valores procedentes de transiciones CSS activas.</li>
+
+      </ol>
+
+      <p>
+        Dentro de estos niveles también pueden
+        intervenir las capas de cascada, los estilos
+        asociados directamente al elemento y otros
+        mecanismos de encapsulación.
+      </p>
+
+      <p>
+        Cuando se utilizan reglas @scope,
+        la proximidad de ámbito puede resolver
+        un empate de especificidad antes de considerar
+        el orden de aparición.
+      </p>
+
+      <h4>Capas de cascada</h4>
+
+      <p>
+        La regla @layer permite organizar estilos
+        en capas con prioridades definidas.
+      </p>
+
+      <pre><code>{`@layer base, componentes;
+
+@layer base {
+    #mensaje {
+        color: red;
+    }
+}
+
+@layer componentes {
+    p {
+        color: green;
+    }
+}`}</code></pre>
+
+      <p>
+        En este ejemplo, las declaraciones normales
+        de la capa componentes tienen prioridad
+        sobre las declaraciones normales de base,
+        aunque el selector de base sea más específico.
+      </p>
+
+      <p>
+        Para las declaraciones importantes,
+        el orden de prioridad de las capas se invierte.
+      </p>
+
+      <p>
+        No necesitas utilizar @layer ni @scope
+        en las actividades de este manual.
+        Se presentan para comprender que la
+        especificidad no es el único criterio
+        de resolución de la cascada.
+      </p>
+
+    </details>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       14. HERRAMIENTAS DEL NAVEGADOR
+       ========================================= -->
+
+  <section id="devtools">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>14. Inspeccionar estilos en el navegador</h2></summary>
+
+    <p>
+      Cuando una página no aparece como esperamos,
+      no debemos modificar reglas al azar.
+    </p>
+
+    <p>
+      Los navegadores incorporan herramientas
+      de desarrollo que permiten examinar
+      los elementos HTML y sus estilos CSS.
+    </p>
+
+    <h3>14.1. Abrir las herramientas de desarrollo</h3>
+
+    <ol>
+
+      <li>Abre tu página web en el navegador.</li>
+
+      <li>
+        Sitúa el puntero sobre el elemento
+        que quieres analizar.
+      </li>
+
+      <li>Haz clic con el botón derecho.</li>
+
+      <li>Selecciona Inspeccionar.</li>
+
+      <li>
+        Localiza el panel de estilos
+        del elemento seleccionado.
+      </li>
+
+    </ol>
+
+    <p>
+      En Chrome y Edge también puedes abrir
+      las herramientas de desarrollo mediante F12
+      o Ctrl + Mayús + I.
+    </p>
+
+    <h3>14.2. El panel de estilos</h3>
+
+    <p>
+      El panel Styles o Estilos permite consultar
+      las declaraciones relacionadas con
+      el elemento seleccionado.
+    </p>
+
+    <div class="devtools-demo">
+
+      <div class="devtools-bar">
+
+        <span>Elements</span>
+
+        <strong>Styles</strong>
+
+        <span>Computed</span>
+
+      </div>
+
+      <div class="devtools-html">
+
+        <code>{'<p id="mensaje" class="aviso">Actividad</p>'}</code>
+
+      </div>
+
+      <div class="devtools-rule">
+
+        <div class="devtools-rule-header">
+
+          <code>#mensaje</code>
+
+          <small>estilos.css: 9</small>
+
+        </div>
+
+        <div class="devtools-declaration">
+
+          <span class="devtools-check" aria-hidden="true">✓</span>
+
+          <code>color: green;</code>
+
+          <span class="estado-aplicado">Aplicada</span>
+
+        </div>
+
+      </div>
+
+      <div class="devtools-rule">
+
+        <div class="devtools-rule-header">
+
+          <code>.aviso</code>
+
+          <small>estilos.css: 5</small>
+
+        </div>
+
+        <div class="devtools-declaration">
+
+          <span class="devtools-check" aria-hidden="true">✓</span>
+
+          <code class="sobrescrita">color: purple;</code>
+
+          <span class="estado-sobrescrito">Sobrescrita</span>
+
+        </div>
+
+        <div class="devtools-declaration">
+
+          <span class="devtools-check" aria-hidden="true">✓</span>
+
+          <code>font-weight: bold;</code>
+
+          <span class="estado-aplicado">Aplicada</span>
+
+        </div>
+
+      </div>
+
+      <div class="devtools-rule">
+
+        <div class="devtools-rule-header">
+
+          <code>p</code>
+
+          <small>estilos.css: 1</small>
+
+        </div>
+
+        <div class="devtools-declaration">
+
+          <span class="devtools-check" aria-hidden="true">✓</span>
+
+          <code class="sobrescrita">color: blue;</code>
+
+          <span class="estado-sobrescrito">Sobrescrita</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <p class="pie-muestra">
+      Representación didáctica del panel Styles.
+      La apariencia real puede variar según el navegador.
+    </p>
+
+    <p>
+      En este ejemplo, las declaraciones de color
+      correspondientes a p y .aviso están tachadas
+      porque otra declaración tiene prioridad.
+    </p>
+
+    <p>
+      Sin embargo, font-weight: bold continúa
+      aplicándose desde .aviso.
+    </p>
+
+    <h3>14.3. El panel Computed o Calculado</h3>
+
+    <p>
+      Este panel permite consultar los valores
+      calculados de las propiedades del elemento.
+    </p>
+
+    <p>
+      Resulta útil cuando queremos conocer
+      el resultado final de una propiedad,
+      independientemente de cuántas reglas
+      hayan intervenido.
+    </p>
+
+    <div class="devtools-demo">
+
+      <div class="devtools-bar">
+
+        <span>Styles</span>
+
+        <strong>Computed</strong>
+
+      </div>
+
+      <div class="computed-row">
+
+        <code>color</code>
+
+        <span>
+
+          <span class="muestra-verde"></span>
+
+          rgb(0, 128, 0)
+
+        </span>
+
+      </div>
+
+      <div class="computed-row">
+
+        <code>font-weight</code>
+
+        <span>700</span>
+
+      </div>
+
+      <div class="computed-row">
+
+        <code>font-size</code>
+
+        <span>16px</span>
+
+      </div>
+
+    </div>
+
+    <p>
+      El navegador puede representar los valores
+      utilizando formatos diferentes de los que
+      escribimos originalmente.
+    </p>
+
+    <p>
+      Por ejemplo, green puede mostrarse
+      como rgb(0, 128, 0).
+    </p>
+
+    <h3>14.4. Modificar propiedades temporalmente</h3>
+
+    <p>
+      Las herramientas de desarrollo permiten
+      desactivar declaraciones, modificar valores
+      y añadir reglas para experimentar.
+    </p>
+
+    <p>
+      Estos cambios suelen ser temporales.
+      No modifican automáticamente el archivo
+      CSS original de nuestro proyecto.
+    </p>
+
+    <Practice>
+
+      <p>
+        Crea una página que contenga un párrafo
+        seleccionado mediante una etiqueta,
+        una clase y un identificador.
+      </p>
+
+      <p>
+        Abre las herramientas del navegador
+        y realiza las siguientes acciones:
+      </p>
+
+      <ol>
+
+        <li>Localiza las tres reglas CSS.</li>
+
+        <li>Identifica la declaración ganadora.</li>
+
+        <li>Desactiva temporalmente esa declaración.</li>
+
+        <li>Observa cuál pasa a aplicarse.</li>
+
+        <li>
+          Consulta el valor de color
+          en el panel Computed.
+        </li>
+
+        <li>
+          Recarga la página y comprueba que
+          se recuperan los estilos originales.
+        </li>
+
+      </ol>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       15. ERRORES HABITUALES
+       ========================================= -->
+
+  <section id="errores">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>15. Errores habituales</h2></summary>
+
+    <h3>15.1. Pensar que siempre gana la última regla</h3>
+
+    <pre><code>{`.aviso {
+    color: purple;
+}
+
+p {
+    color: blue;
+}`}</code></pre>
+
+    <p>
+      Si el párrafo tiene la clase aviso,
+      ganará el morado en las condiciones habituales
+      de una misma hoja de estilos.
+    </p>
+
+    <p>
+      La especificidad se compara antes que
+      el orden de aparición.
+    </p>
+
+    <h3>15.2. Pensar que el selector más largo siempre gana</h3>
+
+    <pre><code>{`html body main article section p {
+    color: blue;
+}
+
+.aviso {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      El primer selector contiene seis etiquetas.
+      El segundo contiene una clase.
+    </p>
+
+    <p>
+      Si ambos coinciden con el párrafo,
+      .aviso tiene mayor especificidad.
+    </p>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Selector</th>
+          <th>Especificidad</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>html body main article section p</td>
+          <td>0, 0, 6</td>
+        </tr>
+
+        <tr>
+          <td>.aviso</td>
+          <td>0, 1, 0</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>15.3. Confundir selectores compuestos y descendientes</h3>
+
+    <div class="comparacion">
+
+      <div>
+
+        <p class="correcto">
+          Selecciona párrafos con clase aviso
+        </p>
+
+        <pre><code>{`p.aviso {
+    color: purple;
+}`}</code></pre>
+
+      </div>
+
+      <div>
+
+        <p class="correcto">
+          Selecciona descendientes con clase aviso
+          dentro de párrafos
+        </p>
+
+        <pre><code>{`p .aviso {
+    color: purple;
+}`}</code></pre>
+
+      </div>
+
+    </div>
+
+    <p>
+      Ambos selectores tienen especificidad (0, 1, 1),
+      pero seleccionan elementos diferentes.
+    </p>
+
+    <p>
+      La especificidad no determina si un selector
+      coincide o no con un elemento.
+    </p>
+
+    <h3>15.4. Utilizar demasiados identificadores</h3>
+
+    <p>
+      Los ID tienen una especificidad elevada.
+      Utilizarlos constantemente para aplicar estilos
+      puede dificultar su reutilización y modificación.
+    </p>
+
+    <div class="comparacion">
+
+      <div>
+
+        <p class="incorrecto">
+          Estilos difíciles de reutilizar
+        </p>
+
+        <pre><code>{`#aviso1 {
+    color: purple;
+}
+
+#aviso2 {
+    color: purple;
+}
+
+#aviso3 {
+    color: purple;
+}`}</code></pre>
+
+      </div>
+
+      <div>
+
+        <p class="correcto">
+          Una clase reutilizable
+        </p>
+
+        <pre><code>{`.aviso {
+    color: purple;
+}`}</code></pre>
+
+      </div>
+
+    </div>
+
+    <h3>15.5. Confundir una propiedad heredada con una regla directa</h3>
+
+    <pre><code>{`#principal {
+    color: purple;
+}
+
+p {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      El párrafo será verde si se encuentra dentro
+      de principal y su declaración directa gana
+      la cascada para el propio párrafo.
+    </p>
+
+    <h3>15.6. Pensar que todas las propiedades se heredan</h3>
+
+    <pre><code>{`body {
+    border: 2px solid purple;
+}`}</code></pre>
+
+    <p>
+      Esta declaración no hace que todos
+      los elementos de body reciban un borde propio.
+    </p>
+
+    <h3>15.7. Utilizar !important sin investigar el conflicto</h3>
+
+    <p>
+      Antes de utilizar !important, debemos
+      inspeccionar el elemento y descubrir
+      qué declaración está prevaleciendo.
+    </p>
+
+    <h3>15.8. Lista de comprobación</h3>
+
+    <div class="checklist">
+
+      {[
+        'He comprobado que la hoja de estilos se carga correctamente.',
+        'He revisado si existe algún error de sintaxis CSS.',
+        'El selector coincide realmente con el elemento.',
+        'He comprobado si otras reglas modifican la misma propiedad.',
+        'He revisado si existen declaraciones importantes.',
+        'He calculado la especificidad de los selectores.',
+        'He comprobado el orden de las hojas de estilos.',
+        'He revisado si existen estilos en línea.',
+        'He diferenciado una declaración directa de un valor heredado.',
+        'He inspeccionado el resultado mediante las herramientas del navegador.'
+      ].map(texto => (
+
+        <label>
+
+          <input type="checkbox" />
+
+          <span>{texto}</span>
+
+        </label>
+
+      ))}
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       16. RESUMEN
+       ========================================= -->
+
+  <section id="resumen">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>16. Resumen de conceptos</h2></summary>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Concepto</th>
+          <th>Pregunta que responde</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+
+          <td><strong>Cascada</strong></td>
+
+          <td>
+            ¿Qué declaración debe aplicarse
+            cuando varias compiten?
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td><strong>Especificidad</strong></td>
+
+          <td>
+            ¿Cuál de los selectores tiene mayor peso
+            cuando corresponde compararlos?
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td><strong>Orden</strong></td>
+
+          <td>
+            ¿Qué declaración aparece después
+            cuando los criterios anteriores empatan?
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td><strong>Herencia</strong></td>
+
+          <td>
+            ¿Qué valores puede recibir
+            el elemento de su padre?
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td><strong>!important</strong></td>
+
+          <td>
+            ¿Está marcada la declaración
+            con una importancia especial?
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>16.1. Tabla rápida de especificidad</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Tipo de selector</th>
+          <th>Ejemplo</th>
+          <th>Especificidad</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Universal</td>
+          <td>*</td>
+          <td>0, 0, 0</td>
+        </tr>
+
+        <tr>
+          <td>Etiqueta</td>
+          <td>p</td>
+          <td>0, 0, 1</td>
+        </tr>
+
+        <tr>
+          <td>Pseudoelemento</td>
+          <td>::before</td>
+          <td>0, 0, 1</td>
+        </tr>
+
+        <tr>
+          <td>Clase</td>
+          <td>.aviso</td>
+          <td>0, 1, 0</td>
+        </tr>
+
+        <tr>
+          <td>Atributo</td>
+          <td>[disabled]</td>
+          <td>0, 1, 0</td>
+        </tr>
+
+        <tr>
+          <td>Pseudoclase habitual</td>
+          <td>:hover</td>
+          <td>0, 1, 0</td>
+        </tr>
+
+        <tr>
+          <td>Identificador</td>
+          <td>#mensaje</td>
+          <td>1, 0, 0</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>16.2. Las cinco ideas que debes recordar</h3>
+
+    <div class="ideas-finales">
+
+      <p>
+        <strong>1.</strong>
+        La cascada resuelve los conflictos
+        propiedad por propiedad.
+      </p>
+
+      <p>
+        <strong>2.</strong>
+        La especificidad se compara antes
+        que el orden de aparición.
+      </p>
+
+      <p>
+        <strong>3.</strong>
+        Una clase tiene mayor especificidad
+        que cualquier combinación formada
+        exclusivamente por etiquetas.
+      </p>
+
+      <p>
+        <strong>4.</strong>
+        La herencia no es una competición
+        entre el selector del padre y el del hijo.
+      </p>
+
+      <p>
+        <strong>5.</strong>
+        Important cambia la importancia,
+        no la especificidad del selector.
+      </p>
+
+    </div>
+
+    <InfoGraphic
+      src="/images/cascada.png"
+      alt="Infografía sobre cascada, herencia, especificidad, estilos en línea e important"
+      caption="Los tres pilares de CSS: cascada, herencia y especificidad"
+    />
+
+    <p>
+      <strong>Ten en cuenta:</strong> la infografía simplifica algunas reglas.
+      La especificidad se compara por componentes, no sumando puntos; por ejemplo,
+      cualquier número de clases no supera a un ID. Además, <code>!important</code>
+      no gana siempre: también influyen el origen y las capas de las declaraciones.
+      Un estilo en línea normal tampoco supera una declaración <code>!important</code>.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       17. PRÁCTICA FINAL
+       ========================================= -->
+
+  <section id="practica-final">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>17. Práctica final: resolver conflictos CSS</h2></summary>
+
+    <p>
+      En esta práctica vamos a comprobar cómo
+      se combinan los selectores, la cascada,
+      la especificidad y la herencia.
+    </p>
+
+    <p>
+      El objetivo no es todavía diseñar una página
+      completa. Vamos a centrarnos en comprender
+      qué declaraciones se aplican a cada elemento
+      y por qué.
+    </p>
+
+    <h3>Paso 1. Crear los archivos</h3>
+
+    <pre><code>{`practica-cascada/
+├── index.html
+└── estilos.css`}</code></pre>
+
+    <h3>Paso 2. Preparar el documento HTML</h3>
+
+    <p>
+      Copia el siguiente documento HTML.
+    </p>
+
+    <p class="nombre-archivo">index.html</p>
+
+    <pre><code>{htmlPractica}</code></pre>
+
+    <h3>Paso 3. Establecer los estilos generales</h3>
+
+    <p>
+      Aplica al elemento body el color #272332
+      y la familia tipográfica Arial.
+    </p>
+
+    <pre><code>{`body {
+    color: #272332;
+    font-family: Arial, sans-serif;
+}`}</code></pre>
+
+    <p>
+      Observa qué elementos reciben estos estilos
+      sin necesidad de seleccionarlos individualmente.
+    </p>
+
+    <h3>Paso 4. Crear una regla general para los párrafos</h3>
+
+    <p>
+      Establece el color azul para todos los párrafos.
+    </p>
+
+    <pre><code>{`p {
+    color: blue;
+}`}</code></pre>
+
+    <p>
+      Comprueba cómo el color declarado
+      directamente sobre los párrafos prevalece
+      frente al color heredado de body.
+    </p>
+
+    <h3>Paso 5. Personalizar los avisos</h3>
+
+    <p>
+      Utiliza la clase aviso para mostrar
+      estos párrafos en morado y negrita.
+    </p>
+
+    <pre><code>{`.aviso {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <p>
+      ¿Por qué los avisos dejan de ser azules?
+    </p>
+
+    <h3>Paso 6. Personalizar los avisos urgentes</h3>
+
+    <p>
+      Selecciona los elementos que tengan
+      simultáneamente las clases aviso y urgente.
+      Establece su color en rojo.
+    </p>
+
+    <pre><code>{`.aviso.urgente {
+    color: red;
+}`}</code></pre>
+
+    <p>
+      Comprueba que el aviso urgente es rojo
+      y conserva la negrita.
+    </p>
+
+    <h3>Paso 7. Personalizar un mensaje concreto</h3>
+
+    <p>
+      Utiliza el identificador mensaje
+      para establecer su color en verde.
+    </p>
+
+    <pre><code>{`#mensaje {
+    color: green;
+}`}</code></pre>
+
+    <p>
+      ¿Por qué ese mensaje aparece verde
+      aunque también tiene la clase aviso?
+    </p>
+
+    <h3>Paso 8. Experimentar con la herencia</h3>
+
+    <p>
+      Aplica el color morado al elemento header.
+    </p>
+
+    <pre><code>{`header {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      Observa el encabezado h1 y el párrafo
+      situado dentro de header.
+    </p>
+
+    <p>
+      El encabezado heredará el color morado.
+      El párrafo seguirá siendo azul debido
+      a la regla general p.
+    </p>
+
+    <p>
+      Utiliza inherit para hacer que el párrafo
+      de la cabecera recupere el color de su padre.
+    </p>
+
+    <pre><code>{`header p {
+    color: inherit;
+}`}</code></pre>
+
+    <h3>Paso 9. Personalizar la sección de información</h3>
+
+    <p>
+      Establece el color #17684F para la sección
+      con clase informacion.
+    </p>
+
+    <p>
+      Utiliza inherit en sus párrafos para que
+      reciban el color de la sección.
+    </p>
+
+    <h3>Paso 10. Personalizar el pie de página</h3>
+
+    <p>
+      Aplica color: inherit al párrafo de footer
+      para que recupere el color general del documento.
+    </p>
+
+    <h3>Resultado esperado</h3>
+
+    <div class="resultado practica-preview">
+
+      <iframe
+        title="Resultado esperado de la práctica de cascada"
+        sandbox=""
+        loading="lazy"
+        srcdoc={htmlPractica.replace(
+          '<link rel="stylesheet" href="estilos.css">',
+          `<style>${cssPractica}</style>`
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>Analiza el resultado</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Elemento</th>
+          <th>Color esperado</th>
+          <th>Motivo</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Título principal</td>
+          <td>Morado</td>
+          <td>Herencia de header.</td>
+        </tr>
+
+        <tr>
+          <td>Párrafo de la cabecera</td>
+          <td>Morado</td>
+          <td>Declaración color: inherit.</td>
+        </tr>
+
+        <tr>
+          <td>Párrafo general de main</td>
+          <td>Azul</td>
+          <td>Selector de etiqueta p.</td>
+        </tr>
+
+        <tr>
+          <td>Aviso normal</td>
+          <td>Morado</td>
+          <td>La clase supera a la etiqueta.</td>
+        </tr>
+
+        <tr>
+          <td>Aviso urgente</td>
+          <td>Rojo</td>
+          <td>Dos clases superan a una.</td>
+        </tr>
+
+        <tr>
+          <td>Mensaje obligatorio</td>
+          <td>Verde</td>
+          <td>El ID supera a la clase.</td>
+        </tr>
+
+        <tr>
+          <td>Sección informacion</td>
+          <td>Verde oscuro</td>
+          <td>Declaración propia y herencia.</td>
+        </tr>
+
+        <tr>
+          <td>Párrafo del pie</td>
+          <td>Gris oscuro</td>
+          <td>Recupera el color heredado.</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <details>
+
+      <summary>Consultar solución CSS completa</summary>
+
+      <p class="nombre-archivo">estilos.css</p>
+
+      <pre><code>{cssPractica}</code></pre>
+
+    </details>
+
+    <Practice>
+
+      <h4>Continúa experimentando</h4>
+
+      <ol>
+
+        <li>
+          Coloca la regla #mensaje al principio
+          de la hoja de estilos.
+          ¿Cambia el color del mensaje obligatorio?
+        </li>
+
+        <li>
+          Elimina temporalmente la regla
+          .aviso.urgente.
+          ¿Qué color recibe el aviso urgente?
+        </li>
+
+        <li>
+          Añade color: orange a una nueva regla p
+          al final del archivo.
+          ¿Cambian todos los párrafos?
+        </li>
+
+        <li>
+          Añade !important a esa declaración naranja
+          y comprueba qué sucede.
+        </li>
+
+        <li>
+          Elimina !important y recupera el CSS original.
+        </li>
+
+        <li>
+          Inspecciona el mensaje obligatorio
+          con las herramientas del navegador.
+        </li>
+
+      </ol>
+
+      <details>
+
+        <summary>Consultar conclusiones</summary>
+
+        <p>
+          Cambiar de posición la regla #mensaje
+          no reduce su especificidad.
+        </p>
+
+        <p>
+          Si eliminamos .aviso.urgente,
+          el aviso urgente vuelve a ser morado
+          porque continúa teniendo la clase aviso.
+        </p>
+
+        <p>
+          La nueva regla p de color naranja
+          sustituye a la declaración anterior
+          de p cuando no existe otra de mayor prioridad.
+        </p>
+
+        <p>
+          Si esa declaración naranja incorpora
+          !important, prevalece sobre las declaraciones
+          normales de color de este ejercicio.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       18. AUTOEVALUACIÓN
+       ========================================= -->
+
+  <section id="autoevaluacion" class="quiz">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>18. Comprueba lo que has aprendido</h2></summary>
+
+    <p>
+      Responde las veinte preguntas.
+      Al terminar podrás consultar tu puntuación
+      y una explicación razonada de cada respuesta.
+    </p>
+
+    <form id="quiz-cascada">
+
+      <div class="quiz-progreso">
+
+        <label for="quiz-progress-cascada">
+          Preguntas respondidas
+        </label>
+
+        <progress
+          id="quiz-progress-cascada"
+          value="0"
+          max={preguntas.length}
+        ></progress>
+
+        <span data-progress-text>
+          0 de {preguntas.length}
+        </span>
+
+      </div>
+
+      {preguntas.map((pregunta, i) => (
+
+        <fieldset
+          data-question
+          data-correct={pregunta.correcta}
+          data-explanation={pregunta.explicacion}
+        >
+
+          <legend>
+            {i + 1}. {pregunta.q}
+          </legend>
+
+          {pregunta.opciones.map((opcion, j) => (
+
+            <label class="quiz-opcion">
+
+              <input
+                type="radio"
+                name={`cascada-pregunta-${i}`}
+                value={j}
+              />
+
+              <span>
+                {String.fromCharCode(65 + j)}. {opcion}
+              </span>
+
+            </label>
+
+          ))}
+
+          <p
+            class="quiz-explicacion"
+            data-feedback
+            hidden
+          ></p>
+
+        </fieldset>
+
+      ))}
+
+      <div class="buttons">
+
+        <button type="submit">
+          Corregir autoevaluación
+        </button>
+
+        <button type="reset">
+          Volver a empezar
+        </button>
+
+      </div>
+
+      <div
+        data-quiz-result
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <aside class="nota-esencial">
+
+      <strong>Antes de continuar</strong>
+
+      <p>
+        Ya sabes cómo conectar CSS con HTML,
+        seleccionar elementos y comprender
+        qué declaraciones prevalecen.
+      </p>
+
+      <p>
+        Has adquirido las bases necesarias
+        para comenzar a personalizar el aspecto
+        visual de una página web.
+      </p>
+
+      <p>
+        En el siguiente tema estudiaremos
+        las propiedades relacionadas con
+        los colores, los fondos y el texto.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <TopicNav
+    previous={{
+      href: '/selectores/',
+      label: 'Tema 2: Selectores CSS'
+    }}
+    next={{
+      href: '/colores-texto/',
+      label: 'Tema 4: Colores, fondos y texto'
+    }}
+  />
+
+</Base>
+
+<!-- =========================================
+     JAVASCRIPT DE LOS LABORATORIOS
+     ========================================= -->
+
+<script is:inline>
+
+  (() => {
+
+    // ========================================
+    // FUNCIONES COMUNES
+    // ========================================
+
+    function renderPreview(frame, html, css) {
+
+      // El navegador recibe HTML y reglas CSS reales.
+      // No asignamos directamente el color ganador.
+
+      frame.srcdoc = `<!DOCTYPE html>
+        <html lang="es">
+        <head>
+
+          <meta charset="UTF-8">
+
+          <meta name="viewport"
+                content="width=device-width, initial-scale=1">
+
+          <style>
+
+            body {
+              margin: 15px;
+              color: #272332;
+              font-family: Arial, sans-serif;
+              font-size: 18px;
+              line-height: 1.6;
+            }
+
+            ${css}
+
+          </style>
+
+        </head>
+
+        <body>
+          ${html}
+        </body>
+        </html>`;
+
+    }
+
+    function presentLab(lab, html, css, explanation) {
+
+      lab.querySelector('[data-code]').textContent = css;
+
+      lab.querySelector(
+        '[data-explanation]'
+      ).textContent = explanation;
+
+      renderPreview(
+        lab.querySelector('[data-preview]'),
+        html,
+        css
+      );
+
+    }
+
+    function prepareLab(lab, update, reset) {
+
+      if (!lab) return;
+
+      const status = lab.querySelector('[data-status]');
+
+      function refresh() {
+
+        update();
+
+        if (status) {
+          status.textContent = '';
+        }
+
+      }
+
+      lab.querySelectorAll('input, select').forEach(control => {
+
+        control.addEventListener('change', refresh);
+
+      });
+
+      lab.querySelector('[data-reset]')
+        ?.addEventListener('click', () => {
+
+          reset();
+
+          refresh();
+
+          if (status) {
+            status.textContent = 'Valores iniciales restaurados.';
+          }
+
+        });
+
+      lab.querySelector('[data-copy]')
+        ?.addEventListener('click', async () => {
+
+          try {
+
+            const code = lab.querySelector(
+              '[data-code]'
+            ).textContent;
+
+            await navigator.clipboard.writeText(code);
+
+            status.textContent = 'Código CSS copiado.';
+
+          } catch {
+
+            status.textContent =
+              'Selecciona el código y cópialo manualmente.';
+
+          }
+
+        });
+
+      refresh();
+
+    }
+
+    // ========================================
+    // LABORATORIO 1: ORDEN
+    // ========================================
+
+    const orderLab = document.getElementById('lab-orden');
+
+    if (orderLab) {
+
+      const invert = orderLab.querySelector('[data-invertir]');
+
+      const htmlInvert = orderLab.querySelector(
+        '[data-html-invertido]'
+      );
+
+      function updateOrder() {
+
+        const rules = [
+
+          `.aviso {
+    color: purple;
+}`,
+
+          `.urgente {
+    color: red;
+}`
+
+        ];
+
+        if (invert.checked) {
+          rules.reverse();
+        }
+
+        const classes = htmlInvert.checked
+          ? 'urgente aviso'
+          : 'aviso urgente';
+
+        const html =
+          `<p class="${classes}">Actividad pendiente</p>`;
+
+        const css = rules.join('\n\n');
+
+        orderLab.querySelector(
+          '[data-html]'
+        ).textContent = html;
+
+        const winner = invert.checked
+          ? '.aviso'
+          : '.urgente';
+
+        const explanation =
+          'Gana ' + winner +
+          ' porque ambas reglas tienen la misma especificidad ' +
+          'y su declaración aparece después. ' +
+          'Cambiar el orden de las clases en HTML no altera esta prioridad.';
+
+        presentLab(
+          orderLab,
+          html,
+          css,
+          explanation
+        );
+
+      }
+
+      prepareLab(
+
+        orderLab,
+
+        updateOrder,
+
+        () => {
+
+          invert.checked = false;
+
+          htmlInvert.checked = false;
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 2: ESPECIFICIDAD
+    // ========================================
+
+    const specLab = document.getElementById(
+      'lab-especificidad'
+    );
+
+    if (specLab) {
+
+      const invert = specLab.querySelector('[data-invertir]');
+
+      const rules = [
+
+        {
+          id: 'etiqueta',
+          selector: 'p',
+          color: 'blue'
+        },
+
+        {
+          id: 'clase',
+          selector: '.aviso',
+          color: 'purple'
+        },
+
+        {
+          id: 'id',
+          selector: '#mensaje',
+          color: 'green'
+        }
+
+      ];
+
+      function updateSpecificity() {
+
+        const active = rules.filter(rule =>
+
+          specLab.querySelector(
+            `[data-rule="${rule.id}"]`
+          ).checked
+
+        );
+
+        const ordered = invert.checked
+          ? [...active].reverse()
+          : active;
+
+        const css = ordered.map(rule =>
+
+          `${rule.selector} {\n    color: ${rule.color};\n}`
+
+        ).join('\n\n');
+
+        // Esta variable solo genera la explicación.
+        // El resultado visual lo resuelve el navegador.
+
+        const winner = active[active.length - 1];
+
+        const explanation = winner
+
+          ? 'Gana ' + winner.selector +
+            ' porque tiene la mayor especificidad ' +
+            'entre los selectores activos. ' +
+            'Invertir el orden no altera esta prioridad.'
+
+          : 'No hay reglas de color activas para el párrafo. ' +
+            'Recibe el color heredado de body.';
+
+        presentLab(
+
+          specLab,
+
+          '<p class="aviso" id="mensaje">Actividad pendiente</p>',
+
+          css || '/* No hay reglas activas */',
+
+          explanation
+
+        );
+
+      }
+
+      prepareLab(
+
+        specLab,
+
+        updateSpecificity,
+
+        () => {
+
+          specLab.querySelectorAll(
+            '[data-rule]'
+          ).forEach(input => {
+
+            input.checked = true;
+
+          });
+
+          invert.checked = false;
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 3: COMPARAR ESPECIFICIDADES
+    // ========================================
+
+    const compareLab = document.getElementById(
+      'lab-calculo'
+    );
+
+    if (compareLab) {
+
+      const selectA = compareLab.querySelector(
+        '[data-selector-a]'
+      );
+
+      const selectB = compareLab.querySelector(
+        '[data-selector-b]'
+      );
+
+      function getSpecificity(select) {
+
+        return select.selectedOptions[0]
+          .dataset.specificity
+          .split(',')
+          .map(Number);
+
+      }
+
+      function compare(a, b) {
+
+        for (let i = 0; i < 3; i++) {
+
+          if (a[i] !== b[i]) {
+
+            return {
+              winner: a[i] > b[i] ? 'A' : 'B',
+              component: i
+            };
+
+          }
+
+        }
+
+        return {
+          winner: 'empate',
+          component: -1
+        };
+
+      }
+
+      function updateComparison() {
+
+        const a = getSpecificity(selectA);
+
+        const b = getSpecificity(selectB);
+
+        compareLab.querySelector(
+          '[data-name-a]'
+        ).textContent = selectA.value;
+
+        compareLab.querySelector(
+          '[data-name-b]'
+        ).textContent = selectB.value;
+
+        a.forEach((value, index) => {
+
+          compareLab.querySelector(
+            `[data-a="${index}"]`
+          ).textContent = value;
+
+        });
+
+        b.forEach((value, index) => {
+
+          compareLab.querySelector(
+            `[data-b="${index}"]`
+          ).textContent = value;
+
+        });
+
+        const result = compare(a, b);
+
+        const components = [
+
+          'identificadores',
+
+          'clases, atributos y pseudoclases',
+
+          'etiquetas y pseudoelementos'
+
+        ];
+
+        const explanation = result.winner === 'empate'
+
+          ? 'Los selectores tienen la misma especificidad. ' +
+            'Si coinciden los demás criterios de cascada ' +
+            'y compiten por la misma propiedad, decidirá el orden.'
+
+          : 'El selector ' + result.winner +
+            ' tiene mayor especificidad. ' +
+            'La diferencia se encuentra en el componente de ' +
+            components[result.component] + '.';
+
+        compareLab.querySelector(
+          '[data-explanation]'
+        ).textContent = explanation;
+
+      }
+
+      prepareLab(
+
+        compareLab,
+
+        updateComparison,
+
+        () => {
+
+          selectA.value = 'p.aviso';
+
+          selectB.value = '#mensaje';
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 4: HERENCIA
+    // ========================================
+
+    const inheritanceLab = document.getElementById(
+      'lab-herencia'
+    );
+
+    if (inheritanceLab) {
+
+      const property = inheritanceLab.querySelector(
+        '[data-property]'
+      );
+
+      const override = inheritanceLab.querySelector(
+        '[data-override]'
+      );
+
+      const settings = {
+
+        color: {
+
+          parent: 'purple',
+
+          child: 'green',
+
+          explanation:
+            'Color es heredable. El hijo recibe el color del padre.'
+
+        },
+
+        'font-family': {
+
+          parent: 'Georgia, serif',
+
+          child: 'Arial, sans-serif',
+
+          explanation:
+            'Font-family es heredable. El hijo recibe la familia tipográfica del padre.'
+
+        },
+
+        'font-size': {
+
+          parent: '24px',
+
+          child: '16px',
+
+          explanation:
+            'Font-size es heredable. El párrafo recibe el tamaño de letra del padre si no tiene otro valor aplicado.'
+
+        },
+
+        'font-weight': {
+
+          parent: 'bold',
+
+          child: 'normal',
+
+          explanation:
+            'Font-weight es heredable. El texto del hijo recibe el grosor del padre.'
+
+        },
+
+        'text-align': {
+
+          parent: 'center',
+
+          child: 'left',
+
+          explanation:
+            'Text-align es heredable. El párrafo recibe la alineación del padre.'
+
+        },
+
+        'background-color': {
+
+          parent: 'lavender',
+
+          child: 'white',
+
+          explanation:
+            'Background-color no se hereda. El hijo es transparente y permite ver el fondo del padre.'
+
+        },
+
+        border: {
+
+          parent: '3px solid purple',
+
+          child: '2px solid green',
+
+          explanation:
+            'Border no es heredable. El párrafo no recibe un borde propio.'
+
+        },
+
+        padding: {
+
+          parent: '25px',
+
+          child: '10px',
+
+          explanation:
+            'Padding no se hereda. El relleno pertenece a la caja del padre.'
+
+        },
+
+        opacity: {
+
+          parent: '0.4',
+
+          child: '1',
+
+          explanation:
+            'Opacity no se hereda. Sin embargo, la composición visual del padre atenúa también sus descendientes.',
+
+          overrideExplanation:
+            'El hijo tiene opacity: 1, pero no puede recuperar toda la opacidad visual perdida por la composición de su padre.'
+
+        }
+
+      };
+
+      function updateInheritance() {
+
+        const name = property.value;
+
+        const setting = settings[name];
+
+        let css =
+
+`.padre {
+    ${name}: ${setting.parent};
+}`;
+
+        if (override.checked) {
+
+          css +=
+
+`\n\n.hijo {
+    ${name}: ${setting.child};
+}`;
+
+        }
+
+        const explanation = override.checked
+
+          ? setting.overrideExplanation ||
+            'El hijo tiene ahora un valor propio para ' +
+            name + '. Su declaración directa establece ' +
+            'el valor de esa propiedad en el hijo.'
+
+          : setting.explanation;
+
+        presentLab(
+
+          inheritanceLab,
+
+          `<div class="padre">
+             Texto del padre
+             <p class="hijo">Texto del hijo</p>
+           </div>`,
+
+          css,
+
+          explanation
+
+        );
+
+      }
+
+      prepareLab(
+
+        inheritanceLab,
+
+        updateInheritance,
+
+        () => {
+
+          property.value = 'color';
+
+          override.checked = false;
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 5: VALORES ESPECIALES
+    // ========================================
+
+    const valuesLab = document.getElementById('lab-valores');
+
+    if (valuesLab) {
+
+      const property = valuesLab.querySelector('[data-property]');
+
+      const value = valuesLab.querySelector('[data-value]');
+
+      function updateValues() {
+
+        const name = property.value;
+
+        const selected = value.value;
+
+        let css =
+
+`.padre {
+    color: purple;
+    border: 3px solid purple;
+}`;
+
+        if (selected !== 'normal') {
+
+          css +=
+
+`\n\n.hijo {
+    ${name}: ${selected};
+}`;
+
+        }
+
+        let explanation = '';
+
+        if (selected === 'normal') {
+
+          explanation = name === 'color'
+
+            ? 'Color se hereda naturalmente del padre.'
+
+            : 'Border no se hereda. El hijo no tiene un borde propio.';
+
+        } else if (selected === 'inherit') {
+
+          explanation =
+            'Inherit solicita los valores correspondientes del padre, ' +
+            'aunque la propiedad normalmente no se herede.';
+
+        } else if (selected === 'initial') {
+
+          explanation =
+            'Initial utiliza el valor inicial definido por CSS ' +
+            'para la propiedad, no el valor del padre.';
+
+        } else if (selected === 'unset') {
+
+          explanation = name === 'color'
+
+            ? 'Color es heredable, por lo que unset actúa como inherit.'
+
+            : 'Border no es heredable, por lo que unset actúa como initial.';
+
+        }
+
+        presentLab(
+
+          valuesLab,
+
+          `<div class="padre">
+             Texto del padre
+             <p class="hijo">Texto del hijo</p>
+           </div>`,
+
+          css,
+
+          explanation
+
+        );
+
+      }
+
+      prepareLab(
+
+        valuesLab,
+
+        updateValues,
+
+        () => {
+
+          property.value = 'color';
+
+          value.value = 'normal';
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 6: IMPORTANT
+    // ========================================
+
+    const importantLab = document.getElementById(
+      'lab-important'
+    );
+
+    if (importantLab) {
+
+      const classImportant = importantLab.querySelector(
+        '[data-important="clase"]'
+      );
+
+      const idImportant = importantLab.querySelector(
+        '[data-important="id"]'
+      );
+
+      const invert = importantLab.querySelector('[data-invertir]');
+
+      function updateImportant() {
+
+        const rules = [
+
+          `.aviso {
+    color: red${classImportant.checked ? ' !important' : ''};
+}`,
+
+          `#mensaje {
+    color: green${idImportant.checked ? ' !important' : ''};
+}`
+
+        ];
+
+        if (invert.checked) {
+          rules.reverse();
+        }
+
+        let explanation;
+
+        if (classImportant.checked && !idImportant.checked) {
+
+          explanation =
+            'Gana .aviso porque su declaración es importante ' +
+            'y la declaración de #mensaje es normal. ' +
+            'La importancia se compara antes que la especificidad.';
+
+        } else if (!classImportant.checked && idImportant.checked) {
+
+          explanation =
+            'Gana #mensaje porque su declaración es importante ' +
+            'y la declaración de .aviso es normal.';
+
+        } else if (classImportant.checked && idImportant.checked) {
+
+          explanation =
+            'Ambas declaraciones son importantes. ' +
+            'Se compara la especificidad y gana #mensaje.';
+
+        } else {
+
+          explanation =
+            'Ambas declaraciones son normales. ' +
+            'Gana #mensaje porque tiene mayor especificidad.';
+
+        }
+
+        presentLab(
+
+          importantLab,
+
+          '<p class="aviso" id="mensaje">Actividad pendiente</p>',
+
+          rules.join('\n\n'),
+
+          explanation
+
+        );
+
+      }
+
+      prepareLab(
+
+        importantLab,
+
+        updateImportant,
+
+        () => {
+
+          classImportant.checked = false;
+
+          idImportant.checked = false;
+
+          invert.checked = false;
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // AUTOEVALUACIÓN
+    // ========================================
+
+    const quiz = document.getElementById('quiz-cascada');
+
+    if (quiz) {
+
+      const fields = Array.from(
+        quiz.querySelectorAll('[data-question]')
+      );
+
+      const progress = quiz.querySelector('progress');
+
+      const progressText = quiz.querySelector(
+        '[data-progress-text]'
+      );
+
+      const result = quiz.querySelector(
+        '[data-quiz-result]'
+      );
+
+      function updateProgress() {
+
+        const answered = fields.filter(field =>
+
+          field.querySelector('input:checked')
+
+        ).length;
+
+        progress.value = answered;
+
+        progressText.textContent =
+          answered + ' de ' + fields.length;
+
+      }
+
+      function clearFeedback() {
+
+        fields.forEach(field => {
+
+          field.classList.remove('correct', 'wrong');
+
+          field.querySelectorAll(
+            '.quiz-opcion'
+          ).forEach(label => {
+
+            label.classList.remove(
+              'correct-answer',
+              'wrong-answer'
+            );
+
+          });
+
+          const feedback = field.querySelector(
+            '[data-feedback]'
+          );
+
+          feedback.hidden = true;
+
+          feedback.textContent = '';
+
+        });
+
+        result.textContent = '';
+
+      }
+
+      quiz.addEventListener('change', () => {
+
+        clearFeedback();
+
+        updateProgress();
+
+      });
+
+      quiz.addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        clearFeedback();
+
+        const unanswered = fields.find(field =>
+
+          !field.querySelector('input:checked')
+
+        );
+
+        if (unanswered) {
+
+          result.textContent =
+            'Responde todas las preguntas antes de corregir.';
+
+          unanswered.querySelector('input').focus();
+
+          return;
+
+        }
+
+        let score = 0;
+
+        fields.forEach(field => {
+
+          const correct = Number(
+            field.dataset.correct
+          );
+
+          const selected = field.querySelector(
+            'input:checked'
+          );
+
+          const isCorrect =
+            Number(selected.value) === correct;
+
+          if (isCorrect) {
+
+            score++;
+
+            field.classList.add('correct');
+
+          } else {
+
+            field.classList.add('wrong');
+
+          }
+
+          field.querySelectorAll(
+            'input[type="radio"]'
+          ).forEach(input => {
+
+            const label = input.closest('label');
+
+            if (Number(input.value) === correct) {
+
+              label.classList.add('correct-answer');
+
+            } else if (input.checked) {
+
+              label.classList.add('wrong-answer');
+
+            }
+
+          });
+
+          const feedback = field.querySelector(
+            '[data-feedback]'
+          );
+
+          feedback.textContent =
+
+            (isCorrect ? 'Correcto. ' : 'Incorrecto. ') +
+
+            'Respuesta ' +
+
+            String.fromCharCode(65 + correct) +
+
+            '. ' +
+
+            field.dataset.explanation;
+
+          feedback.hidden = false;
+
+        });
+
+        const percentage = Math.round(
+          score / fields.length * 100
+        );
+
+        result.textContent =
+
+          'Resultado: ' +
+
+          score +
+
+          ' de ' +
+
+          fields.length +
+
+          ' respuestas correctas (' +
+
+          percentage +
+
+          '%).';
+
+      });
+
+      quiz.addEventListener('reset', () => {
+
+        clearFeedback();
+
+        setTimeout(updateProgress, 0);
+
+      });
+
+      updateProgress();
+
+    }
+
+  })();
+
+</script>
+
+<!-- =========================================
+     ESTILOS DEL TEMA
+     ========================================= -->
+
+<style>
+
+  /* IDENTIDAD VISUAL */
+
+  .indice-tema {
+    margin: 2rem 0 3rem;
+    padding: 1.25rem 1.5rem;
+    background-color: #fcfafd;
+    border-left: 4px solid #6d3fa9;
+    color: #272332;
+  }
+
+  .indice-tema h2 {
+    margin-top: 0;
+    color: #6d3fa9;
+    font-size: 1.15rem;
+  }
+
+  .indice-tema li {
+    margin-bottom: .45rem;
+  }
+
+  .indice-tema a {
+    color: #6d3fa9;
+    text-underline-offset: 3px;
+  }
+
+  section[id] {
+    margin-top: 3.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  section[id] > h2 {
+    border-bottom: 1px solid #dfd5eb;
+    padding-bottom: .65rem;
+  }
+
+  section[id] > h3 {
+    margin-top: 2rem;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .tabla-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* CONCEPTOS PRINCIPALES */
+
+  .conceptos {
+    margin: 1.5rem 0;
+  }
+
+  .conceptos article {
+    border-left: 4px solid #6d3fa9;
+    background: #fcfafd;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+
+  .conceptos article:nth-child(2) {
+    border-color: #d94f91;
+    background-color: #fceaf3;
+  }
+
+  .conceptos article:nth-child(3) {
+    border-color: #24856a;
+    background-color: #e9f6ef;
+  }
+
+  .conceptos h3 {
+    color: #272332;
+    margin-top: 0;
+  }
+
+  .conceptos p {
+    margin-bottom: 0;
+  }
+
+  /* NOTAS DIDÁCTICAS */
+
+  .nota-esencial,
+  .error {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    color: #272332;
+  }
+
+  .nota-esencial {
+    background-color: #f2ebfa;
+    border-left: 4px solid #6d3fa9;
+  }
+
+  .nota-esencial > strong {
+    color: #6d3fa9;
+  }
+
+  .error {
+    background-color: #fceaf3;
+    border-left: 4px solid #b83c79;
+  }
+
+  .error > strong {
+    color: #93345f;
+  }
+
+  .nota-esencial p:last-child,
+  .error p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* RESULTADOS */
+
+  .resultado {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    background-color: white;
+    color: #272332;
+    border: 1px solid #bbdccc;
+  }
+
+  .resultado-label {
+    display: block;
+    margin-bottom: .75rem;
+    font-weight: 600;
+    font-size: .8rem;
+    color: #17684f;
+  }
+
+  .resultado iframe {
+    display: block;
+    width: 100%;
+    height: 210px;
+    border: 0;
+    background-color: white;
+  }
+
+  .resultado iframe.preview-corta {
+    height: 95px;
+  }
+
+  .nombre-archivo {
+    display: inline-block;
+    margin-bottom: .25rem;
+    padding: .3rem .75rem;
+    font-family: monospace;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #6d3fa9;
+    background-color: #f2ebfa;
+  }
+
+  /* JERARQUÍA DE ESPECIFICIDAD */
+
+  .jerarquia {
+    margin: 1.5rem auto;
+    max-width: 560px;
+    text-align: center;
+  }
+
+  .nivel {
+    margin: .75rem auto;
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+  }
+
+  .nivel code,
+  .nivel strong,
+  .nivel span {
+    display: block;
+    margin: .2rem 0;
+  }
+
+  .nivel code {
+    color: inherit;
+    font-size: 1.1rem;
+    background: transparent;
+  }
+
+  .nivel span,
+  .nivel strong {
+    font-size: .85rem;
+  }
+
+  .nivel-id {
+    width: 58%;
+    background-color: #6d3fa9;
+    color: white;
+  }
+
+  .nivel-clase {
+    width: 70%;
+    background-color: #fceaf3;
+    color: #93345f;
+    border-color: #d94f91;
+  }
+
+  .nivel-etiqueta {
+    width: 82%;
+    background-color: #e9f6ef;
+    color: #17684f;
+    border-color: #24856a;
+  }
+
+  .nivel-universal {
+    width: 94%;
+    background-color: #fcfafd;
+    color: #625a6c;
+  }
+
+  /* COMPONENTES DE ESPECIFICIDAD */
+
+  .especificidad-diagrama {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1.5rem 0;
+  }
+
+  .especificidad-diagrama > div {
+    padding: 1rem .5rem;
+    text-align: center;
+  }
+
+  .especificidad-diagrama strong,
+  .especificidad-diagrama span,
+  .especificidad-diagrama code {
+    display: block;
+  }
+
+  .especificidad-diagrama strong {
+    font-size: 2rem;
+    margin-bottom: .5rem;
+  }
+
+  .especificidad-diagrama span {
+    font-size: .85rem;
+    min-height: 65px;
+    overflow-wrap: anywhere;
+  }
+
+  .especificidad-diagrama code {
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .componente-id {
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+    border: 1px solid #bca4d9;
+  }
+
+  .componente-clase {
+    background-color: #fceaf3;
+    color: #93345f;
+    border: 1px solid #d94f91;
+  }
+
+  .componente-etiqueta {
+    background-color: #e9f6ef;
+    color: #17684f;
+    border: 1px solid #24856a;
+  }
+
+  .contador-especificidad {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    margin: 1.25rem 0;
+  }
+
+  .contador-especificidad span {
+    display: inline-block;
+    width: 60px;
+    padding: .75rem 0;
+    text-align: center;
+    font-size: 1.65rem;
+    font-weight: 700;
+    font-family: monospace;
+  }
+
+  .comparacion-especificidad {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .comparacion-especificidad > div {
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+    background-color: white;
+    text-align: center;
+  }
+
+  .comparacion-especificidad > div > code {
+    display: block;
+    margin: .75rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .celda-ganadora {
+    background-color: #e9f6ef;
+    color: #17684f;
+  }
+
+  .pasos-comparacion {
+    margin: 1.5rem 0;
+  }
+
+  .pasos-comparacion > div {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 1rem 0;
+    padding: 1rem;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  .pasos-comparacion .numero {
+    display: inline-block;
+    min-width: 32px;
+    padding: .3rem;
+    text-align: center;
+    color: white;
+    background-color: #6d3fa9;
+    font-weight: 700;
+  }
+
+  .pasos-comparacion p {
+    margin-bottom: 0;
+  }
+
+  /* COMPARACIONES */
+
+  .comparacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .comparacion > * {
+    min-width: 0;
+  }
+
+  .muestra {
+    margin: 0;
+    background-color: white;
+    color: #272332;
+    border: 1px solid #dfd5eb;
+  }
+
+  .muestra figcaption {
+    padding: .75rem 1rem;
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  .muestra svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pie-muestra {
+    font-size: .85rem;
+    color: #625a6c;
+    padding: .75rem;
+    margin: 0;
+  }
+
+  .correcto {
+    color: #17684f;
+    font-weight: 600;
+  }
+
+  .incorrecto {
+    color: #93345f;
+    font-weight: 600;
+  }
+
+  /* DIAGRAMAS DE HERENCIA */
+
+  .arbol-herencia {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: #fcfafd;
+    border: 1px solid #dfd5eb;
+  }
+
+  .arbol-herencia svg {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+  }
+
+  .arbol-herencia figcaption {
+    font-size: .85rem;
+    color: #625a6c;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .cadena-herencia {
+    text-align: center;
+    max-width: 380px;
+    margin: 1.5rem auto;
+  }
+
+  .cadena-herencia > div {
+    background-color: #f2ebfa;
+    border: 1px solid #bca4d9;
+    color: #6d3fa9;
+    padding: .75rem;
+  }
+
+  .cadena-herencia strong,
+  .cadena-herencia code,
+  .cadena-herencia small {
+    display: block;
+    margin: .25rem 0;
+  }
+
+  .cadena-herencia > span {
+    display: block;
+    color: #6d3fa9;
+    font-size: 1.5rem;
+  }
+
+  .cadena-herencia code {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  .padre-fondo {
+    background-color: lavender;
+    margin: 1rem;
+    padding: 1rem;
+    border: 1px solid purple;
+    color: #272332;
+  }
+
+  .hijo-transparente,
+  .hijo-fondo-propio {
+    padding: .75rem;
+    border: 1px dashed #6d3fa9;
+    margin: .75rem 0 0;
+  }
+
+  .hijo-transparente {
+    background-color: transparent;
+  }
+
+  .hijo-fondo-propio {
+    background-color: white;
+  }
+
+  /* LABORATORIOS */
+
+  .laboratorio {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid #c9b8de;
+    border-top: 4px solid #6d3fa9;
+    background-color: #fcfafd;
+    color: #272332;
+  }
+
+  .laboratorio > h3:first-child {
+    margin-top: 0;
+    color: #6d3fa9;
+  }
+
+  .lab-controles {
+    margin: 1.25rem 0;
+  }
+
+  .controles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .control,
+  .controles label {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    font-weight: 600;
+    font-size: .9rem;
+  }
+
+  .control {
+    margin: 1.25rem 0;
+  }
+
+  .laboratorio select {
+    width: 100%;
+    max-width: 100%;
+    padding: .65rem;
+    font: inherit;
+    background-color: white;
+    color: #272332;
+    border: 1px solid #bca4d9;
+  }
+
+  .control-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .75rem;
+    margin: .5rem 0;
+    border: 1px solid #dfd5eb;
+    background-color: white;
+    cursor: pointer;
+    font-size: .9rem;
+  }
+
+  .control-checkbox input {
+    margin-top: .3rem;
+    flex-shrink: 0;
+    accent-color: #6d3fa9;
+  }
+
+  .reglas-lab {
+    margin: 1.25rem 0;
+  }
+
+  .regla-control {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 1rem;
+    margin: .6rem 0;
+    border: 1px solid #dfd5eb;
+    background-color: white;
+    cursor: pointer;
+  }
+
+  .regla-control input {
+    accent-color: #6d3fa9;
+    margin-top: .35rem;
+  }
+
+  .regla-control span {
+    flex: 1;
+  }
+
+  .regla-control strong,
+  .regla-control small,
+  .regla-control code {
+    display: block;
+  }
+
+  .regla-control strong {
+    color: #6d3fa9;
+    font-family: monospace;
+  }
+
+  .regla-control small {
+    color: #625a6c;
+    margin: .25rem 0 .5rem;
+  }
+
+  .explicacion-lab {
+    padding: .85rem 1rem;
+    background-color: #e9f6ef;
+    border-left: 4px solid #24856a;
+    color: #17684f;
+    font-size: .9rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+
+  .laboratorio [role="status"] {
+    color: #17684f;
+    font-size: .85rem;
+    min-height: 1.25rem;
+    margin-bottom: 0;
+  }
+
+  /* PROCESO DE CASCADA */
+
+  .flujo-cascada {
+    max-width: 600px;
+    margin: 2rem auto;
+    text-align: center;
+  }
+
+  .flujo-paso {
+    background-color: #f2ebfa;
+    border: 1px solid #bca4d9;
+    color: #272332;
+    padding: 1rem;
+  }
+
+  .flujo-paso > span {
+    display: block;
+    color: #6d3fa9;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: .35rem;
+  }
+
+  .flujo-paso > strong {
+    color: #6d3fa9;
+  }
+
+  .flujo-paso p {
+    font-size: .9rem;
+    margin-bottom: 0;
+  }
+
+  .flujo-flecha {
+    font-size: 1.6rem;
+    color: #6d3fa9;
+    line-height: 1.6;
+  }
+
+  .flujo-resultado {
+    background-color: #e9f6ef;
+    border-color: #24856a;
+  }
+
+  .flujo-resultado strong {
+    color: #17684f;
+  }
+
+  .decision {
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+    background-color: #fcfafd;
+  }
+
+  .decision h4 {
+    margin-top: 0;
+    color: #6d3fa9;
+  }
+
+  .decision code {
+    display: block;
+    margin: .5rem 0;
+  }
+
+  /* REPRESENTACIÓN DE DEVTOOLS */
+
+  .devtools-demo {
+    margin: 1.5rem 0;
+    background-color: white;
+    color: #272332;
+    border: 1px solid #bca4d9;
+    font-family: monospace;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .devtools-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid #ccc;
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+  }
+
+  .devtools-bar strong {
+    color: #2459b3;
+    border-bottom: 2px solid #2459b3;
+  }
+
+  .devtools-html {
+    padding: 1rem;
+    background-color: #f2ebfa;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  .devtools-rule {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .devtools-rule-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+    color: #6d3fa9;
+    margin-bottom: .65rem;
+  }
+
+  .devtools-rule-header small {
+    color: #625a6c;
+  }
+
+  .devtools-declaration {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem 0;
+  }
+
+  .devtools-declaration code {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .devtools-check {
+    color: #2459b3;
+  }
+
+  .sobrescrita {
+    text-decoration: line-through;
+    color: #777;
+  }
+
+  .estado-aplicado {
+    color: #17684f;
+    font-size: .75rem;
+  }
+
+  .estado-sobrescrito {
+    color: #93345f;
+    font-size: .75rem;
+  }
+
+  .computed-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem 1rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .muestra-verde {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: green;
+    vertical-align: middle;
+  }
+
+  /* SOLUCIONES */
+
+  details {
+    margin: 1rem 0;
+    padding: .75rem 1rem;
+    background-color: #f5faf7;
+    border: 1px solid #bbdccc;
+    color: #272332;
+  }
+
+  summary {
+    color: #17684f;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  details[open] summary {
+    margin-bottom: 1rem;
+  }
+
+  /* LISTA DE COMPROBACIÓN */
+
+  .checklist {
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+    background-color: #fcfafd;
+  }
+
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .65rem 0;
+    cursor: pointer;
+  }
+
+  .checklist label + label {
+    border-top: 1px solid #eee8f4;
+  }
+
+  .checklist input {
+    margin-top: .3rem;
+    accent-color: #24856a;
+    flex-shrink: 0;
+  }
+
+  .checklist input:checked + span {
+    text-decoration: line-through;
+    color: #17684f;
+  }
+
+  /* RESUMEN */
+
+  .ideas-finales {
+    border-left: 4px solid #24856a;
+    padding: 1rem 1.25rem;
+    background-color: #e9f6ef;
+    color: #272332;
+  }
+
+  .ideas-finales strong {
+    color: #17684f;
+  }
+
+  .ideas-finales p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* PRÁCTICA FINAL */
+
+  .practica-preview iframe {
+    height: 570px;
+  }
+
+  /* AUTOEVALUACIÓN */
+
+  .quiz fieldset {
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz legend {
+    font-weight: 600;
+    padding: 0 .4rem;
+  }
+
+  .quiz-opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .65rem;
+    margin: .35rem 0;
+    cursor: pointer;
+  }
+
+  .quiz-opcion input {
+    margin-top: .3rem;
+    accent-color: #6d3fa9;
+    flex-shrink: 0;
+  }
+
+  .quiz fieldset.correct {
+    border-color: #24856a;
+  }
+
+  .quiz fieldset.wrong {
+    border-color: #b83c79;
+  }
+
+  .quiz-opcion.correct-answer {
+    background-color: #e9f6ef;
+    color: #17684f;
+  }
+
+  .quiz-opcion.wrong-answer {
+    background-color: #fceaf3;
+    color: #93345f;
+  }
+
+  .quiz-explicacion {
+    background-color: #f2ebfa;
+    color: #272332;
+    font-size: .9rem;
+    padding: .75rem;
+    border-left: 3px solid #6d3fa9;
+  }
+
+  .quiz-explicacion[hidden] {
+    display: none;
+  }
+
+  .quiz-progreso {
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+    background-color: #fcfafd;
+  }
+
+  .quiz-progreso label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .quiz-progreso progress {
+    width: 100%;
+    height: .7rem;
+    accent-color: #6d3fa9;
+  }
+
+  [data-progress-text] {
+    display: block;
+    margin-top: .4rem;
+    font-size: .85rem;
+    color: #6d3fa9;
+  }
+
+  [data-quiz-result]:not(:empty) {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+    border-left: 4px solid #6d3fa9;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* ACCESIBILIDAD */
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #6d3fa9;
+    outline-offset: 3px;
+  }
+
+  /* DISEÑO ADAPTABLE */
+
+  @media (max-width: 650px) {
+
+    .comparacion,
+    .controles,
+    .comparacion-especificidad {
+      grid-template-columns: 1fr;
+    }
+
+    .especificidad-diagrama {
+      gap: .3rem;
+    }
+
+    .especificidad-diagrama > div {
+      padding: .6rem .3rem;
+    }
+
+    .especificidad-diagrama span {
+      font-size: .72rem;
+    }
+
+    .especificidad-diagrama code {
+      font-size: .7rem;
+    }
+
+    .contador-especificidad {
+      gap: .5rem;
+    }
+
+    .contador-especificidad span {
+      width: 45px;
+      font-size: 1.3rem;
+    }
+
+    .indice-tema,
+    .laboratorio,
+    .resultado {
+      padding: .85rem;
+    }
+
+    section[id] {
+      scroll-margin-top: 2rem;
+    }
+
+    .practica-preview iframe {
+      height: 760px;
+    }
+
+    .quiz fieldset {
+      padding: .75rem;
+    }
+
+    .devtools-bar {
+      gap: .75rem;
+    }
+
+    .computed-row {
+      flex-wrap: wrap;
+    }
+
+  }
+
+</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import TopicNav from './TopicNav.astro';
+import InfoGraphic from './InfoGraphic.astro';
+const { number, title, previous, next, images = [] } = Astro.props;
+---
+<Base title={`Tema ${number} · ${title}`}>
+  <p class="tag">Tema {number}</p>
+  <h1>{title}</h1>
+  <p class="lead">Contenido en preparación.</p>
+  {images.length > 0 && <section aria-label="Recursos visuales asociados"><h2>Recurso visual asociado</h2>{images.map((image) => <InfoGraphic {...image} />)}</section>}
+  <TopicNav previous={previous} next={next} />
+</Base>

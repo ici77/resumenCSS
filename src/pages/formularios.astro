@@ -1,0 +1,333 @@
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+const temas = ['Recordatorio de formularios HTML','Estilos generales','Etiquetas y distribución de campos','Campos input','Áreas de texto','Listas desplegables','Casillas y botones de opción','Botones','Agrupación de campos','Estados de interacción','Estados de los controles','Validación visual','Texto de ejemplo: placeholder','Diseño adaptable y accesibilidad','Errores habituales','Resumen de propiedades','Práctica final','Autoevaluación'];
+const preview = (html: string, css = '') => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:16px;font:16px/1.5 Arial,sans-serif;color:#272332;background:white} ${css}</style></head><body>${html}</body></html>`;
+const campo = `<label for="nombre">Nombre</label>\n<input type="text" id="nombre" name="nombre" autocomplete="given-name">`;
+const base = `* { box-sizing: border-box; }\nlabel { display: block; margin-bottom: 6px; }\ninput, select, textarea, button { font: inherit; }`;
+const cssCampo = `input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #6D3FA9;
+    border-radius: 5px;
+    background-color: white;
+    color: #272332;
+}`;
+const finalHTML = `<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscripción a un curso</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main>
+        <h1>Inscripción a un curso</h1>
+        <p>Los campos marcados con * son obligatorios.</p>
+        <form action="#" method="post">
+            <fieldset>
+                <legend>Datos personales</legend>
+                <div class="campo">
+                    <label for="nombre">Nombre completo *</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+                </div>
+                <div class="campo">
+                    <label for="correo">Correo electrónico *</label>
+                    <input id="correo" name="correo" type="email" autocomplete="email" required>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Formación</legend>
+                <div class="campo">
+                    <label for="curso">Curso *</label>
+                    <select id="curso" name="curso" required>
+                        <option value="">Selecciona un curso</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="js">JavaScript</option>
+                    </select>
+                </div>
+                <p>Modalidad *</p>
+                <label class="opcion"><input type="radio" name="modalidad" value="online" required> Online</label>
+                <label class="opcion"><input type="radio" name="modalidad" value="presencial"> Presencial</label>
+                <div class="campo">
+                    <label for="comentarios">Comentarios (opcional)</label>
+                    <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+                </div>
+            </fieldset>
+            <label class="opcion"><input type="checkbox" name="confirmacion" value="si" required> Confirmo que los datos son correctos *</label>
+            <button type="submit">Enviar inscripción</button>
+            <button type="reset">Limpiar</button>
+        </form>
+    </main>
+</body>
+</html>`;
+const finalCSS = `* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 16px;
+    background: #FCFAFD;
+    color: #272332;
+    font: 16px/1.6 Arial, sans-serif;
+}
+main { max-width: 640px; margin: 20px auto; }
+h1 { color: #6D3FA9; }
+form { background: white; padding: 20px; border: 1px solid #C9B8DE; border-radius: 8px; }
+fieldset { min-width: 0; margin: 0 0 20px; padding: 16px; border: 1px solid #C9B8DE; }
+legend { color: #6D3FA9; font-weight: bold; padding: 0 6px; }
+.campo { margin-bottom: 16px; }
+.campo label { display: block; font-weight: bold; margin-bottom: 6px; }
+input, select, textarea, button { font: inherit; }
+.campo input, .campo select, .campo textarea {
+    width: 100%; padding: 10px; border: 1px solid #79678D;
+    border-radius: 5px; background: white; color: #272332;
+}
+textarea { min-height: 100px; resize: vertical; }
+.opcion { display: block; margin: 8px 0; }
+input[type="checkbox"], input[type="radio"] { accent-color: #6D3FA9; }
+input:focus, select:focus, textarea:focus, button:focus-visible {
+    outline: 3px solid #6D3FA9; outline-offset: 2px;
+}
+.campo input:user-invalid, .campo select:user-invalid { border-color: #A1244D; }
+button { display: inline-block; padding: 10px 16px; margin: 12px 6px 0 0; border: 1px solid #6D3FA9; border-radius: 5px; cursor: pointer; }
+button[type="submit"] { background: #6D3FA9; color: white; }
+button[type="submit"]:hover { background: #503080; }
+button[type="reset"] { background: white; color: #6D3FA9; }`;
+const preguntas = [
+ ['¿Qué atributo de label debe coincidir con el id del control?',['name','for','value','type'],1,'for vincula la etiqueta con el id del control.'],
+ ['¿Qué atributo permite identificar el dato enviado?',['placeholder','class','id','name'],3,'name identifica el campo en los datos enviados.'],
+ ['¿Qué selector selecciona únicamente los input de correo?',['input[type="email"]','input.email','email','input:email'],0,'El selector de atributo comprueba el valor de type.'],
+ ['¿Qué declaración ayuda a incluir el relleno y borde dentro del ancho?',['width: auto','display: none','box-sizing: border-box','padding: 0'],2,'border-box incluye padding y borde en el ancho declarado, si caben.'],
+ ['¿Qué propiedad permite limitar el redimensionado de textarea al eje vertical?',['overflow: vertical','resize: vertical','display: vertical','height: vertical'],1,'resize: vertical permite modificar la altura.'],
+ ['¿Qué propiedad personaliza el color de acento de casillas nativas?',['background-image','text-align','border-collapse','accent-color'],3,'accent-color modifica el acento de controles compatibles.'],
+ ['¿Qué pseudoclase selecciona un control con foco?',[':focus',':checked',':disabled',':hover'],0,':focus coincide con el elemento que tiene el foco.'],
+ ['¿Qué pseudoclase ayuda a mostrar el indicador de foco cuando el navegador lo considera necesario?',[':active',':valid',':focus-visible',':required'],2,':focus-visible depende de las heurísticas de foco del navegador.'],
+ ['¿Qué etiqueta agrupa controles relacionados?',['caption','fieldset','article','option'],1,'fieldset agrupa controles relacionados.'],
+ ['¿Qué etiqueta titula un fieldset?',['label','h1','summary','legend'],3,'legend proporciona el título del grupo.'],
+ ['¿Qué selector identifica casillas marcadas?',[':checked',':selected',':required',':valid'],0,':checked coincide con casillas y radios seleccionados.'],
+ ['¿Qué pseudoclase coincide con campos obligatorios?',[':invalid',':empty',':required',':disabled'],2,':required identifica controles sujetos a required.'],
+ ['¿Qué pseudoclase identifica controles deshabilitados?',[':hidden',':disabled',':hover',':readonly'],1,':disabled coincide con controles deshabilitados.'],
+ ['¿Qué selector permite estilizar el texto de ejemplo?',[':placeholder','input:text','::before','::placeholder'],3,'::placeholder selecciona el texto de ejemplo del control.'],
+ ['¿Qué tipo de botón envía el formulario?',['submit','reset','button','send'],0,'submit inicia el envío si se cumplen las condiciones de validación.'],
+ ['¿Qué efecto tiene CSS sobre la seguridad de los datos enviados?',['Los cifra','Los guarda','No sustituye la validación del servidor','Los verifica automáticamente'],2,'La presentación visual no garantiza la validez ni la seguridad de los datos.'],
+ ['¿Por qué no conviene sustituir label por placeholder?',['Porque placeholder es un borde','Porque el texto de ejemplo puede desaparecer al escribir','Porque label impide enviar','Porque placeholder es obligatorio'],1,'Una etiqueta persistente permite identificar el campo en todo momento.'],
+ ['¿Qué valor permite que un campo se adapte al ancho de su contenedor?',['width: fixed','width: 0','display: none','width: 100%'],3,'width: 100% utiliza la anchura disponible; border-box ayuda a evitar desbordamientos.'],
+ ['¿Qué estado permite detectar un campo inválido tras interacción relevante, según el navegador?',[':user-invalid',':hover',':checked',':enabled'],0,':user-invalid evita marcar inmediatamente ciertos campos antes de interactuar.'],
+ ['¿Qué buena práctica debemos seguir al señalar errores?',['Usar solo rojo','Ocultar el campo','Añadir una explicación textual además del color','Eliminar todas las etiquetas'],2,'El mensaje debe poder comprenderse sin depender únicamente del color.']
+];
+---
+<Base title="Tema 8 · Formularios">
+<div class="tema-formularios">
+<p class="tag">Tema 8</p>
+<h1>Diseño y personalización de formularios con CSS</h1>
+<p class="lead">Un formulario debe ser fácil de entender, cómodo de rellenar y accesible. Aprenderemos a transformar controles HTML utilizando CSS, sin cambiar su función.</p>
+<Objetivos items={['Personalizar campos, listas desplegables y botones.','Organizar formularios con el modelo de caja y el flujo normal.','Identificar estados de interacción y validación.','Diseñar formularios adaptables y accesibles.']} />
+<nav class="indice" aria-label="Índice de formularios"><h2>En este tema</h2><ol>{temas.map((t,i)=><li><a href={`#form-${i+1}`}>{t}</a></li>)}</ol></nav>
+<div class="acciones"><button type="button" data-open-all>Desplegar todos los apartados</button><button type="button" data-close-all>Contraer todos</button></div>
+<p class="ayuda">Abre el apartado que quieras estudiar. El índice abre automáticamente su contenido.</p>
+
+<section id="form-1"><details class="apartado-desplegable" open><summary><h2>1. Recordatorio de formularios HTML</h2></summary><div class="contenido">
+<p>HTML define los datos que solicitamos y los controles que permiten introducirlos. CSS se ocupa de su presentación: colores, dimensiones, separación y estados visuales. No sustituye la validación ni procesa los datos.</p>
+<pre><code>{`<form action="procesar.php" method="post">\n    ${campo}\n    <button type="submit">Enviar</button>\n</form>`}</code></pre>
+<table><thead><tr><th>Elemento</th><th>Función</th></tr></thead><tbody>{[['form','Agrupa los controles y configura el envío'],['label','Identifica un control'],['input','Recoge datos de distintos tipos'],['textarea','Recoge texto de varias líneas'],['select / option','Permite elegir entre opciones'],['button','Ejecuta una acción'],['fieldset / legend','Agrupa y titula campos relacionados']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table>
+<p>El atributo <code>for</code> de label debe coincidir con un id único. El atributo <code>name</code> identifica el dato que se envía. <code>required</code> indica obligatoriedad. La dirección de action del ejemplo es ilustrativa: necesita un servidor que la implemente.</p>
+<iframe title="Formulario sin estilos personalizados" sandbox="" srcdoc={preview(`<form>${campo}<button type="button">Enviar</button></form>`)}></iframe>
+</div></details></section>
+
+<section id="form-2"><details class="apartado-desplegable" open><summary><h2>2. Estilos generales de un formulario</h2></summary><div class="contenido">
+<p>Los controles tienen estilos predeterminados del navegador y del sistema operativo. No todos heredan automáticamente la tipografía del documento. Podemos establecer una base común y después personalizar cada control.</p>
+<pre><code>{`form {\n    box-sizing: border-box;\n    width: 100%;\n    max-width: 500px;\n    margin: 20px auto;\n    padding: 20px;\n    border: 1px solid #6D3FA9;\n    background-color: #FCFAFD;\n}\ninput, select, textarea, button {\n    font: inherit;\n}`}</code></pre>
+<p><code>font: inherit</code> solicita la tipografía del padre. El ancho máximo evita formularios demasiado extensos; los márgenes automáticos centran la caja. No apliques width: 100% indiscriminadamente a todas las casillas o radios.</p>
+<Practice><p>Crea un formulario con dos campos y limita su anchura a 450px. Céntralo con márgenes automáticos y añade relleno interior.</p><details><summary>Solución</summary><pre><code>{`form { box-sizing: border-box; max-width: 450px; margin: 20px auto; padding: 20px; }`}</code></pre></details></Practice>
+</div></details></section>
+
+<section id="form-3"><details class="apartado-desplegable" open><summary><h2>3. Etiquetas y distribución de campos</h2></summary><div class="contenido">
+<p>Una etiqueta suele ser inline. Para colocarla encima del campo usamos display: block. Agrupamos cada pareja label-control en un div con una clase reutilizable. El margen inferior separa los grupos, mientras que el padding del input separa el texto de su borde.</p>
+<pre><code>{`<div class="campo">\n    ${campo}\n</div>\n<div class="campo">\n    <label for="correo">Correo</label>\n    <input id="correo" name="correo" type="email">\n</div>`}</code></pre>
+<pre><code>{`.campo { margin-bottom: 16px; }\n.campo label { display: block; margin-bottom: 6px; font-weight: bold; }\n.campo input { box-sizing: border-box; width: 100%; padding: 10px; }`}</code></pre>
+<iframe title="Campos con etiquetas encima" sandbox="" srcdoc={preview(`<div class="campo">${campo}</div><div class="campo"><label for="correo">Correo</label><input id="correo" type="email"></div>`,`.campo{margin-bottom:16px}.campo label{display:block;margin-bottom:6px;font-weight:bold}.campo input{box-sizing:border-box;width:100%;padding:10px}`)}></iframe>
+<p>Haz clic sobre una etiqueta: el navegador lleva el foco al control asociado. Esta asociación es funcional, no solamente visual.</p>
+</div></details></section>
+
+<section id="form-4"><details class="apartado-desplegable" open><summary><h2>4. Personalización de los campos input</h2></summary><div class="contenido">
+<p>El atributo type determina la función del campo. Un correo electrónico admite validación de formato; password oculta visualmente los caracteres; number puede incorporar controles numéricos. Cambiar el estilo no cambia el tipo de dato.</p>
+<table><thead><tr><th>Tipo</th><th>Uso</th></tr></thead><tbody>{[['text','Texto breve'],['email','Correo electrónico'],['password','Contraseña'],['number','Número'],['tel','Teléfono'],['date','Fecha'],['file','Archivo']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table>
+<pre><code>{campo}</code></pre><pre><code>{cssCampo}</code></pre>
+<iframe title="Campo de texto estilizado" sandbox="" srcdoc={preview(campo,base+cssCampo)}></iframe>
+<p>Usa selectores de atributo para aplicar reglas a tipos concretos. Una alternativa más reutilizable es seleccionar una clase asignada a los campos de texto.</p>
+<pre><code>{`input[type="text"],\ninput[type="email"],\ninput[type="password"] {\n    box-sizing: border-box;\n    width: 100%;\n    padding: 10px;\n}`}</code></pre>
+<div class="lab" data-lab="campo"><h3>Laboratorio 1. Modelo de caja de un input</h3><p>Modifica el relleno, el borde y el ancho. Observa que la caja mantiene el tamaño declarado gracias a border-box.</p>
+<label>Relleno <input type="range" name="pad" min="0" max="24" value="10"></label><label>Radio de esquina <input type="range" name="radio" min="0" max="24" value="5"></label><label>Ancho (%) <input type="range" name="ancho" min="40" max="100" value="100"></label><label>Color del borde <input type="color" name="color" value="#6d3fa9"></label>
+<iframe data-frame title="Laboratorio de campos" sandbox=""></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p role="status" data-status></p></div>
+</div></details></section>
+
+<section id="form-5"><details class="apartado-desplegable" open><summary><h2>5. Áreas de texto: textarea y resize</h2></summary><div class="contenido">
+<p>Textarea permite escribir varias líneas. El atributo rows sugiere el número de líneas visibles; CSS permite controlar las dimensiones. Es recomendable permitir que el usuario amplíe el campo verticalmente.</p>
+<pre><code>{`<label for="mensaje">Mensaje</label>\n<textarea id="mensaje" name="mensaje" rows="4"></textarea>`}</code></pre>
+<pre><code>{`textarea {\n    box-sizing: border-box;\n    width: 100%;\n    min-height: 100px;\n    padding: 10px;\n    font: inherit;\n    resize: vertical;\n}`}</code></pre>
+<iframe title="Área de texto redimensionable" sandbox="" srcdoc={preview('<label for="mensaje">Mensaje</label><textarea id="mensaje" rows="4"></textarea>',base+'textarea{width:100%;min-height:100px;padding:10px;resize:vertical}')} ></iframe>
+<table><thead><tr><th>resize</th><th>Comportamiento</th></tr></thead><tbody><tr><td>both</td><td>Ambos ejes</td></tr><tr><td>vertical</td><td>Solo altura</td></tr><tr><td>horizontal</td><td>Solo anchura</td></tr><tr><td>none</td><td>Impide redimensionar</td></tr></tbody></table><p>Resize requiere una caja compatible y un overflow distinto de visible o clip en elementos de bloque ordinarios; textarea normalmente ya permite desplazamiento. No desactives el redimensionado sin motivo.</p>
+</div></details></section>
+
+<section id="form-6"><details class="apartado-desplegable" open><summary><h2>6. Listas desplegables: select</h2></summary><div class="contenido">
+<p>Un select permite elegir una opción de una lista. Podemos modificar su caja, tipografía y colores, aunque el menú de opciones y la flecha pueden depender del navegador.</p>
+<pre><code>{`<label for="curso">Curso</label>\n<select id="curso" name="curso" required>\n    <option value="">Selecciona un curso</option>\n    <option value="html">HTML</option>\n    <option value="css">CSS</option>\n</select>`}</code></pre>
+<pre><code>{`select {\n    box-sizing: border-box;\n    width: 100%;\n    padding: 10px;\n    font: inherit;\n    border: 1px solid purple;\n    border-radius: 5px;\n    background-color: white;\n}`}</code></pre>
+<iframe title="Lista desplegable personalizada" sandbox="" srcdoc={preview('<label for="curso">Curso</label><select id="curso" required><option value="">Selecciona un curso</option><option>HTML</option><option>CSS</option></select>',base+'select{width:100%;padding:10px;border:1px solid purple;border-radius:5px;background:white}')} ></iframe>
+<p>La primera opción con value vacío permite detectar que todavía no se ha elegido un curso cuando el select es obligatorio. Evita <code>appearance: none</code> al empezar: elimina parte del aspecto nativo y exige reconstruir señales visuales como la flecha.</p>
+</div></details></section>
+
+<section id="form-7"><details class="apartado-desplegable" open><summary><h2>7. Casillas y botones de opción</h2></summary><div class="contenido">
+<p>Checkbox permite marcar opciones independientes. Radio permite elegir una opción dentro de un grupo con el mismo name. No debemos aplicar a estos controles las dimensiones de los campos de texto.</p>
+<pre><code>{`<label><input type="checkbox" name="avisos" value="si"> Recibir avisos</label>\n<label><input type="radio" name="modalidad" value="online"> Online</label>\n<label><input type="radio" name="modalidad" value="presencial"> Presencial</label>`}</code></pre>
+<pre><code>{`input[type="checkbox"],\ninput[type="radio"] {\n    accent-color: #6D3FA9;\n}\nlabel { display: block; margin-bottom: 8px; }`}</code></pre>
+<p>Accent-color permite personalizar el acento de controles compatibles conservando su apariencia y funcionamiento nativos. El resultado exacto depende del sistema.</p>
+<div class="lab" data-lab="acento"><h3>Laboratorio 2. Personaliza controles nativos</h3><label>Color de acento <input type="color" name="color" value="#6d3fa9"></label><iframe data-frame title="Casillas y radios personalizados" sandbox=""></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+<Practice><p>Crea tres casillas para elegir lenguajes y dos radios para la modalidad. Aplica un acento verde y verifica que solo se puede seleccionar una modalidad.</p></Practice>
+</div></details></section>
+
+<section id="form-8"><details class="apartado-desplegable" open><summary><h2>8. Personalización de botones</h2></summary><div class="contenido">
+<p>Un button ejecuta una acción. Dentro de un formulario, especifica siempre su type: submit envía, reset restaura los valores iniciales y button no tiene acción de envío predeterminada.</p>
+<pre><code>{`<button type="submit">Enviar</button>\n<button type="reset">Limpiar</button>\n<button type="button">Consultar ayuda</button>`}</code></pre>
+<pre><code>{`button {\n    font: inherit;\n    padding: 10px 18px;\n    border: 1px solid #6D3FA9;\n    border-radius: 5px;\n    cursor: pointer;\n}\nbutton[type="submit"] { background-color: #6D3FA9; color: white; }\nbutton[type="reset"] { background-color: white; color: #6D3FA9; }\nbutton[type="submit"]:hover { background-color: #503080; }`}</code></pre>
+<iframe title="Botones de formulario" sandbox="" srcdoc={preview('<button type="button" class="enviar">Enviar</button> <button type="button" class="limpiar">Limpiar</button>','button{font:inherit;padding:10px 18px;border:1px solid #6D3FA9;border-radius:5px;cursor:pointer}.enviar{background:#6D3FA9;color:white}.limpiar{background:white;color:#6D3FA9}.enviar:hover{background:#503080}')} ></iframe>
+<p>En esta demostración los botones son únicamente visuales. En un formulario real, submit y reset tienen las funciones indicadas. No confundas un botón de acción con un enlace destinado a navegar.</p>
+</div></details></section>
+
+<section id="form-9"><details class="apartado-desplegable" open><summary><h2>9. Agrupación de campos: fieldset y legend</h2></summary><div class="contenido">
+<p>Fieldset agrupa controles relacionados y legend proporciona un título al grupo. Es especialmente útil en grupos de radios y bloques de datos personales. Además de mejorar la presentación, aporta información semántica.</p>
+<pre><code>{`<fieldset>\n    <legend>Modalidad de formación</legend>\n    <label><input type="radio" name="modalidad" value="online"> Online</label>\n    <label><input type="radio" name="modalidad" value="presencial"> Presencial</label>\n</fieldset>`}</code></pre>
+<pre><code>{`fieldset {\n    min-width: 0;\n    border: 1px solid #C9B8DE;\n    padding: 16px;\n    margin-bottom: 20px;\n}\nlegend { color: #6D3FA9; font-weight: bold; padding: 0 6px; }\nlabel { display: block; }`}</code></pre>
+<iframe title="Grupo de controles con leyenda" sandbox="" srcdoc={preview('<fieldset><legend>Modalidad de formación</legend><label><input type="radio" name="m"> Online</label><label><input type="radio" name="m"> Presencial</label></fieldset>','fieldset{min-width:0;border:1px solid #C9B8DE;padding:16px;margin-bottom:20px}legend{color:#6D3FA9;font-weight:bold;padding:0 6px}label{display:block}')} ></iframe>
+</div></details></section>
+
+<section id="form-10"><details class="apartado-desplegable" open><summary><h2>10. Pseudoclases de interacción</h2></summary><div class="contenido">
+<p>Las pseudoclases permiten aplicar estilos cuando se cumple una condición. Hover responde al puntero; focus indica que un control tiene el foco; focus-visible coincide cuando el navegador considera necesario mostrar un indicador de foco, por ejemplo al navegar con teclado.</p>
+<pre><code>{`input:hover { border-color: #24856A; }\ninput:focus { border-color: #6D3FA9; }\ninput:focus-visible, button:focus-visible {\n    outline: 3px solid #6D3FA9;\n    outline-offset: 2px;\n}`}</code></pre>
+<p>Outline dibuja un contorno sin ocupar espacio en el modelo de caja. Outline-offset separa el contorno del borde. No elimines el indicador de foco sin proporcionar un sustituto visible.</p>
+<div class="lab" data-lab="foco"><h3>Laboratorio 3. Comprueba el foco real</h3><p>Elige el color y el grosor del contorno. Después haz clic en el campo o utiliza Tab para recorrer los controles de la demostración.</p><label>Color del foco <input type="color" name="color" value="#6d3fa9"></label><label>Grosor <input type="range" name="grosor" min="1" max="6" value="3"></label><iframe data-frame title="Demostración de foco y hover" sandbox=""></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p role="status" data-status></p></div>
+</div></details></section>
+
+<section id="form-11"><details class="apartado-desplegable" open><summary><h2>11. Estados de los controles</h2></summary><div class="contenido">
+<table><thead><tr><th>Selector</th><th>Selecciona</th></tr></thead><tbody>{[[':disabled','Controles deshabilitados'],[':enabled','Controles habilitados'],[':checked','Casillas o radios marcados, entre otros'],[':required','Controles obligatorios'],[':optional','Controles no obligatorios'],[':read-only','Elementos no editables según las reglas de esta pseudoclase']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table>
+<pre><code>{`input:disabled { background-color: #EEE; color: #555; cursor: not-allowed; }\ninput[type="text"]:required { border-left: 4px solid #6D3FA9; }\ninput[type="checkbox"]:checked + span { color: #17684F; font-weight: bold; }`}</code></pre>
+<iframe title="Controles obligatorios, deshabilitados y marcados" sandbox="" srcdoc={preview('<label>Nombre obligatorio <input type="text" required></label><label>Campo deshabilitado <input type="text" value="No editable" disabled></label><label><input type="checkbox" checked> <span>Recibir avisos</span></label>',base+'input:disabled{background:#eee;color:#555;cursor:not-allowed}input[type=text]:required{border-left:4px solid #6D3FA9}input[type=checkbox]:checked+span{color:#17684F;font-weight:bold}label{margin-bottom:12px}')} ></iframe>
+<p>Disabled impide la interacción habitual y excluye el control del envío. Readonly, cuando está permitido, impide modificar el valor pero normalmente conserva el foco y el envío. La pseudoclase :read-only no se limita a campos con ese atributo.</p>
+</div></details></section>
+
+<section id="form-12"><details class="apartado-desplegable" open><summary><h2>12. Validación visual</h2></summary><div class="contenido">
+<p>HTML puede comprobar restricciones como required, type=email, minlength o pattern. CSS puede reflejar el resultado mediante :valid y :invalid, pero no define esas restricciones ni garantiza que un correo exista.</p>
+<pre><code>{`<label for="email">Correo electrónico (obligatorio)</label>\n<input type="email" id="email" name="email" required>`}</code></pre>
+<pre><code>{`input[type="email"]:valid { border-color: #24856A; }\ninput[type="email"]:invalid { border-color: #A1244D; }`}</code></pre>
+<p>Un campo obligatorio vacío ya es inválido antes de escribir. Por eso marcarlo en rojo desde el primer instante puede resultar confuso. :user-invalid permite reflejar un estado inválido después de una interacción relevante, según el navegador. Si no se admite, se mantiene la validación nativa.</p>
+<div class="lab" data-lab="validacion"><h3>Laboratorio 4. Validación real del navegador</h3><label>Momento de mostrar el error <select name="modo"><option value="invalid">:invalid (inmediato)</option><option value="user-invalid">:user-invalid (tras interacción)</option></select></label><p>Prueba con «hola», después «ana@example.com». Sal del campo para observar el segundo modo. El botón Comprobar utiliza la validación nativa sin enviar datos.</p><iframe data-frame title="Validación de correo electrónico" sandbox="allow-scripts"></iframe><pre><code data-code></code></pre><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p role="status" data-status></p></div>
+<aside class="nota">En un proyecto real, añade mensajes de error textuales asociados a los campos y valida también en el servidor. Los colores por sí solos no son suficientes.</aside>
+</div></details></section>
+
+<section id="form-13"><details class="apartado-desplegable" open><summary><h2>13. Personalización de ::placeholder</h2></summary><div class="contenido">
+<p>Placeholder es un texto de ejemplo que se muestra normalmente mientras el campo está vacío. No sustituye a label, porque desaparece al escribir y no siempre proporciona un nombre accesible adecuado.</p>
+<pre><code>{`<label for="correo">Correo electrónico</label>\n<input id="correo" type="email" placeholder="nombre@ejemplo.com">`}</code></pre>
+<pre><code>{`input::placeholder {\n    color: #625A6C;\n    font-style: italic;\n    opacity: 1;\n}`}</code></pre>
+<iframe title="Texto de ejemplo y etiqueta visible" sandbox="" srcdoc={preview('<label for="correo">Correo electrónico</label><input id="correo" type="email" placeholder="nombre@ejemplo.com">',base+'input{width:100%;padding:10px;border:1px solid purple}input::placeholder{color:#625A6C;font-style:italic;opacity:1}')} ></iframe>
+<p>El texto de ejemplo debe tener contraste suficiente. No uses un placeholder como única explicación de un requisito importante.</p>
+</div></details></section>
+
+<section id="form-14"><details class="apartado-desplegable" open><summary><h2>14. Formularios adaptables y accesibles</h2></summary><div class="contenido">
+<p>Un formulario de una columna es sencillo de utilizar y se adapta bien a pantallas estrechas. Combina width, max-width, box-sizing y márgenes automáticos. Usa font: inherit y evita alturas fijas que recorten texto cuando se amplía la fuente.</p>
+<pre><code>{`* { box-sizing: border-box; }\nform { width: 100%; max-width: 600px; margin: 0 auto; padding: 16px; }\n.campo input, .campo select, .campo textarea { width: 100%; font: inherit; padding: 10px; }`}</code></pre>
+<ul><li>Asocia todos los campos con etiquetas claras.</li><li>Indica los campos obligatorios mediante texto, no solo color.</li><li>Mantén el orden natural de navegación por teclado.</li><li>Conserva indicadores de foco visibles.</li><li>Comprueba contraste de texto y controles.</li><li>Permite ampliar el texto y evita el desbordamiento horizontal.</li><li>No solicites datos que no sean necesarios.</li></ul>
+<p>Prueba el formulario con Tab, Mayús + Tab, espacio y las teclas de dirección cuando corresponda. La presentación no debe impedir el funcionamiento nativo.</p>
+</div></details></section>
+
+<section id="form-15"><details class="apartado-desplegable" open><summary><h2>15. Errores habituales</h2></summary><div class="contenido">
+{[
+['Aplicar el ancho a todos los input','input { width: 100%; }','.campo input { width: 100%; }','Limita la regla a campos de texto; en este ejemplo las casillas están fuera de .campo.'],
+['Eliminar el foco sin sustituto','input:focus { outline: none; }','input:focus { outline: 3px solid purple; }','El usuario debe poder localizar el control activo.'],
+['Usar placeholder en lugar de label','<input placeholder="Nombre">','<label for="n">Nombre</label><input id="n">','La etiqueta permanece visible al escribir.'],
+['Impedir que el área de texto crezca','textarea { resize: none; height: 40px; }','textarea { resize: vertical; min-height: 100px; }','Permite al usuario disponer de más espacio.'],
+['Confundir apariencia con validación','input { border-color: green; }','<input type="email" required>','Un borde verde no demuestra que el dato sea válido.'],
+['Usar solo el color para señalar errores','input:invalid { border-color: red; }','Añadir un mensaje textual asociado al campo.','No todos los usuarios distinguen los colores de la misma manera.']
+].map(([titulo,mal,bien,motivo])=><article class="error-ejemplo"><h3>{titulo}</h3><p class="mal">Evita</p><pre><code>{mal}</code></pre><p class="bien">Alternativa</p><pre><code>{bien}</code></pre><p>{motivo}</p></article>)}
+</div></details></section>
+
+<section id="form-16"><details class="apartado-desplegable" open><summary><h2>16. Resumen de propiedades y selectores</h2></summary><div class="contenido"><table><thead><tr><th>Declaración o selector</th><th>Función</th></tr></thead><tbody>{[['display: block','Colocar etiquetas en su propia línea'],['width: 100%','Adaptar campos al contenedor'],['max-width','Limitar el ancho'],['box-sizing: border-box','Incluir borde y relleno en el ancho'],['padding / margin','Espacios interiores y exteriores'],['font: inherit','Heredar tipografía'],['border / border-radius','Personalizar contorno y esquinas'],['resize: vertical','Ampliar textarea verticalmente'],['accent-color','Color de acento de controles nativos'],['outline / outline-offset','Indicador de foco'],[':hover / :focus / :focus-visible','Estados de interacción'],[':checked / :disabled / :required','Estados de controles'],[':valid / :invalid / :user-invalid','Estados de validación'],['::placeholder','Texto de ejemplo']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table><p>Estas propiedades se combinan con los selectores, la cascada y el modelo de caja estudiados en las lecciones anteriores.</p></div></details></section>
+
+<section id="form-17"><details class="apartado-desplegable" open><summary><h2>17. Práctica final: formulario de inscripción</h2></summary><div class="contenido">
+<p>Vamos a crear un formulario para inscribirse en un curso. Trabajaremos con dos archivos: index.html y estilos.css. No hace falta JavaScript, Flexbox ni Grid para realizar el diseño.</p>
+<pre><code>{`inscripcion/\n├── index.html\n└── estilos.css`}</code></pre>
+<h3>Paso 1. Estructura HTML de partida</h3><details><summary>Ver y copiar el HTML completo</summary><pre><code>{finalHTML}</code></pre></details>
+<h3>Paso 2. Aplica los estilos por orden</h3><ol><li>Establece border-box y una tipografía general de 16px.</li><li>Limita main a 640px y céntralo mediante margin automático.</li><li>Añade al formulario fondo blanco, borde morado claro y padding de 20px.</li><li>Personaliza fieldset y legend; separa los grupos mediante margin-bottom.</li><li>Coloca las etiquetas de .campo sobre los controles mediante display: block.</li><li>Aplica ancho del 100%, relleno de 10px y borde a los campos de texto, select y textarea.</li><li>Conserva el tamaño nativo de radios y casillas; cambia su accent-color.</li><li>Permite ampliar textarea verticalmente.</li><li>Diseña el botón principal morado y el secundario blanco.</li><li>Define un indicador de foco visible y comprueba la validación nativa.</li></ol>
+<h3>Resultado visual esperado</h3><p>La demostración no envía ni almacena información. Puedes rellenarla con datos ficticios y probar los estados.</p>
+<iframe class="final-preview" title="Formulario de inscripción terminado" sandbox="" srcdoc={finalHTML.replace('<link rel="stylesheet" href="estilos.css">',`<style>${finalCSS}</style>`).replace('type="submit"','type="button"')}></iframe>
+<details><summary>Consultar solución CSS completa</summary><pre><code>{finalCSS}</code></pre></details>
+<aside class="nota">El HTML de partida utiliza action="#" como marcador provisional. No existe un servicio de inscripción conectado; para producción habría que implementar un destino real, validación de servidor y tratamiento adecuado de los datos.</aside>
+<Practice><h3>Ampliación</h3><p>Añade un campo de teléfono opcional, un selector de horario y un grupo de casillas para intereses. Comprueba que las etiquetas, los nombres y los identificadores son correctos. Reduce el ancho de la ventana y recorre todo el formulario con el teclado.</p></Practice>
+</div></details></section>
+
+<section id="form-18"><details class="apartado-desplegable" open><summary><h2>18. Autoevaluación interactiva</h2></summary><div class="contenido"><p>Responde las veinte preguntas. No hay ninguna opción marcada inicialmente. Al corregir podrás consultar la explicación de cada respuesta.</p>
+<form id="quiz-formularios"><label for="progreso-formularios">Preguntas respondidas</label><progress id="progreso-formularios" max={preguntas.length} value="0"></progress><p data-progress>0 de 20</p>{preguntas.map(([q,opciones,correcta,explicacion],i)=><fieldset data-question data-correct={correcta} data-explanation={explicacion}><legend>{i+1}. {q}</legend>{(opciones as string[]).map((op,j)=><label class="quiz-op"><input type="radio" name={`q-${i}`} value={j}/><span>{String.fromCharCode(65+j)}. {op}</span></label>)}<p data-feedback hidden></p></fieldset>)}<div class="acciones"><button type="submit">Corregir</button><button type="reset">Volver a empezar</button></div><p role="status" data-result></p></form></div></details></section>
+<TopicNav previous={{href:'/listas-tablas/',label:'Tema 7: Listas y tablas'}} next={{href:'/posicionamiento/',label:'Tema 9: Posicionamiento CSS'}} />
+</div>
+</Base>
+<script is:inline>
+(() => {
+  const root = document.querySelector('.tema-formularios');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = 'true';
+  const sections = [...root.querySelectorAll('.apartado-desplegable')];
+  root.querySelector('[data-open-all]').addEventListener('click', () => sections.forEach(d => d.open = true));
+  root.querySelector('[data-close-all]').addEventListener('click', () => sections.forEach(d => d.open = false));
+
+  const base = '*{box-sizing:border-box}body{margin:16px;font:16px/1.5 Arial,sans-serif;color:#272332;background:white}label{display:block;margin-bottom:8px}input,button,select{font:inherit}';
+  const builders = {
+    campo: v => ({html:'<label for="n">Nombre</label><input id="n" type="text" placeholder="Escribe un nombre">',css:`input[type="text"] {\n    box-sizing: border-box;\n    width: ${v.ancho}%;\n    padding: ${v.pad}px;\n    border: 2px solid ${v.color};\n    border-radius: ${v.radio}px;\n}`}),
+    acento: v => ({html:'<label><input type="checkbox" checked> HTML</label><label><input type="checkbox"> CSS</label><label><input type="radio" name="m" checked> Online</label><label><input type="radio" name="m"> Presencial</label>',css:`input[type="checkbox"], input[type="radio"] {\n    accent-color: ${v.color};\n}`}),
+    foco: v => ({html:'<label for="n">Nombre</label><input id="n" type="text"><button type="button">Continuar</button>',css:`input, button {\n    padding: 10px;\n    border: 1px solid #79678D;\n    margin: 4px;\n}\ninput:hover { border-color: #24856A; }\ninput:focus, button:focus-visible {\n    outline: ${v.grosor}px solid ${v.color};\n    outline-offset: 2px;\n}`}),
+    validacion: v => ({html:'<form><label for="e">Correo electrónico (obligatorio)</label><input id="e" type="email" required><button type="button" id="comprobar">Comprobar</button><p id="estado" role="status"></p></form><script>document.getElementById("comprobar").addEventListener("click",()=>{const e=document.getElementById("e");const ok=e.reportValidity();document.getElementById("estado").textContent=ok?"Formato válido.":e.validationMessage;});document.querySelector("form").addEventListener("submit",e=>e.preventDefault());<\/script>',css:`input[type="email"] {\n    width: 100%;\n    padding: 10px;\n    border: 2px solid #79678D;\n}\ninput[type="email"]:valid { border-color: #24856A; }\ninput[type="email"]:${v.modo} { border-color: #A1244D; }`})
+  };
+  root.querySelectorAll('[data-lab]').forEach(lab => {
+    const controls = [...lab.querySelectorAll('input,select')];
+    const defaults = controls.map(c => c.value);
+    const frame = lab.querySelector('[data-frame]');
+    const code = lab.querySelector('[data-code]');
+    const status = lab.querySelector('[data-status]');
+    function update() {
+      const values = Object.fromEntries(controls.map(c => [c.name,c.value]));
+      const {html,css} = builders[lab.dataset.lab](values);
+      code.textContent = css;
+      frame.srcdoc = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${base}\n${css}</style></head><body>${html}</body></html>`;
+      status.textContent = '';
+    }
+    controls.forEach(c => c.addEventListener('input', update));
+    lab.querySelector('[data-reset]').addEventListener('click', () => {controls.forEach((c,i)=>c.value=defaults[i]);update();status.textContent='Valores iniciales restaurados.';});
+    lab.querySelector('[data-copy]').addEventListener('click', async () => {try{await navigator.clipboard.writeText(code.textContent);status.textContent='CSS copiado.';}catch{status.textContent='Selecciona y copia el código manualmente.';}});
+    update();
+  });
+  const quiz = root.querySelector('#quiz-formularios');
+  const fields = [...quiz.querySelectorAll('[data-question]')];
+  const result = quiz.querySelector('[data-result]');
+  function progress() {const n=fields.filter(f=>f.querySelector('input:checked')).length;quiz.querySelector('progress').value=n;quiz.querySelector('[data-progress]').textContent=`${n} de ${fields.length}`;}
+  function clear() {fields.forEach(f=>{f.querySelector('[data-feedback]').hidden=true;f.querySelectorAll('label').forEach(l=>l.classList.remove('acierto','fallo'));});result.textContent='';}
+  quiz.addEventListener('change',()=>{clear();progress();});
+  quiz.addEventListener('reset',()=>{clear();setTimeout(progress,0);});
+  quiz.addEventListener('submit',e=>{e.preventDefault();clear();const missing=fields.find(f=>!f.querySelector('input:checked'));if(missing){result.textContent='Responde todas las preguntas.';missing.querySelector('input').focus();return;}let score=0;fields.forEach(f=>{const correct=Number(f.dataset.correct);const chosen=f.querySelector('input:checked');const ok=Number(chosen.value)===correct;if(ok)score++;f.querySelectorAll('input').forEach(i=>{if(Number(i.value)===correct)i.closest('label').classList.add('acierto');else if(i.checked)i.closest('label').classList.add('fallo');});const feedback=f.querySelector('[data-feedback]');feedback.textContent=`${ok?'Correcto':'Incorrecto'}. Respuesta ${String.fromCharCode(65+correct)}. ${f.dataset.explanation}`;feedback.hidden=false;});result.textContent=`Resultado: ${score} de ${fields.length} (${Math.round(score/fields.length*100)} %).`;});
+  progress();
+})();
+</script>
+<style>
+.tema-formularios{--morado:#6d3fa9;--verde:#17684f;--rosa:#93345f;--linea:#dfd5eb;min-width:0;color:#272332}
+.indice{margin:1.5rem 0;padding:1rem 1.5rem;border-left:4px solid var(--morado);background:#f2ebfa}
+.indice h2{margin-top:0;font-size:1.15rem}.indice ol{columns:2;column-gap:2rem}.indice li{break-inside:avoid;margin:.35rem 0}.indice a{color:var(--morado);text-underline-offset:3px}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.acciones button{font:inherit;font-size:.9rem;border:1px solid var(--morado);border-radius:4px;padding:.6rem .85rem;background:white;color:var(--morado);cursor:pointer}.acciones button:hover{background:#f2ebfa}.ayuda{font-size:.9rem;color:#625a6c}
+.contenido{min-width:0}.contenido h3{margin-top:1.5rem}.contenido pre{max-width:100%;overflow:auto}.contenido table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}.contenido th,.contenido td{padding:.6rem;border:1px solid var(--linea);text-align:left}.contenido th{background:#f2ebfa;color:var(--morado)}
+.contenido iframe{display:block;box-sizing:border-box;width:100%;height:220px;border:1px solid #bbdccc;margin:1rem 0;background:white}.contenido iframe.final-preview{height:1050px}.contenido details{padding:.75rem;margin:1rem 0;border:1px solid #bbdccc;background:#f5faf7}.contenido details summary{cursor:pointer;color:var(--verde);font-weight:600}
+.lab{padding:1rem;border:1px solid #c9b8de;border-top:4px solid var(--morado);background:#fcfafd;margin:1.5rem 0}.lab h3{margin-top:0;color:var(--morado)}.lab>label{display:block;margin:.8rem 0}.lab input[type=range]{display:block;width:100%;accent-color:var(--morado)}.lab select{font:inherit;max-width:100%;padding:.5rem}.lab [data-status]{font-size:.85rem;color:var(--verde)}
+.nota{padding:1rem;border-left:4px solid #24856a;background:#e9f6ef;color:var(--verde);margin:1rem 0}.error-ejemplo{border-bottom:1px solid var(--linea);padding-bottom:1rem}.mal{color:var(--rosa);font-weight:600}.bien{color:var(--verde);font-weight:600}
+#quiz-formularios fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--linea)}#quiz-formularios legend{font-weight:600;padding:0 .3rem}.quiz-op{display:flex;align-items:flex-start;gap:.6rem;padding:.65rem;margin:.3rem 0;cursor:pointer}.quiz-op input{flex-shrink:0;margin-top:.3rem;accent-color:var(--morado)}.quiz-op.acierto{background:#e9f6ef;color:var(--verde)}.quiz-op.fallo{background:#fceaf3;color:var(--rosa)}[data-feedback]:not([hidden]){padding:.75rem;background:#f2ebfa;border-left:3px solid var(--morado)}[data-feedback][hidden]{display:none}#quiz-formularios progress{width:100%;accent-color:var(--morado)}[data-result]:not(:empty){padding:1rem;background:#f2ebfa;font-weight:bold;color:var(--morado)}
+.tema-formularios :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--morado);outline-offset:3px}
+@media(max-width:650px){.indice ol{columns:1}.contenido iframe.final-preview{height:1200px}.lab{padding:.8rem}}
+</style>

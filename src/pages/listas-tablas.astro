@@ -1,0 +1,248 @@
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+const apartados = ['Listas HTML','Tipos de marcadores','Posición del marcador','Marcadores personalizados','Propiedad list-style','Listas anidadas','Menús','Estructura de una tabla','Bordes','Separación de bordes','Dimensiones y alineación','Selectores en tablas','Título de una tabla','Celdas vacías','Distribución de columnas','Tablas adaptables y accesibles','Errores y resumen','Prácticas','Autoevaluación'];
+const lista = '<ul class="lista">\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>';
+const ordenada = lista.replaceAll('ul','ol');
+const tabla = `<table>
+  <caption>Horario del curso</caption>
+  <thead>
+    <tr><th scope="col">Día</th><th scope="col">Tema</th><th scope="col">Horas</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Lunes</td><td>HTML</td><td>3</td></tr>
+    <tr><td>Martes</td><td>CSS</td><td>4</td></tr>
+    <tr><td>Miércoles</td><td>JavaScript</td><td>2</td></tr>
+  </tbody>
+</table>`;
+const baseTabla = `table { border: 2px solid purple; }\nth, td { border: 1px solid purple; padding: 8px; }`;
+const tablaFinal = `<table>
+  <tbody>
+    <tr><td class="primera">A1</td><td>A2</td><td>A3</td><td>A4</td></tr>
+    <tr><td class="primera">B1</td><td>B2</td><td>B3</td><td>B4</td></tr>
+    <tr><td class="primera">C1</td><td>C2</td><td>C3</td><td>C4</td></tr>
+  </tbody>
+</table>`;
+const cssFinal = `table {\n    border: 3px solid black;\n    border-collapse: collapse;\n}\n\ntd {\n    border: 2px solid black;\n    padding: 10px;\n}\n\n.primera {\n    color: blue;\n    background-color: yellow;\n}\n\ntd:last-child {\n    color: red;\n    background-color: gray;\n}`;
+const preview = (html: string, css: string) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:16px/1.5 Arial,sans-serif;color:#272332;margin:12px;background:white} ${css}</style></head><body>${html}</body></html>`;
+const icono = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><circle cx="6" cy="6" r="5" fill="purple"/></svg>');
+const marcadores = [['disc','Círculo relleno'],['circle','Círculo vacío'],['square','Cuadrado'],['decimal','1, 2, 3'],['decimal-leading-zero','01, 02, 03'],['lower-alpha','a, b, c'],['upper-alpha','A, B, C'],['lower-roman','i, ii, iii'],['upper-roman','I, II, III'],['none','Sin marcador']];
+const preguntas = [
+ ['¿Qué propiedad cambia el tipo de marcador?', ['color','display','list-style-type','border'],2,'list-style-type define la forma o numeración del marcador.'],
+ ['¿Qué etiqueta representa una lista ordenada?', ['ol','ul','li','dl'],0,'ol representa una secuencia cuyo orden tiene significado.'],
+ ['¿Qué valor elimina el marcador?', ['hidden','no-marker','0','none'],3,'list-style-type: none elimina el marcador, no el elemento.'],
+ ['¿Qué propiedad controla si el marcador está dentro o fuera?', ['list-style-image','list-style-position','text-align','padding'],1,'list-style-position admite inside y outside.'],
+ ['¿Qué pseudoelemento selecciona el marcador?', ['::marker','::before-child',':marker','::list'],0,'::marker permite modificar propiedades admitidas del marcador.'],
+ ['¿Cómo se anida correctamente una lista?', ['Dentro de table','Como hermana de li en ul','Dentro de un li','Dentro de caption'],2,'Una sublista se incluye dentro del li al que pertenece.'],
+ ['¿Qué propiedad une los bordes de las celdas?', ['border-spacing','border-radius','table-layout','border-collapse'],3,'border-collapse: collapse utiliza el modelo de bordes colapsados.'],
+ ['¿Cuándo funciona border-spacing?', ['Con collapse','Con separate','Solo en ol','Solo en caption'],1,'La separación se aplica al modelo de bordes separados.'],
+ ['¿Qué etiqueta identifica una celda de encabezado?', ['th','td','tr','caption'],0,'th proporciona semántica de encabezado.'],
+ ['¿Qué propiedad añade espacio entre texto y borde de una celda?', ['margin','border-spacing','padding','caption-side'],2,'padding es el relleno interior de la celda.'],
+ ['¿Qué selector elige la última celda td si es el último hijo?', ['tr:last-child','td:first-child','.last','td:last-child'],3,':last-child comprueba la posición entre los hijos del mismo padre.'],
+ ['¿Qué selector permite alternar filas pares del cuerpo?', ['tbody td:even','tbody tr:nth-child(even)','table:nth-child(2)','tr:pair'],1,'nth-child(even) selecciona posiciones pares entre hermanos.'],
+ ['¿Qué propiedad alinea verticalmente el contenido de td?', ['vertical-align','text-align','align-text','display'],0,'vertical-align se aplica a las celdas de tabla.'],
+ ['¿Qué declaración coloca caption debajo de la tabla?', ['caption: bottom','text-align: bottom','caption-side: bottom','display: bottom'],2,'caption-side controla la posición del título.'],
+ ['¿Qué valor de empty-cells oculta bordes y fondos de celdas vacías en el modelo separado?', ['none','auto','collapse','hide'],3,'empty-cells: hide funciona con border-collapse: separate.'],
+ ['¿Qué valor de table-layout usa un algoritmo de anchura fija con una anchura de tabla explícita?', ['auto','fixed','static','block'],1,'fixed determina las columnas sin medir todo el contenido de las filas.'],
+ ['¿Cómo facilitar la lectura de una tabla ancha en móvil?', ['Envolverla en un contenedor con overflow-x: auto','Ocultar todas las columnas','Usar opacity: 0','Eliminar los encabezados'],0,'El desplazamiento horizontal conserva los datos.'],
+ ['¿Qué atributo vincula habitualmente un th con su columna?', ['id="column"','class="col"','scope="col"','width="col"'],2,'scope indica la dirección de asociación del encabezado.'],
+ ['¿Qué propiedad admite una imagen como marcador?', ['background-color','marker-url','list-image','list-style-image'],3,'list-style-image admite url(...) y puede tener un tipo de respaldo.'],
+ ['¿Qué elemento debe utilizarse para presentar datos tabulares?', ['Una lista de div','table','nav','Una imagen de los datos'],1,'table conserva las relaciones semánticas entre filas, columnas y encabezados.']
+] as const;
+---
+<Base title="Tema 7 · Listas y tablas">
+<p class="tag">Tema 7</p>
+<h1>Listas y tablas con CSS</h1>
+<p class="lead">Aprende a presentar información organizada: desde una lista de contenidos hasta una tabla de datos legible, accesible y adaptable.</p>
+<Objetivos items={['Personalizar marcadores y listas anidadas.','Crear menús sencillos sin perder la semántica HTML.','Controlar bordes, espacios y alineación en tablas.','Aplicar clases y pseudoclases a filas y celdas.','Crear tablas legibles y adaptables.']}/>
+<div class="tema7">
+<nav class="indice" aria-label="Índice del tema"><h2>En este tema</h2><ol>{apartados.map((a,i)=><li><a href={`#t7-${i+1}`}>{a}</a></li>)}</ol></nav>
+<section id="t7-1">
+<details class="apartado-desplegable" open><summary><h2>1. Recordatorio: las listas en HTML</h2></summary>
+<p>Una lista agrupa elementos relacionados. Utiliza <code>ul</code> cuando el orden no importa y <code>ol</code> cuando representa una secuencia, clasificación o pasos. Cada elemento se escribe dentro de un <code>li</code>. CSS modifica su apariencia, no su significado.</p>
+<div class="comparacion">{[[lista,'Lista desordenada'],[ordenada,'Lista ordenada']].map(([html,titulo])=><figure><figcaption>{titulo}</figcaption><pre><code>{html}</code></pre><iframe title={titulo} sandbox="" srcdoc={preview(html,'')}></iframe></figure>)}</div>
+<p>El navegador dibuja normalmente viñetas en ul y números en ol. También aplica márgenes y relleno predeterminados. El marcador pertenece a la caja de lista de cada li, cuyo comportamiento habitual es <code>display: list-item</code>.</p>
+<aside><strong>Recuerda:</strong> cambiar una lista ul para que muestre números no la convierte semánticamente en una ol. Elige primero la etiqueta adecuada.</aside>
+</details></section>
+<section id="t7-2">
+<details class="apartado-desplegable" open><summary><h2>2. Tipos de marcadores: list-style-type</h2></summary>
+<p>Esta propiedad determina la representación del marcador. Se puede aplicar a ul u ol porque es heredable y sus li reciben el valor, salvo que tengan otro propio.</p>
+<pre><code>{`ul { list-style-type: square; }\nol { list-style-type: upper-roman; }`}</code></pre>
+<div class="comparacion">{marcadores.map(([valor,desc])=><figure><figcaption><code>{valor}</code> — {desc}</figcaption><iframe title={`Marcador ${valor}`} sandbox="" srcdoc={preview(lista,`.lista {list-style-type:${valor};}`)}></iframe></figure>)}</div>
+<p><code>none</code> elimina el marcador, pero no elimina la lista ni su sangría. Para eliminar esta última hay que modificar también el relleno.</p>
+<Practice><p>Crea una lista de materiales con cuadrados y una lista de pasos con números romanos en minúscula.</p><details><summary>Solución</summary><pre><code>{`ul { list-style-type: square; }\nol { list-style-type: lower-roman; }`}</code></pre></details></Practice>
+</details></section>
+<section id="t7-3">
+<details class="apartado-desplegable" open><summary><h2>3. Posición del marcador: list-style-position</h2></summary>
+<p>El marcador puede situarse fuera de la caja principal del li (<code>outside</code>, valor inicial) o dentro de ella (<code>inside</code>). La diferencia se aprecia especialmente cuando el texto ocupa varias líneas.</p>
+{['outside','inside'].map(v=><figure><figcaption><code>{`list-style-position: ${v};`}</code></figcaption><iframe class="medio" title={`Posición ${v}`} sandbox="" srcdoc={preview('<ul><li>Este elemento contiene un texto suficientemente largo para ocupar varias líneas.</li><li>Segundo elemento</li></ul>',`ul{width:200px;max-width:80%;list-style-position:${v}} li{background:lavender;margin:8px 0}`)}></iframe></figure>)}
+<div class="lab" data-lab="lista"><h3>Laboratorio 1. Diseña una lista</h3><p>Cambia el tipo, la posición y la sangría. Comprueba cómo se distribuyen las líneas de texto.</p>
+<div class="controles"><label>Tipo<select name="tipo">{marcadores.map(([v])=><option value={v}>{v}</option>)}</select></label><label>Posición<select name="posicion"><option>outside</option><option>inside</option></select></label><label>Relleno izquierdo (px)<input type="range" name="relleno" min="0" max="60" value="40"/><output data-output="relleno">40</output></label></div><pre><code data-code></code></pre><iframe title="Laboratorio de listas" class="medio" sandbox="" data-preview></iframe><p data-explanation aria-live="polite"></p><button type="button" data-reset>Restaurar</button> <button type="button" data-copy>Copiar CSS</button><p role="status" data-status></p></div>
+</details></section>
+<section id="t7-4">
+<details class="apartado-desplegable" open><summary><h2>4. Marcadores personalizados</h2></summary><h3>4.1. list-style-image</h3><p>Permite utilizar una imagen pequeña como marcador. La ruta de una imagen indicada mediante url() en una hoja externa es relativa a esa hoja CSS. Es recomendable indicar un tipo de marcador alternativo por si la imagen no se carga.</p>
+<pre><code>{`ul {\n    list-style-type: disc;\n    list-style-image: url("../images/marcador.svg");\n}`}</code></pre><iframe title="Marcador de imagen" sandbox="" srcdoc={preview(lista,`.lista {list-style-type:disc;list-style-image:url('${icono}');}`)}></iframe><p>La demostración utiliza un SVG incorporado para no depender de archivos externos. Para reproducirla, utiliza una imagen existente de tamaño adecuado: list-style-image no dispone de una propiedad específica para ajustar su tamaño.</p>
+<h3>4.2. El pseudoelemento ::marker</h3><p>Permite seleccionar el marcador sin modificar el texto del li. Admite un conjunto limitado de propiedades, entre ellas color, font-size y content. No admite todos los estilos de una caja.</p><pre><code>{`li::marker {\n    color: purple;\n    font-size: 1.4em;\n}`}</code></pre><iframe title="Marcadores morados" sandbox="" srcdoc={preview(lista,'li::marker{color:purple;font-size:1.4em;}')}></iframe><pre><code>{`li::marker {\n    content: "✓ ";\n    color: green;\n}`}</code></pre><iframe title="Marcador personalizado" sandbox="" srcdoc={preview(lista,'li::marker{content:"✓ ";color:green;}')}></iframe><p>No uses solo un símbolo o un color para comunicar que una tarea está completada: añade texto que indique su estado.</p></details></section>
+<section id="t7-5">
+<details class="apartado-desplegable" open><summary><h2>5. La propiedad abreviada list-style</h2></summary><p>Reúne tipo, posición e imagen en una sola declaración. Los componentes omitidos recuperan sus valores iniciales.</p><div class="comparacion"><div><h3>Propiedades individuales</h3><pre><code>{`ul {\n    list-style-type: square;\n    list-style-position: inside;\n    list-style-image: none;\n}`}</code></pre></div><div><h3>Forma abreviada</h3><pre><code>{`ul {\n    list-style: square inside none;\n}`}</code></pre></div></div><p>Para un menú es habitual utilizar <code>list-style: none</code>, junto con <code>padding: 0</code> y <code>margin: 0</code>.</p></details></section>
+<section id="t7-6">
+<details class="apartado-desplegable" open><summary><h2>6. Listas anidadas</h2></summary><p>Una sublista debe estar dentro del li correspondiente. Podemos utilizar selectores descendientes para personalizar cada nivel.</p>
+{(() => {const h='<ul class="temario">\n  <li>HTML\n    <ul>\n      <li>Etiquetas</li>\n      <li>Formularios</li>\n    </ul>\n  </li>\n  <li>CSS\n    <ul><li>Selectores</li><li>Modelo de caja</li></ul>\n  </li>\n</ul>';const c='.temario { list-style-type: square; }\n.temario ul { list-style-type: circle; color: green; }';return <><pre><code>{h}</code></pre><pre><code>{c}</code></pre><iframe class="medio" title="Lista anidada" sandbox="" srcdoc={preview(h,c)}></iframe></>})()}
+<p>El selector <code>.temario ul</code> selecciona las listas descendientes. No selecciona la lista exterior por el mero hecho de que tenga la clase temario.</p></details></section>
+<section id="t7-7">
+<details class="apartado-desplegable" open><summary><h2>7. Crear un menú mediante una lista</h2></summary><p>Recuperamos lo aprendido en visualización: los li pueden compartir una línea mediante inline-block. Conservamos nav, ul, li y los enlaces para representar la navegación.</p>
+{(() => {const h='<nav aria-label="Menú principal">\n  <ul>\n    <li><a href="#inicio">Inicio</a></li>\n    <li><a href="#cursos">Cursos</a></li>\n    <li><a href="#contacto">Contacto</a></li>\n  </ul>\n</nav>';const c=`nav ul { list-style: none; margin: 0; padding: 0; }\nnav li { display: inline-block; margin: 4px; }\nnav a { display: block; padding: 10px; background: lavender; color: purple; text-decoration: none; }\nnav a:hover, nav a:focus-visible { background: purple; color: white; }`;return <><pre><code>{h}</code></pre><pre><code>{c}</code></pre><iframe title="Menú horizontal" sandbox="" srcdoc={preview(h,c)}></iframe></>})()}
+<p>Elimina las viñetas solo cuando no sean necesarias visualmente. Algunos lectores de pantalla pueden perder la semántica de listas sin marcadores fuera de nav; comprueba el resultado y usa role="list" si es necesario. No suprimas el foco visible de los enlaces.</p></details></section>
+<section id="t7-8">
+<details class="apartado-desplegable" open><summary><h2>8. Estructura HTML de una tabla</h2></summary><p>Una tabla representa datos relacionados mediante filas y columnas. No debe utilizarse como sistema general de maquetación.</p>
+<table class="referencia"><thead><tr><th>Etiqueta</th><th>Función</th></tr></thead><tbody>{[['table','Contenedor de la tabla'],['caption','Título descriptivo'],['thead','Grupo de filas de encabezado'],['tbody','Grupo de filas de datos'],['tfoot','Grupo de filas de resumen'],['tr','Fila'],['th','Celda de encabezado'],['td','Celda de datos']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table>
+<pre><code>{tabla}</code></pre><iframe class="medio" title="Tabla HTML sin bordes personalizados" sandbox="" srcdoc={preview(tabla,'')}></iframe><p>HTML aporta la estructura; CSS permite dibujar los bordes y mejorar su presentación. Los atributos colspan y rowspan permiten combinar columnas y filas respectivamente; no son propiedades CSS. Utilízalos únicamente cuando las relaciones entre datos lo requieran.</p></details></section>
+<section id="t7-9">
+<details class="apartado-desplegable" open><summary><h2>9. Bordes de tablas y celdas</h2></summary><p>El borde de table delimita la tabla. El borde de td y th delimita cada celda. Si solo damos borde a table, no aparecen automáticamente bordes interiores.</p>
+{[['Solo tabla','table { border: 3px solid black; }'],['Tabla y celdas','table { border: 3px solid black; }\nth, td { border: 2px solid black; }']].map(([titulo,c])=><figure><figcaption>{titulo}</figcaption><pre><code>{c}</code></pre><iframe title={titulo} sandbox="" srcdoc={preview(tabla,c)}></iframe></figure>)}<p>La propiedad border utiliza la misma sintaxis que vimos en el modelo de caja: grosor, estilo y color. No emplees el atributo HTML border para presentar tablas nuevas: utiliza CSS.</p></details></section>
+<section id="t7-10">
+<details class="apartado-desplegable" open><summary><h2>10. border-collapse y border-spacing</h2></summary><p>Una tabla puede utilizar dos modelos de bordes. Con <code>separate</code> (valor inicial) cada celda conserva sus bordes; con <code>collapse</code> los bordes adyacentes se resuelven como un único borde compartido. Si los bordes en conflicto son distintos, CSS aplica reglas específicas para determinar cuál se dibuja.</p>
+<div class="comparacion">{['separate','collapse'].map(v=><figure><figcaption>{`border-collapse: ${v};`}</figcaption><iframe title={`Bordes ${v}`} sandbox="" srcdoc={preview(tabla,baseTabla+`\ntable{border-collapse:${v};border-spacing:8px;}`)}></iframe></figure>)}</div>
+<p><code>border-spacing</code> define la separación entre bordes de celdas en el modelo separado. Un valor afecta a ambas direcciones; dos valores indican primero la separación horizontal y después la vertical.</p><pre><code>{`table {\n    border-collapse: separate;\n    border-spacing: 12px 6px;\n}`}</code></pre><aside><strong>Importante:</strong> border-spacing no tiene efecto con collapse. No es equivalente a padding: padding actúa dentro de cada celda.</aside>
+<div class="lab" data-lab="bordes"><h3>Laboratorio 2. Bordes y separación</h3><div class="controles"><label>Modelo<select name="modelo"><option>separate</option><option>collapse</option></select></label><label>Separación horizontal (px)<input type="range" name="x" min="0" max="20" value="8"/><output data-output="x">8</output></label><label>Separación vertical (px)<input type="range" name="y" min="0" max="20" value="8"/><output data-output="y">8</output></label><label>Borde de celda (px)<input type="range" name="borde" min="0" max="6" value="1"/><output data-output="borde">1</output></label></div><pre><code data-code></code></pre><iframe class="alto" title="Laboratorio de bordes de tabla" sandbox="" data-preview></iframe><p data-explanation aria-live="polite"></p><button type="button" data-reset>Restaurar</button> <button type="button" data-copy>Copiar CSS</button><p data-status role="status"></p></div>
+</details></section>
+<section id="t7-11">
+<details class="apartado-desplegable" open><summary><h2>11. Dimensiones, relleno y alineación</h2></summary><p>La anchura de table controla la tabla completa. Las dimensiones de las celdas dependen también del algoritmo de distribución y del contenido. La altura de una fila puede crecer si el contenido lo necesita.</p><pre><code>{`table { width: 100%; border-collapse: collapse; }\nth, td { border: 1px solid purple; padding: 12px; }\nth { text-align: left; }\ntd { vertical-align: middle; }`}</code></pre><iframe class="medio" title="Tabla con relleno y alineación" sandbox="" srcdoc={preview(tabla,'table{width:100%;border-collapse:collapse}th,td{border:1px solid purple;padding:12px}th{text-align:left}td{vertical-align:middle}')}></iframe>
+<p>text-align controla la alineación horizontal del contenido. vertical-align controla la posición vertical del contenido de una celda. El margen de una celda de tabla no funciona como el margen de un bloque; utiliza border-spacing para separación entre celdas.</p>
+<div class="lab" data-lab="alineacion"><h3>Laboratorio 3. Alineación dentro de las celdas</h3><div class="controles"><label>Horizontal<select name="horizontal"><option>left</option><option>center</option><option>right</option></select></label><label>Vertical<select name="vertical"><option>top</option><option>middle</option><option>bottom</option></select></label><label>Padding (px)<input type="range" name="padding" min="0" max="24" value="8"/><output data-output="padding">8</output></label></div><pre><code data-code></code></pre><iframe class="medio" title="Laboratorio de alineación" sandbox="" data-preview></iframe><p data-explanation aria-live="polite"></p><button type="button" data-reset>Restaurar</button> <button type="button" data-copy>Copiar CSS</button><p data-status role="status"></p></div></details></section>
+<section id="t7-12">
+<details class="apartado-desplegable" open><summary><h2>12. Personalizar filas y columnas con selectores</h2></summary><p>Una vez dominados los bordes, podemos seleccionar partes concretas de la tabla. Los selectores del Tema 2 permiten evitar estilos repetidos.</p>
+{[['Encabezados','thead th { background: purple; color: white; }','Selecciona los th que se encuentran en thead.'],['Filas alternas','tbody tr:nth-child(even) { background: lavender; }','Selecciona las filas pares dentro de tbody; el encabezado queda fuera.'],['Primera celda','tbody td:first-child { color: blue; font-weight: bold; }','Selecciona td que sea primer hijo de su fila.'],['Última celda','tbody td:last-child { background: #E9F6EF; color: #17684F; }','Selecciona td que sea último hijo de su fila.'],['Segunda celda','tbody td:nth-child(2) { background: #FCEAF3; }','Selecciona td en segunda posición entre todos los hijos de tr.'],['Fila bajo el puntero','tbody tr:hover { background: lavender; }','Resalta temporalmente la fila bajo el puntero. No debe ser el único medio de comunicar información.']].map(([t,c,d])=><figure><figcaption>{t}</figcaption><p>{d}</p><pre><code>{c}</code></pre><iframe class="medio" title={t} sandbox="" srcdoc={preview(tabla,baseTabla+'\ntable{border-collapse:collapse}\n'+c)}></iframe></figure>)}
+<aside><strong>Atención:</strong> nth-child cuenta elementos hermanos, no columnas visuales. Con colspan o rowspan, la posición de una celda puede no coincidir con el número de columna que vemos.</aside>
+<div class="lab" data-lab="selectores"><h3>Laboratorio 4. Selecciona partes de una tabla</h3><label>Selector<select name="selector"><option>thead th</option><option>tbody tr:nth-child(even)</option><option>tbody tr:nth-child(odd)</option><option>tbody td:first-child</option><option>tbody td:last-child</option><option>tbody td:nth-child(2)</option><option>tbody tr:hover</option></select></label><pre><code data-code></code></pre><iframe class="medio" title="Laboratorio de selectores de tabla" sandbox="" data-preview></iframe><p data-explanation aria-live="polite"></p><button type="button" data-reset>Restaurar</button> <button type="button" data-copy>Copiar CSS</button><p data-status role="status"></p></div></details></section>
+<section id="t7-13">
+<details class="apartado-desplegable" open><summary><h2>13. El título de una tabla: caption-side</h2></summary><p>Caption describe el contenido de la tabla. Por defecto se sitúa arriba. Con caption-side podemos cambiar su posición visual sin mover la etiqueta en HTML.</p><div class="comparacion">{['top','bottom'].map(v=><figure><figcaption>{`caption-side: ${v};`}</figcaption><pre><code>{`caption { caption-side: ${v}; font-weight: bold; padding: 8px; }`}</code></pre><iframe title={`Título ${v}`} sandbox="" srcdoc={preview(tabla,baseTabla+`\ncaption{caption-side:${v};font-weight:bold;padding:8px}`)}></iframe></figure>)}</div></details></section>
+<section id="t7-14">
+<details class="apartado-desplegable" open><summary><h2>14. Celdas vacías: empty-cells</h2></summary><p>En el modelo de bordes separados, empty-cells controla si se dibujan los bordes y fondos de las celdas vacías. Sus valores principales son show (inicial) y hide. No elimina la celda ni modifica el número de columnas.</p><div class="comparacion">{['show','hide'].map(v=><figure><figcaption>{`empty-cells: ${v};`}</figcaption><pre><code>{`table { border-collapse: separate; empty-cells: ${v}; }`}</code></pre><iframe title={`Celdas vacías ${v}`} sandbox="" srcdoc={preview('<table><tr><td>HTML</td><td>CSS</td></tr><tr><td></td><td>JavaScript</td></tr></table>',baseTabla+`\ntable{border-collapse:separate;empty-cells:${v}}td{background:lavender}`)}></iframe></figure>)}</div><p>Una celda con contenido invisible no es necesariamente una celda vacía. Para datos ausentes, suele ser preferible escribir «Sin dato» cuando sea relevante.</p></details></section>
+<section id="t7-15">
+<details class="apartado-desplegable" open><summary><h2>15. Distribución de columnas: table-layout</h2></summary><p><code>auto</code> es el valor inicial: el navegador considera el contenido para calcular las anchuras. <code>fixed</code>, con una anchura de tabla explícita, determina las columnas según las anchuras indicadas en columnas o primera fila y reparte el espacio restante. El texto largo puede desbordar si no se permite su ajuste.</p><pre><code>{`table { width: 320px; table-layout: fixed; }\nth, td { overflow-wrap: anywhere; }`}</code></pre>
+<div class="lab" data-lab="layout"><h3>Laboratorio 5. Algoritmo de distribución</h3><p>La segunda columna contiene una palabra larga sin espacios. Alterna los algoritmos y permite o impide el ajuste dentro de palabras.</p><div class="controles"><label>Algoritmo<select name="algoritmo"><option>auto</option><option>fixed</option></select></label><label>Anchura (px)<input type="range" name="ancho" min="160" max="380" value="300"/><output data-output="ancho">300</output></label><label>Ajuste de palabras<select name="ajuste"><option>normal</option><option>anywhere</option></select></label></div><pre><code data-code></code></pre><iframe class="medio" title="Laboratorio de distribución de columnas" sandbox="" data-preview></iframe><p data-explanation aria-live="polite"></p><button type="button" data-reset>Restaurar</button> <button type="button" data-copy>Copiar CSS</button><p data-status role="status"></p></div></details></section>
+<section id="t7-16">
+<details class="apartado-desplegable" open><summary><h2>16. Tablas adaptables y accesibles</h2></summary><p>Una tabla puede necesitar más anchura que una pantalla pequeña. En lugar de ocultar datos o reducir excesivamente el texto, podemos permitir desplazamiento horizontal en un contenedor.</p><pre><code>{`<div class="tabla-scroll" tabindex="0" role="region" aria-label="Horario del curso">\n    <!-- La tabla completa aquí -->\n</div>`}</code></pre><pre><code>{`.tabla-scroll { max-width: 100%; overflow-x: auto; }\n.tabla-scroll table { min-width: 650px; border-collapse: collapse; }`}</code></pre><iframe class="medio" title="Tabla con desplazamiento horizontal" sandbox="" srcdoc={preview(`<div tabindex="0" role="region" aria-label="Horario del curso">${tabla}</div>`,baseTabla+'\ndiv{max-width:100%;overflow-x:auto}table{min-width:650px;border-collapse:collapse}')}></iframe><p>Utiliza caption para identificar la tabla, th con scope="col" para encabezados de columna y scope="row" para encabezados de fila cuando corresponda. Mantén un contraste adecuado y no comuniques estados exclusivamente mediante colores. En tablas complejas puede ser necesario asociar encabezados mediante id y headers.</p></details></section>
+<section id="t7-17">
+<details class="apartado-desplegable" open><summary><h2>17. Errores habituales y resumen</h2></summary><table class="referencia"><thead><tr><th>Necesidad o error</th><th>Solución</th></tr></thead><tbody>{[['Quitar viñetas sin borrar elementos','list-style: none'],['Quitar sangría de una lista','padding: 0; margin: 0;'],['Cambiar marcador','list-style-type'],['Cambiar posición del marcador','list-style-position'],['Usar imagen como marcador','list-style-image'],['Unir bordes de celdas','border-collapse: collapse'],['Separar bordes','border-collapse: separate; border-spacing'],['Dar espacio dentro de la celda','padding'],['Alinear horizontalmente','text-align'],['Alinear verticalmente','vertical-align'],['Alternar filas','tbody tr:nth-child(even)'],['Colocar el título debajo','caption-side: bottom'],['Ocultar bordes de celdas vacías separadas','empty-cells: hide'],['Controlar algoritmo de anchuras','table-layout'],['Evitar que una tabla ensanche la página','overflow-x: auto en el contenedor']].map(([a,b])=><tr><td>{a}</td><td><code>{b}</code></td></tr>)}</tbody></table><InfoGraphic src="/images/Infografía CSS_ propiedades esenciales II.png" alt="Infografía de propiedades esenciales CSS, incluidas tablas" caption="Material de consulta del manual"/></details></section>
+<section id="t7-18">
+<details class="apartado-desplegable" open><summary><h2>18. Prácticas de integración</h2></summary><Practice><h3>Práctica 1. Listado de un curso</h3><p>Crea una lista ordenada de tres módulos con números romanos en mayúscula. Dentro del segundo módulo añade una sublista de tres contenidos con marcadores cuadrados y color verde. Utiliza selectores de clase y descendientes.</p><details><summary>Solución orientativa</summary><pre><code>{`<ol class="modulos">\n  <li>HTML</li>\n  <li>CSS\n    <ul><li>Selectores</li><li>Colores</li><li>Tablas</li></ul>\n  </li>\n  <li>JavaScript</li>\n</ol>`}</code></pre><pre><code>{`.modulos { list-style-type: upper-roman; }\n.modulos ul { list-style-type: square; }\n.modulos ul li::marker { color: green; }`}</code></pre></details></Practice>
+<Practice><h3>Práctica 2. Tabla de 3 filas y 4 columnas</h3><p>Crea index.html y estilos.css. Enlaza la hoja externa desde head. Escribe una tabla de exactamente tres filas y cuatro celdas en cada fila. Utiliza datos de ejemplo A1 a C4.</p><ol><li>Aplica a table un borde negro sólido de 3px.</li><li>Aplica a todas las celdas un borde negro sólido de 2px.</li><li>Añade una clase llamada primera a la primera celda de cada fila. Aplica texto azul y fondo amarillo.</li><li>Utiliza una pseudoclase para seleccionar la última celda de cada fila. Aplica texto rojo y fondo gris.</li><li>Une los bordes mediante border-collapse y añade 10px de relleno como mejora opcional.</li></ol><figure><figcaption>Resultado esperado</figcaption><iframe title="Tabla de la actividad de tres filas y cuatro columnas" sandbox="" srcdoc={preview(tablaFinal,cssFinal)}></iframe></figure><details><summary>Solución completa</summary><p>index.html</p><pre><code>{`<!doctype html>\n<html lang="es">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Actividad de tablas</title>\n  <link rel="stylesheet" href="estilos.css">\n</head>\n<body>\n${tablaFinal}\n</body>\n</html>`}</code></pre><p>estilos.css</p><pre><code>{cssFinal}</code></pre><p>La primera celda se selecciona mediante una clase, tal como exige el ejercicio; la última mediante :last-child. No hace falta asignar una clase a cada última celda. Los colores se reproducen según el enunciado; en una tabla real conviene mejorar el contraste del rojo sobre gris y añadir encabezados que describan los datos.</p></details></Practice>
+<Practice><h3>Práctica 3. Horario del curso</h3><p>Utiliza la tabla del apartado 8. Añade bordes de 1px, encabezado morado con texto blanco, filas pares lavanda, relleno de 10px, última columna centrada y título debajo. Incluye un contenedor desplazable para pantallas estrechas.</p><details><summary>Solución CSS</summary><pre><code>{`.tabla-scroll { max-width: 100%; overflow-x: auto; }\ntable { min-width: 480px; border-collapse: collapse; }\nth, td { border: 1px solid #6D3FA9; padding: 10px; }\nthead th { background-color: #6D3FA9; color: white; }\ntbody tr:nth-child(even) { background-color: lavender; }\ntbody td:last-child { text-align: center; }\ncaption { caption-side: bottom; padding: 8px; }`}</code></pre><p>Envuelve la tabla en el contenedor mostrado en el apartado 16.</p></details></Practice></details></section>
+<section id="t7-19">
+<details class="apartado-desplegable" open><summary><h2>19. Autoevaluación</h2></summary><p>Responde las 20 preguntas y consulta la corrección razonada.</p><form id="quiz-t7"><p><label for="progreso-t7">Progreso</label> <span data-progress>0 de 20</span></p><progress id="progreso-t7" max={preguntas.length} value="0"></progress>{preguntas.map(([q,opciones,correcta,explicacion],i)=><fieldset data-correct={correcta} data-explicacion={explicacion}><legend>{i+1}. {q}</legend>{opciones.map((o,j)=><label class="opcion"><input type="radio" name={`q7-${i}`} value={j}/><span>{String.fromCharCode(65+j)}. {o}</span></label>)}<p data-feedback hidden></p></fieldset>)}<button type="submit">Corregir autoevaluación</button> <button type="reset">Volver a empezar</button><p data-result role="status"></p></form></details></section>
+</div>
+<TopicNav previous={{href:'/visualizacion/',label:'Tema 6: Flujo normal y visualización'}} next={{href:'/formularios/',label:'Tema 8: Formularios'}}/>
+</Base>
+<script is:inline define:vars={{tabla,lista,baseTabla}}>
+(() => {
+  function init() {
+    document.querySelectorAll('.tema7 [data-lab]').forEach(lab => {
+      if (lab.dataset.ready) return;
+      lab.dataset.ready = 'true';
+      const controls = Array.from(lab.querySelectorAll('select,input'));
+      const defaults = controls.map(c => c.value);
+      const status = lab.querySelector('[data-status]');
+      const code = lab.querySelector('[data-code]');
+      function update() {
+        const v = Object.fromEntries(controls.map(c => [c.name,c.value]));
+        let html = tabla, css = '', explanation = '';
+        switch(lab.dataset.lab) {
+          case 'lista':
+            html = '<ul class="lista"><li>HTML: estructura de los documentos y organización del contenido de una página web.</li><li>CSS: presentación visual.</li><li>JavaScript: interactividad.</li></ul>';
+            css = `.lista {\n    list-style-type: ${v.tipo};\n    list-style-position: ${v.posicion};\n    padding-left: ${v.relleno}px;\n}\n.lista li { background-color: lavender; margin: 8px 0; }`;
+            explanation = v.tipo === 'none' ? 'El marcador desaparece; la sangría depende del relleno.' : v.posicion === 'inside' ? 'El marcador participa en la primera línea del contenido.' : 'El marcador se dibuja fuera de la caja principal del elemento de lista.';
+            break;
+          case 'bordes':
+            css = `table {\n    border: 2px solid purple;\n    border-collapse: ${v.modelo};\n    border-spacing: ${v.x}px ${v.y}px;\n}\nth, td {\n    border: ${v.borde}px solid purple;\n    padding: 8px;\n}`;
+            explanation = v.modelo === 'collapse' ? 'Los bordes se colapsan: modificar border-spacing no cambia la separación.' : 'Cada celda conserva sus bordes; la separación horizontal y vertical puede controlarse por separado.';
+            break;
+          case 'alineacion':
+            html = '<table><caption>Alineación del contenido</caption><tbody><tr><td>HTML</td><td>CSS</td><td>JavaScript</td></tr></tbody></table>';
+            css = `table { width: 100%; border-collapse: collapse; }\ntd {\n    border: 1px solid purple;\n    height: 100px;\n    padding: ${v.padding}px;\n    text-align: ${v.horizontal};\n    vertical-align: ${v.vertical};\n}`;
+            explanation = 'text-align actúa horizontalmente; vertical-align actúa verticalmente. El relleno separa el texto del borde.';
+            break;
+          case 'selectores':
+            css = baseTabla + '\ntable { border-collapse: collapse; }\n\n' + v.selector + ' {\n    background-color: #FCEAF3;\n    color: #75204C;\n}';
+            explanation = v.selector.endsWith(':hover') ? 'Sitúa el puntero sobre una fila de datos para comprobar el selector.' : 'El navegador aplica el estilo únicamente a los elementos que coinciden con el selector elegido.';
+            break;
+          case 'layout':
+            html = '<table><caption>Distribución de columnas</caption><thead><tr><th>Curso</th><th>Descripción</th></tr></thead><tbody><tr><td>CSS</td><td>PalabraExtremadamenteLargaSinEspacios</td></tr><tr><td>HTML</td><td>Estructura</td></tr></tbody></table>';
+            css = `table {\n    width: ${v.ancho}px;\n    table-layout: ${v.algoritmo};\n    border-collapse: collapse;\n}\nth, td {\n    border: 1px solid purple;\n    padding: 8px;\n    overflow-wrap: ${v.ajuste};\n}`;
+            explanation = v.algoritmo === 'fixed' ? 'El algoritmo fijo no recalcula las columnas según el contenido de todas las filas. Comprueba si el texto desborda.' : 'El algoritmo automático considera el contenido; una palabra larga puede aumentar la anchura de la tabla.';
+            break;
+        }
+        controls.forEach(c => { const out = lab.querySelector(`[data-output="${c.name}"]`); if(out) out.textContent = c.value; });
+        code.textContent = css;
+        lab.querySelector('[data-explanation]').textContent = explanation;
+        lab.querySelector('[data-preview]').srcdoc = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:16px/1.5 Arial,sans-serif;color:#272332;margin:12px;background:white}${css}</style></head><body>${html}</body></html>`;
+        status.textContent = '';
+      }
+      controls.forEach(c => c.addEventListener('input',update));
+      lab.querySelector('[data-reset]').addEventListener('click',()=>{controls.forEach((c,i)=>c.value=defaults[i]);update();status.textContent='Valores restaurados.';});
+      lab.querySelector('[data-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);status.textContent='CSS copiado.';}catch{status.textContent='Selecciona el código y cópialo manualmente.';}});
+      update();
+    });
+    const quiz = document.getElementById('quiz-t7');
+    if(!quiz || quiz.dataset.ready) return;
+    quiz.dataset.ready='true';
+    const fields = Array.from(quiz.querySelectorAll('fieldset'));
+    const result = quiz.querySelector('[data-result]');
+    function progress(){const n=fields.filter(f=>f.querySelector('input:checked')).length;quiz.querySelector('progress').value=n;quiz.querySelector('[data-progress]').textContent=`${n} de ${fields.length}`;}
+    function clear(){fields.forEach(f=>{f.querySelectorAll('.opcion').forEach(l=>l.classList.remove('bien','mal'));const p=f.querySelector('[data-feedback]');p.hidden=true;p.textContent='';});result.textContent='';}
+    quiz.addEventListener('change',()=>{clear();progress();});
+    quiz.addEventListener('submit',e=>{e.preventDefault();clear();const pending=fields.find(f=>!f.querySelector('input:checked'));if(pending){result.textContent='Responde todas las preguntas antes de corregir.';pending.querySelector('input').focus();return;}let n=0;fields.forEach(f=>{const correct=Number(f.dataset.correct);const selected=Number(f.querySelector('input:checked').value);if(selected===correct)n++;f.querySelectorAll('input').forEach(i=>{if(Number(i.value)===correct)i.closest('label').classList.add('bien');else if(i.checked)i.closest('label').classList.add('mal');});const p=f.querySelector('[data-feedback]');p.textContent=`${selected===correct?'Correcto':'Incorrecto'}. Respuesta ${String.fromCharCode(65+correct)}. ${f.dataset.explicacion}`;p.hidden=false;});result.textContent=`Resultado: ${n} de ${fields.length} (${Math.round(n/fields.length*100)}%).`;});
+    quiz.addEventListener('reset',()=>{clear();setTimeout(progress,0);});progress();
+  }
+  init();
+  document.addEventListener('astro:page-load',init);
+})();
+</script>
+<style>
+.tema7 { min-width:0; }
+.tema7 section { margin: 3rem 0; scroll-margin-top: 5rem; }
+.tema7 section[id]:has(> .apartado-desplegable) { margin: .75rem 0 0; scroll-margin-top: 1rem; }
+.tema7 h2 { border-bottom: 1px solid #dfd5eb; padding-bottom: .5rem; }
+.indice, .tema7 aside { background:#f2ebfa;color:#272332;border-left:4px solid #6d3fa9;padding:1rem 1.25rem;margin:1.5rem 0; }
+.indice h2 { margin-top:0; }
+.indice li { margin:.35rem 0; }
+.indice a { color:#6d3fa9; }
+.tema7 pre { max-width:100%;overflow-x:auto; }
+.tema7 figure { margin:1.25rem 0;border:1px solid #dfd5eb;padding:.8rem;min-width:0;background:white;color:#272332; }
+.tema7 figcaption { font-weight:600;color:#6d3fa9;margin-bottom:.6rem; }
+.tema7 iframe { display:block;width:100%;height:180px;border:1px solid #bbdccc;background:white;box-sizing:border-box; }
+.tema7 iframe.medio { height:260px; }
+.tema7 iframe.alto { height:360px; }
+.comparacion,.controles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem; }
+.comparacion > * { min-width:0; }
+.lab { padding:1.25rem;margin:1.5rem 0;background:#fcfafd;color:#272332;border:1px solid #c9b8de;border-top:4px solid #6d3fa9; }
+.lab h3 { margin-top:0;color:#6d3fa9; }
+.lab label { display:block;font-weight:600;margin:.65rem 0; }
+.lab select,.lab input[type="range"] { display:block;width:100%;max-width:100%;margin:.5rem 0;accent-color:#6d3fa9; }
+.lab select { color:#272332;background:white;border:1px solid #bca4d9;padding:.5rem;font:inherit; }
+.lab output { color:#6d3fa9; }
+[data-explanation] { background:#e9f6ef;color:#17684f;border-left:3px solid #24856a;padding:.8rem; }
+.tema7 details { background:#f5faf7;color:#272332;border:1px solid #bbdccc;padding:.8rem;margin:1rem 0; }
+.tema7 summary { cursor:pointer;font-weight:600;color:#17684f; }
+.referencia { width:100%;border-collapse:collapse;overflow-wrap:anywhere; }
+.referencia th,.referencia td { padding:.65rem;border:1px solid #dfd5eb;text-align:left; }
+.referencia th { background:#f2ebfa;color:#6d3fa9; }
+#quiz-t7 fieldset { min-width:0;border:1px solid #dfd5eb;padding:1rem;margin:1.25rem 0; }
+#quiz-t7 legend { font-weight:600; }
+.opcion { display:flex;align-items:flex-start;gap:.6rem;padding:.6rem;cursor:pointer; }
+.opcion input { flex-shrink:0;accent-color:#6d3fa9;margin-top:.25rem; }
+.opcion.bien { background:#e9f6ef;color:#17684f; }
+.opcion.mal { background:#fceaf3;color:#93345f; }
+[data-feedback]:not([hidden]) { background:#f2ebfa;color:#272332;padding:.8rem; }
+[data-feedback][hidden] { display:none; }
+#quiz-t7 progress { width:100%;accent-color:#6d3fa9; }
+[data-result] { font-weight:600;color:#6d3fa9; }
+.tema7 button { margin:.3rem 0;padding:.6rem .85rem;cursor:pointer; }
+.tema7 :focus-visible { outline:2px solid #6d3fa9;outline-offset:3px; }
+@media(max-width:650px){.comparacion,.controles{grid-template-columns:1fr}.lab{padding:.85rem}.tema7 figure{padding:.5rem}.tema7 iframe.medio{height:300px}}
+</style>

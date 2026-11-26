@@ -1,0 +1,5377 @@
+
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+// ==========================================
+// ÍNDICE DEL TEMA
+// ==========================================
+
+const apartados = [
+  ['flujo', 'El flujo normal de HTML'],
+  ['elementos', 'Elementos de bloque y en línea'],
+  ['display', 'La propiedad display'],
+  ['comparacion', 'Comparación de block, inline e inline-block'],
+  ['ocultar', 'Mostrar y ocultar elementos'],
+  ['overflow', 'Desbordamiento del contenido'],
+  ['ejes', 'Overflow horizontal y vertical'],
+  ['vertical-align', 'Alineación vertical'],
+  ['distribucion', 'Distribución horizontal'],
+  ['errores', 'Errores habituales'],
+  ['resumen', 'Resumen de propiedades'],
+  ['practica-final', 'Práctica final'],
+  ['autoevaluacion', 'Autoevaluación']
+];
+
+// ==========================================
+// DEMOSTRACIONES AISLADAS
+// ==========================================
+
+const preview = (html, css = '') => `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      margin: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      color: #272332;
+      background-color: white;
+    }
+
+    ${css}
+  </style>
+</head>
+
+<body>
+  ${html}
+</body>
+</html>`;
+
+// Imagen incorporada para los ejemplos de alineación.
+
+const imagen = `data:image/svg+xml,${encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="80" height="60"
+       viewBox="0 0 80 60">
+    <rect width="80" height="60" fill="#F2EBFA"/>
+    <circle cx="60" cy="14" r="8" fill="#D94F91"/>
+    <path d="M0 60 L0 40 L24 15 L55 60Z" fill="#6D3FA9"/>
+    <path d="M30 60 L57 32 L80 60Z" fill="#24856A"/>
+  </svg>
+`)}`;
+
+// ==========================================
+// EJEMPLOS DE DISPLAY
+// ==========================================
+
+const htmlCajas = `<div class="caja">Caja 1</div>
+<div class="caja">Caja 2</div>
+<div class="caja">Caja 3</div>`;
+
+const cssCajas = `.caja {
+    box-sizing: border-box;
+    width: 120px;
+    height: 60px;
+    padding: 10px;
+    margin: 5px;
+    border: 2px solid purple;
+    background-color: lavender;
+}`;
+
+const valoresDisplay = [
+  {
+    valor: 'block',
+    titulo: 'Elementos de bloque',
+    descripcion: 'Cada caja comienza en una nueva línea y admite anchura y altura.'
+  },
+  {
+    valor: 'inline',
+    titulo: 'Elementos en línea',
+    descripcion: 'Las cajas comparten la línea si hay espacio. En los elementos en línea no reemplazados, width y height no determinan sus dimensiones.'
+  },
+  {
+    valor: 'inline-block',
+    titulo: 'Bloques en línea',
+    descripcion: 'Las cajas pueden compartir una línea y mantienen las dimensiones establecidas.'
+  }
+];
+
+const valoresOverflow = [
+  {
+    valor: 'visible',
+    descripcion: 'El contenido que no cabe puede sobresalir de la caja.'
+  },
+  {
+    valor: 'hidden',
+    descripcion: 'El contenido desbordado queda recortado y no se ofrecen barras de desplazamiento al usuario.'
+  },
+  {
+    valor: 'scroll',
+    descripcion: 'El contenedor permite el desplazamiento aunque el contenido no necesite todo el espacio.'
+  },
+  {
+    valor: 'auto',
+    descripcion: 'El contenedor permite el desplazamiento cuando el contenido no cabe.'
+  }
+];
+
+const textoOverflow = `Las hojas de estilos CSS permiten
+controlar la presentación de los documentos HTML.
+En ocasiones, el contenido de un elemento es más grande
+que el espacio disponible. Cuando esto sucede, debemos
+decidir si queremos permitir el desplazamiento, recortar
+el contenido o dejar que sobresalga de la caja.`;
+
+// ==========================================
+// PRÁCTICA FINAL
+// ==========================================
+
+const htmlPractica = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Escuela de desarrollo web</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Escuela de desarrollo web</h1>
+        <p>Aprende a crear tus propias páginas web.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main id="inicio">
+
+        <h2 id="cursos">Nuestros cursos</h2>
+
+        <section class="cursos">
+
+            <article class="ficha">
+
+                <h3>HTML</h3>
+
+                <p>
+                    Aprende a estructurar el contenido
+                    de las páginas web.
+                </p>
+
+                <a class="boton" href="#contacto">
+                    Más información
+                </a>
+
+            </article>
+
+            <article class="ficha">
+
+                <h3>CSS</h3>
+
+                <p>
+                    Personaliza los colores, textos
+                    y elementos de una página.
+                </p>
+
+                <a class="boton" href="#contacto">
+                    Más información
+                </a>
+
+            </article>
+
+            <article class="ficha">
+
+                <h3>JavaScript</h3>
+
+                <p>
+                    Descubre cómo añadir
+                    interactividad a las páginas web.
+                </p>
+
+                <a class="boton" href="#contacto">
+                    Más información
+                </a>
+
+            </article>
+
+        </section>
+
+        <p class="aviso">
+            Abierto el plazo de inscripción.
+        </p>
+
+    </main>
+
+    <footer id="contacto">
+        <p>Formación en desarrollo web</p>
+    </footer>
+
+</body>
+</html>`;
+
+const cssPractica = `/* MODELO DE CAJA GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+/* ESTILOS GENERALES */
+
+body {
+    margin: 0;
+    background-color: #FCFAFD;
+    color: #272332;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* CABECERA */
+
+header {
+    background-color: #6D3FA9;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+nav {
+    background-color: #F2EBFA;
+    padding: 10px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    display: inline-block;
+    margin: 5px;
+}
+
+nav a {
+    display: block;
+    padding: 8px 16px;
+    color: #6D3FA9;
+    background-color: white;
+    border: 1px solid #6D3FA9;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: #6D3FA9;
+    color: white;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+h2 {
+    color: #6D3FA9;
+    text-align: center;
+}
+
+/* FICHAS DE CURSOS */
+
+.cursos {
+    text-align: center;
+}
+
+.ficha {
+    display: inline-block;
+    vertical-align: top;
+    width: 240px;
+    max-width: 100%;
+    min-height: 230px;
+    margin: 8px;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #6D3FA9;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.ficha h3 {
+    color: #6D3FA9;
+}
+
+/* ENLACES CON APARIENCIA DE BOTÓN */
+
+.boton {
+    display: inline-block;
+    padding: 8px 12px;
+    color: white;
+    background-color: #17684F;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.boton:hover {
+    background-color: #6D3FA9;
+}
+
+/* AVISO */
+
+.aviso {
+    background-color: #E9F6EF;
+    color: #17684F;
+    border-left: 4px solid #24856A;
+    padding: 15px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #E9F6EF;
+    color: #17684F;
+    padding: 15px;
+    text-align: center;
+}`;
+
+// ==========================================
+// AUTOEVALUACIÓN
+// ==========================================
+
+const preguntas = [
+  {
+    q: '¿Qué entendemos por flujo normal?',
+    opciones: [
+      'El uso obligatorio de Flexbox',
+      'La distribución habitual de los elementos sin aplicar técnicas especiales de posicionamiento',
+      'La eliminación de todos los márgenes',
+      'La colocación de elementos con JavaScript'
+    ],
+    correcta: 1,
+    explicacion: 'El flujo normal es el comportamiento habitual de distribución de los elementos HTML.'
+  },
+  {
+    q: '¿Cuál de estas etiquetas se presenta normalmente como bloque?',
+    opciones: ['span', 'strong', 'a', 'div'],
+    correcta: 3,
+    explicacion: 'Un div se presenta normalmente como un elemento de bloque.'
+  },
+  {
+    q: '¿Cuál de estas etiquetas se presenta normalmente en línea?',
+    opciones: ['span', 'section', 'article', 'p'],
+    correcta: 0,
+    explicacion: 'Un span es habitualmente un elemento en línea.'
+  },
+  {
+    q: '¿Qué valor de display hace que un elemento se comporte como bloque?',
+    opciones: ['inline', 'none', 'block', 'hidden'],
+    correcta: 2,
+    explicacion: 'display: block hace que el elemento genere una caja de bloque.'
+  },
+  {
+    q: '¿Qué valor permite compartir una línea y establecer width y height?',
+    opciones: ['none', 'inline-block', 'inline', 'hidden'],
+    correcta: 1,
+    explicacion: 'inline-block combina el comportamiento exterior en línea con una caja que admite dimensiones.'
+  },
+  {
+    q: '¿Qué sucede al aplicar width a un span normal con display: inline?',
+    opciones: [
+      'Siempre ocupa toda la pantalla',
+      'Se transforma automáticamente en bloque',
+      'Se convierte en una imagen',
+      'La anchura indicada no determina normalmente sus dimensiones'
+    ],
+    correcta: 3,
+    explicacion: 'width no se aplica de la misma manera a los elementos en línea no reemplazados.'
+  },
+  {
+    q: '¿Qué declaración oculta un elemento y elimina su espacio de la distribución?',
+    opciones: [
+      'display: none',
+      'visibility: hidden',
+      'opacity: 0',
+      'overflow: hidden'
+    ],
+    correcta: 0,
+    explicacion: 'display: none impide que el elemento genere una caja en la distribución.'
+  },
+  {
+    q: '¿Qué declaración oculta normalmente un elemento conservando su espacio?',
+    opciones: [
+      'display: none',
+      'display: block',
+      'visibility: hidden',
+      'overflow: auto'
+    ],
+    correcta: 2,
+    explicacion: 'visibility: hidden oculta visualmente la caja, pero mantiene el espacio que ocupa.'
+  },
+  {
+    q: '¿Qué sucede cuando aplicamos opacity: 0?',
+    opciones: [
+      'El elemento deja de existir en HTML',
+      'El elemento es transparente, conserva su espacio y puede seguir siendo interactivo',
+      'El elemento siempre pierde el foco',
+      'La caja cambia automáticamente de tamaño'
+    ],
+    correcta: 1,
+    explicacion: 'opacity modifica la transparencia, no elimina automáticamente el elemento del flujo ni desactiva sus interacciones.'
+  },
+  {
+    q: '¿Qué valor de overflow permite que el contenido sobresalga?',
+    opciones: ['hidden', 'scroll', 'auto', 'visible'],
+    correcta: 3,
+    explicacion: 'overflow: visible permite que el contenido desbordado se muestre fuera de la caja.'
+  },
+  {
+    q: '¿Qué valor de overflow permite desplazarse cuando el contenido no cabe?',
+    opciones: ['auto', 'visible', 'hidden', 'none'],
+    correcta: 0,
+    explicacion: 'overflow: auto permite el desplazamiento cuando es necesario.'
+  },
+  {
+    q: '¿Qué propiedad controla el desbordamiento horizontal?',
+    opciones: [
+      'overflow-y',
+      'text-align',
+      'overflow-x',
+      'vertical-align'
+    ],
+    correcta: 2,
+    explicacion: 'overflow-x controla el desbordamiento en el eje horizontal.'
+  },
+  {
+    q: '¿Qué propiedad controla el desbordamiento vertical?',
+    opciones: [
+      'overflow-x',
+      'overflow-y',
+      'display-y',
+      'height-overflow'
+    ],
+    correcta: 1,
+    explicacion: 'overflow-y controla el desbordamiento en el eje vertical.'
+  },
+  {
+    q: '¿Qué declaración podemos usar para recortar el contenido desbordado?',
+    opciones: [
+      'display: hidden',
+      'visibility: auto',
+      'overflow: none',
+      'overflow: hidden'
+    ],
+    correcta: 3,
+    explicacion: 'overflow: hidden recorta el contenido que excede la zona de desbordamiento.'
+  },
+  {
+    q: '¿Qué propiedad permite alinear verticalmente una imagen dentro de una línea de texto?',
+    opciones: [
+      'vertical-align',
+      'text-align',
+      'margin-align',
+      'display-align'
+    ],
+    correcta: 0,
+    explicacion: 'vertical-align permite controlar la alineación vertical de elementos en línea, inline-block y celdas de tabla.'
+  },
+  {
+    q: '¿Qué declaración alinea por arriba varias fichas inline-block?',
+    opciones: [
+      'text-align: top',
+      'display: top',
+      'vertical-align: top',
+      'margin: top'
+    ],
+    correcta: 2,
+    explicacion: 'vertical-align: top permite alinear las cajas inline-block con la parte superior de su línea.'
+  },
+  {
+    q: '¿Qué ocurre si varias cajas inline-block no caben en una misma línea?',
+    opciones: [
+      'Desaparecen automáticamente',
+      'Pueden pasar a la siguiente línea si existen oportunidades de salto',
+      'Se transforman en elementos flex',
+      'Pierden siempre sus bordes'
+    ],
+    correcta: 1,
+    explicacion: 'Los elementos inline-block participan en el flujo en línea y pueden distribuirse en varias líneas.'
+  },
+  {
+    q: '¿Por qué puede aparecer un pequeño espacio entre dos cajas inline-block?',
+    opciones: [
+      'Porque todas tienen padding obligatorio',
+      'Porque CSS añade un borde invisible',
+      'Porque sus identificadores son diferentes',
+      'Porque los espacios y saltos de línea del HTML pueden generar espacio entre ellas'
+    ],
+    correcta: 3,
+    explicacion: 'El espacio en blanco del HTML puede convertirse en un espacio visible entre elementos inline-block.'
+  },
+  {
+    q: '¿Qué opción resulta adecuada para una tabla demasiado ancha?',
+    opciones: [
+      'Un contenedor con overflow-x: auto',
+      'Ocultar todas las celdas',
+      'Aplicar opacity: 0',
+      'Eliminar la tabla del flujo'
+    ],
+    correcta: 0,
+    explicacion: 'Un contenedor con desplazamiento horizontal permite consultar una tabla ancha sin recortar sus datos.'
+  },
+  {
+    q: '¿Cuál es una buena práctica al trabajar con cajas que contienen texto?',
+    opciones: [
+      'Ocultar siempre todo el contenido sobrante',
+      'Utilizar alturas fijas para todos los párrafos',
+      'Permitir que el contenido crezca cuando sea posible',
+      'Aplicar display: none a todos los textos largos'
+    ],
+    correcta: 2,
+    explicacion: 'Permitir que las cajas crezcan con su contenido ayuda a evitar pérdidas de información y problemas de accesibilidad.'
+  }
+];
+---
+
+<Base title="Tema 6 · Flujo normal y visualización">
+
+  <p class="tag">Tema 6</p>
+
+  <h1>Flujo normal y visualización de elementos</h1>
+
+  <p class="lead">
+    En el tema anterior aprendimos a controlar las dimensiones,
+    los bordes y los espacios de una caja CSS.
+    Ahora vamos a descubrir cómo se distribuyen esas cajas
+    dentro de una página web y cómo podemos modificar
+    su comportamiento mediante la propiedad display.
+  </p>
+
+  <Objetivos items={[
+    'Comprender qué es el flujo normal de un documento HTML.',
+    'Diferenciar los elementos de bloque y los elementos en línea.',
+    'Utilizar display: block, inline e inline-block.',
+    'Comprender las diferencias entre display, visibility y opacity.',
+    'Controlar el contenido que desborda una caja.',
+    'Utilizar overflow-x y overflow-y.',
+    'Alinear verticalmente elementos en línea.',
+    'Crear una distribución horizontal sencilla sin Flexbox ni Grid.'
+  ]} />
+
+  <InfoGraphic
+    src="/images/display.png"
+    alt="Infografía sobre flujo normal, display block, inline e inline-block"
+    caption="Display y flujo normal en CSS"
+  />
+
+  <nav class="indice-tema" aria-label="Contenido del tema">
+
+    <h2>En este tema</h2>
+
+    <ol>
+      {apartados.map(([id, texto]) => (
+        <li>
+          <a href={`#${id}`}>{texto}</a>
+        </li>
+      ))}
+    </ol>
+
+  </nav>
+
+  <!-- =========================================
+       1. FLUJO NORMAL
+       ========================================= -->
+
+  <section id="flujo">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>1. El flujo normal de un documento HTML</h2></summary>
+
+    <p>
+      Cuando abrimos un documento HTML en el navegador,
+      sus elementos aparecen organizados de una
+      determinada manera, incluso aunque no hayamos
+      escrito ninguna hoja de estilos.
+    </p>
+
+    <p>
+      Los títulos aparecen unos debajo de otros,
+      los párrafos ocupan sus propias líneas y
+      los enlaces pueden aparecer dentro de un texto.
+    </p>
+
+    <p>
+      Esta forma habitual de distribuir los elementos
+      se conoce como <strong>flujo normal</strong>.
+    </p>
+
+    <h3>1.1. Ejemplo de un documento sin CSS personalizado</h3>
+
+    <pre><code>{`<h1>Mi página web</h1>
+
+<p>Este es el primer párrafo.</p>
+
+<p>
+    Estoy aprendiendo <strong>HTML</strong>
+    y <strong>CSS</strong>.
+</p>
+
+<p>
+    Consulta nuestro
+    <a href="#">manual</a>.
+</p>`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Resultado con los estilos habituales del navegador
+      </span>
+
+      <iframe
+        title="Flujo normal de un documento HTML"
+        sandbox=""
+        srcdoc={preview(`
+          <h1>Mi página web</h1>
+          <p>Este es el primer párrafo.</p>
+          <p>Estoy aprendiendo <strong>HTML</strong>
+          y <strong>CSS</strong>.</p>
+          <p>Consulta nuestro <a href="#">manual</a>.</p>
+        `)}
+      ></iframe>
+
+    </div>
+
+    <p>Observa que:</p>
+
+    <ul>
+      <li>El encabezado aparece en su propia línea.</li>
+      <li>Los párrafos se sitúan unos debajo de otros.</li>
+      <li>Las palabras en negrita permanecen dentro del párrafo.</li>
+      <li>El enlace no obliga a comenzar una nueva línea.</li>
+    </ul>
+
+    <p>
+      Esto sucede porque los elementos HTML tienen
+      diferentes comportamientos de visualización
+      predeterminados.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Relación con el tema anterior</strong>
+
+      <p>
+        El modelo de caja nos permite comprender
+        las dimensiones y los espacios de los elementos.
+      </p>
+
+      <p>
+        El flujo normal nos permite comprender cómo
+        se colocan esas cajas unas respecto a otras.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       2. BLOQUE Y LÍNEA
+       ========================================= -->
+
+  <section id="elementos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>2. Elementos de bloque y elementos en línea</h2></summary>
+
+    <p>
+      Para comprender la distribución de los elementos
+      HTML vamos a comenzar diferenciando dos
+      comportamientos fundamentales.
+    </p>
+
+    <h3>2.1. Elementos de bloque</h3>
+
+    <p>
+      En el flujo normal, un elemento de bloque
+      comienza habitualmente en una nueva línea.
+    </p>
+
+    <p>
+      Cuando su anchura es automática, normalmente
+      ocupa el espacio horizontal disponible
+      dentro de su elemento contenedor.
+    </p>
+
+    <pre><code>{`<div>Primer bloque</div>
+
+<div>Segundo bloque</div>
+
+<div>Tercer bloque</div>`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Tres elementos div
+      </span>
+
+      <iframe
+        title="Elementos de bloque en flujo normal"
+        sandbox=""
+        srcdoc={preview(
+          `<div>Primer bloque</div>
+           <div>Segundo bloque</div>
+           <div>Tercer bloque</div>`,
+          `div {
+            background-color: lavender;
+            border: 1px solid purple;
+            padding: 10px;
+            margin-bottom: 8px;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Cada div aparece debajo del anterior.
+      No es necesario añadir una etiqueta br
+      para conseguir ese salto de línea.
+    </p>
+
+    <h3>2.2. Elementos en línea</h3>
+
+    <p>
+      Un elemento en línea se coloca dentro de
+      una línea de contenido junto a otros elementos,
+      siempre que exista espacio suficiente.
+    </p>
+
+    <pre><code>{`<p>
+    Estoy aprendiendo
+    <strong>HTML</strong>,
+    <span>CSS</span>
+    y <em>JavaScript</em>.
+</p>`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Elementos dentro de una misma línea
+      </span>
+
+      <iframe
+        class="preview-corta"
+        title="Elementos HTML en línea"
+        sandbox=""
+        srcdoc={preview(
+          `<p>Estoy aprendiendo
+           <strong>HTML</strong>,
+           <span>CSS</span>
+           y <em>JavaScript</em>.</p>`,
+          `strong, span, em {
+            background-color: #FCEAF3;
+            color: #6D3FA9;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Los elementos strong, span y em se integran
+      dentro del texto sin provocar necesariamente
+      un salto de línea.
+    </p>
+
+    <h3>2.3. Comparación visual</h3>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>Elementos de bloque</figcaption>
+
+        <iframe
+          title="Tres bloques en líneas diferentes"
+          sandbox=""
+          srcdoc={preview(
+            '<div>Elemento 1</div><div>Elemento 2</div><div>Elemento 3</div>',
+            `div {
+              border: 1px solid purple;
+              background-color: lavender;
+              padding: 10px;
+              margin: 5px 0;
+            }`
+          )}
+        ></iframe>
+
+        <p class="pie-muestra">
+          Cada elemento ocupa su propia línea.
+        </p>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>Elementos en línea</figcaption>
+
+        <iframe
+          title="Tres elementos en línea"
+          sandbox=""
+          srcdoc={preview(
+            '<span>Uno</span> <span>Dos</span> <span>Tres</span>',
+            `span {
+              background-color: lavender;
+              border: 1px solid purple;
+              padding: 4px;
+            }`
+          )}
+        ></iframe>
+
+        <p class="pie-muestra">
+          Los elementos pueden compartir la misma línea.
+        </p>
+
+      </figure>
+
+    </div>
+
+    <h3>2.4. Comportamiento habitual de las etiquetas HTML</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Habitualmente de bloque</th>
+          <th>Habitualmente en línea</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {[
+          ['div', 'span'],
+          ['p', 'a'],
+          ['h1, h2, h3...', 'strong'],
+          ['section', 'em'],
+          ['article', 'small'],
+          ['header', 'label'],
+          ['footer', 'code'],
+          ['nav', 'img'],
+          ['main', 'abbr'],
+          ['ul, ol', 'b, i']
+        ].map(([bloque, linea]) => (
+
+          <tr>
+            <td><code>{bloque}</code></td>
+            <td><code>{linea}</code></td>
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <aside class="nota-esencial">
+
+      <strong>Una excepción importante: las imágenes</strong>
+
+      <p>
+        Las imágenes suelen comportarse exteriormente
+        como elementos en línea, pero admiten anchura
+        y altura.
+      </p>
+
+      <p>
+        Esto sucede porque img pertenece a una categoría
+        especial denominada elementos reemplazados:
+        su contenido visual procede de un recurso externo.
+      </p>
+
+    </aside>
+
+    <h3>2.5. El comportamiento visual puede modificarse</h3>
+
+    <p>
+      Que un div sea normalmente de bloque no significa
+      que deba comportarse siempre de esa manera.
+    </p>
+
+    <p>
+      CSS permite cambiar el comportamiento visual
+      de los elementos mediante la propiedad display.
+    </p>
+
+    <p>
+      Sin embargo, modificar display no convierte
+      semánticamente una etiqueta HTML en otra.
+      Un span con display: block continúa siendo un span.
+    </p>
+
+    <Practice>
+
+      <p>
+        Crea un documento HTML con dos div y tres span.
+        Añade texto a cada elemento y observa cómo
+        se distribuyen antes de escribir CSS.
+      </p>
+
+      <details>
+
+        <summary>Consultar ejemplo</summary>
+
+        <pre><code>{`<div>Bloque 1</div>
+<div>Bloque 2</div>
+
+<span>Texto 1</span>
+<span>Texto 2</span>
+<span>Texto 3</span>`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       3. DISPLAY
+       ========================================= -->
+
+  <section id="display">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>3. La propiedad display</h2></summary>
+
+    <p>
+      La propiedad <code>display</code> permite controlar
+      cómo genera cajas un elemento y cómo se comporta
+      dentro de la distribución de una página web.
+    </p>
+
+    <p>
+      En este tema estudiaremos cuatro valores
+      fundamentales.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor</th>
+          <th>Comportamiento</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td><code>block</code></td>
+          <td>Genera una caja de bloque.</td>
+        </tr>
+
+        <tr>
+          <td><code>inline</code></td>
+          <td>Participa en el flujo en línea.</td>
+        </tr>
+
+        <tr>
+          <td><code>inline-block</code></td>
+          <td>Genera una caja que participa exteriormente en línea.</td>
+        </tr>
+
+        <tr>
+          <td><code>none</code></td>
+          <td>El elemento no genera una caja visible en la distribución.</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>3.1. display: block</h3>
+
+    <p>
+      Permite hacer que un elemento se comporte
+      como una caja de bloque.
+    </p>
+
+    <p>
+      Por ejemplo, podemos hacer que varios enlaces
+      aparezcan uno debajo de otro.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<a href="#">Inicio</a>
+
+<a href="#">Servicios</a>
+
+<a href="#">Contacto</a>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`a {
+    display: block;
+    background-color: lavender;
+    padding: 10px;
+    margin-bottom: 5px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Enlaces convertidos en elementos de bloque
+      </span>
+
+      <iframe
+        title="Enlaces con display block"
+        sandbox=""
+        srcdoc={preview(
+          '<a href="#">Inicio</a><a href="#">Servicios</a><a href="#">Contacto</a>',
+          `a {
+            display: block;
+            background-color: lavender;
+            padding: 10px;
+            margin-bottom: 5px;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Aunque los enlaces normalmente se muestran en línea,
+      ahora cada uno ocupa su propia línea.
+    </p>
+
+    <h4>Un bloque no siempre ocupa el 100% de anchura</h4>
+
+    <p>
+      Si establecemos una anchura concreta,
+      la caja puede ser más estrecha que su contenedor.
+    </p>
+
+    <pre><code>{`.caja {
+    display: block;
+    width: 150px;
+    background-color: lavender;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Elemento de bloque con anchura limitada"
+        sandbox=""
+        srcdoc={preview(
+          '<div class="caja">Caja de 150px</div><div>Contenido siguiente</div>',
+          '.caja { display: block; width:150px; background-color:lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Aunque quede espacio libre a la derecha,
+      el siguiente bloque continúa normalmente
+      en una línea diferente.
+    </p>
+
+    <h3>3.2. display: inline</h3>
+
+    <p>
+      Permite que un elemento participe en una línea
+      junto a otros elementos.
+    </p>
+
+    <pre><code>{`<div class="texto">HTML</div>
+
+<div class="texto">CSS</div>
+
+<div class="texto">JavaScript</div>`}</code></pre>
+
+    <pre><code>{`.texto {
+    display: inline;
+    background-color: lavender;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Elementos div convertidos en elementos en línea"
+        sandbox=""
+        srcdoc={preview(
+          '<div class="texto">HTML</div> <div class="texto">CSS</div> <div class="texto">JavaScript</div>',
+          '.texto { display:inline; background-color:lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <h4>Limitaciones de los elementos en línea</h4>
+
+    <p>
+      En un elemento en línea no reemplazado,
+      como un span normal, las propiedades width
+      y height no establecen las dimensiones
+      de su caja como lo hacen en un bloque.
+    </p>
+
+    <pre><code>{`span {
+    display: inline;
+    width: 200px;
+    height: 80px;
+    background-color: lavender;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Dimensiones en un elemento inline"
+        sandbox=""
+        srcdoc={preview(
+          '<p>Texto <span>destacado</span> dentro de un párrafo.</p>',
+          'span { display:inline; width:200px; height:80px; background-color:lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El span no adquiere la anchura de 200px
+      ni la altura de 80px que hemos indicado.
+    </p>
+
+    <p>
+      Los márgenes y rellenos horizontales sí pueden
+      afectar a su separación respecto a otros elementos.
+    </p>
+
+    <p>
+      Los rellenos y bordes verticales pueden dibujarse
+      por encima y por debajo de la línea, pero no
+      aumentan normalmente su altura de la misma
+      manera que en una caja de bloque.
+    </p>
+
+    <h3>3.3. display: inline-block</h3>
+
+    <p>
+      Es un valor especialmente útil cuando queremos
+      que varios elementos compartan una línea,
+      pero necesitamos controlar sus dimensiones.
+    </p>
+
+    <p>
+      Un elemento inline-block se comporta exteriormente
+      como un elemento en línea y genera una caja
+      que admite anchura, altura, relleno y bordes.
+    </p>
+
+    <pre><code>{`<span class="etiqueta">HTML</span>
+
+<span class="etiqueta">CSS</span>
+
+<span class="etiqueta">JavaScript</span>`}</code></pre>
+
+    <pre><code>{`.etiqueta {
+    display: inline-block;
+    width: 100px;
+    padding: 10px;
+    margin: 5px;
+    background-color: lavender;
+    border: 1px solid purple;
+    text-align: center;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Tres elementos inline-block"
+        sandbox=""
+        srcdoc={preview(
+          '<span class="etiqueta">HTML</span> <span class="etiqueta">CSS</span> <span class="etiqueta">JavaScript</span>',
+          `.etiqueta {
+            display:inline-block;
+            width:100px;
+            padding:10px;
+            margin:5px;
+            background-color:lavender;
+            border:1px solid purple;
+            text-align:center;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Ahora podemos controlar la anchura de las cajas,
+      aunque varias de ellas aparezcan en la misma línea.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Cuándo utilizar inline-block</strong>
+
+      <ul>
+        <li>Para crear pequeños botones o etiquetas.</li>
+        <li>Para organizar menús horizontales sencillos.</li>
+        <li>Para colocar pequeñas fichas una junto a otra.</li>
+        <li>Para establecer dimensiones en elementos en línea.</li>
+      </ul>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       4. COMPARACIÓN Y LABORATORIO
+       ========================================= -->
+
+  <section id="comparacion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>4. Comparación de block, inline e inline-block</h2></summary>
+
+    <p>
+      Vamos a utilizar exactamente el mismo HTML y las
+      mismas propiedades CSS. Solamente cambiaremos
+      el valor de display.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{htmlCajas}</code></pre>
+
+    <p class="nombre-archivo">CSS común</p>
+
+    <pre><code>{cssCajas}</code></pre>
+
+    <div class="display-comparacion">
+
+      {valoresDisplay.map(item => (
+
+        <figure class="muestra">
+
+          <figcaption>
+
+            <strong>{item.titulo}</strong>
+
+            <code>{`display: ${item.valor};`}</code>
+
+          </figcaption>
+
+          <iframe
+            title={`Demostración de display ${item.valor}`}
+            sandbox=""
+            srcdoc={preview(
+              htmlCajas,
+              `${cssCajas}
+               .caja {
+                 display: ${item.valor};
+               }`
+            )}
+          ></iframe>
+
+          <p class="pie-muestra">
+            {item.descripcion}
+          </p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <h3>4.1. Tabla comparativa</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Característica</th>
+          <th>block</th>
+          <th>inline</th>
+          <th>inline-block</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Comienza normalmente en una nueva línea</td>
+          <td>Sí</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td>Puede compartir línea con otros elementos</td>
+          <td>No, en el flujo normal de bloques</td>
+          <td>Sí</td>
+          <td>Sí</td>
+        </tr>
+
+        <tr>
+          <td>Admite width y height</td>
+          <td>Sí</td>
+          <td>No, en elementos no reemplazados</td>
+          <td>Sí</td>
+        </tr>
+
+        <tr>
+          <td>Admite márgenes horizontales</td>
+          <td>Sí</td>
+          <td>Sí</td>
+          <td>Sí</td>
+        </tr>
+
+        <tr>
+          <td>Los márgenes verticales afectan a la distribución</td>
+          <td>Sí</td>
+          <td>No, normalmente</td>
+          <td>Sí</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- LABORATORIO 1 -->
+
+    <div class="laboratorio" id="lab-display">
+
+      <h3>Laboratorio 1. Cambia el comportamiento de las cajas</h3>
+
+      <p>
+        Modifica display, width, height y padding.
+        Comprueba qué propiedades afectan a las cajas
+        dependiendo del tipo de visualización.
+      </p>
+
+      <div class="controles">
+
+        <label>
+          display
+
+          <select data-control="display">
+
+            <option value="block">block</option>
+            <option value="inline">inline</option>
+            <option value="inline-block">inline-block</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          width
+
+          <input
+            type="range"
+            min="60"
+            max="200"
+            value="120"
+            data-control="width"
+          />
+
+          <output data-value="width">120px</output>
+
+        </label>
+
+        <label>
+
+          height
+
+          <input
+            type="range"
+            min="40"
+            max="100"
+            value="60"
+            data-control="height"
+          />
+
+          <output data-value="height">60px</output>
+
+        </label>
+
+        <label>
+
+          padding
+
+          <input
+            type="range"
+            min="0"
+            max="20"
+            value="10"
+            data-control="padding"
+          />
+
+          <output data-value="padding">10px</output>
+
+        </label>
+
+      </div>
+
+      <div class="lab-visual">
+
+        <div class="caja-display" data-box>Caja 1</div>
+        <div class="caja-display" data-box>Caja 2</div>
+        <div class="caja-display" data-box>Caja 3</div>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <p class="nombre-archivo">CSS generado</p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <Practice>
+
+      <p>Realiza los siguientes experimentos:</p>
+
+      <ol>
+
+        <li>Selecciona display: block.</li>
+
+        <li>Reduce la anchura a 80px.</li>
+
+        <li>
+          Comprueba que las cajas siguen apareciendo
+          unas debajo de otras.
+        </li>
+
+        <li>Selecciona display: inline.</li>
+
+        <li>
+          Modifica width y height.
+          Observa qué sucede.
+        </li>
+
+        <li>Selecciona display: inline-block.</li>
+
+        <li>
+          Comprueba que ahora puedes modificar
+          las dimensiones y compartir una línea.
+        </li>
+
+      </ol>
+
+      <details>
+
+        <summary>¿Qué deberías haber observado?</summary>
+
+        <p>
+          Los bloques respetan sus dimensiones,
+          pero no comparten normalmente una línea.
+        </p>
+
+        <p>
+          Los elementos inline pueden compartir una línea,
+          aunque width y height no establecen sus
+          dimensiones en este ejemplo.
+        </p>
+
+        <p>
+          Inline-block permite combinar ambos
+          comportamientos.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       5. MOSTRAR Y OCULTAR
+       ========================================= -->
+
+  <section id="ocultar">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>5. Mostrar y ocultar elementos</h2></summary>
+
+    <p>
+      CSS proporciona diferentes mecanismos para
+      hacer que un elemento deje de verse.
+    </p>
+
+    <p>
+      Aunque visualmente puedan producir resultados
+      parecidos, no todos funcionan de la misma manera.
+    </p>
+
+    <h3>5.1. display: none</h3>
+
+    <p>
+      Impide que el elemento genere una caja
+      dentro de la distribución de la página.
+    </p>
+
+    <pre><code>{`.oculto {
+    display: none;
+}`}</code></pre>
+
+    <p>
+      El elemento continúa existiendo en el documento HTML,
+      pero deja de ocupar espacio en la distribución.
+      Los demás elementos pueden ocupar su lugar.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Elemento oculto mediante display none"
+        sandbox=""
+        srcdoc={preview(
+          '<span>Caja 1</span> <span class="oculto">Caja 2</span> <span>Caja 3</span>',
+          `span {
+            display:inline-block;
+            background-color:lavender;
+            border:1px solid purple;
+            padding:12px;
+          }
+          .oculto {
+            display:none;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>5.2. visibility: hidden</h3>
+
+    <p>
+      La propiedad visibility permite controlar
+      la visibilidad de un elemento.
+    </p>
+
+    <pre><code>{`.oculto {
+    visibility: hidden;
+}`}</code></pre>
+
+    <p>
+      La caja deja de verse, pero conserva
+      el espacio que ocupaba.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Elemento oculto mediante visibility hidden"
+        sandbox=""
+        srcdoc={preview(
+          '<span>Caja 1</span> <span class="oculto">Caja 2</span> <span>Caja 3</span>',
+          `span {
+            display:inline-block;
+            background-color:lavender;
+            border:1px solid purple;
+            padding:12px;
+          }
+          .oculto {
+            visibility:hidden;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Observa que entre la primera y la tercera caja
+      continúa existiendo un espacio.
+    </p>
+
+    <p>
+      Para volver a mostrar un elemento cuya visibilidad
+      está oculta podemos utilizar:
+    </p>
+
+    <pre><code>{`.oculto {
+    visibility: visible;
+}`}</code></pre>
+
+    <h3>5.3. opacity: 0</h3>
+
+    <p>
+      En el tema de colores estudiamos que opacity
+      modifica la transparencia del elemento completo.
+    </p>
+
+    <pre><code>{`.oculto {
+    opacity: 0;
+}`}</code></pre>
+
+    <p>
+      El elemento se vuelve completamente transparente,
+      pero conserva su espacio y puede seguir
+      recibiendo determinadas interacciones.
+    </p>
+
+    <p>
+      Por ejemplo, un botón transparente puede seguir
+      recibiendo el foco o respondiendo a un clic.
+    </p>
+
+    <aside class="error">
+
+      <strong>Atención</strong>
+
+      <p>
+        No utilices opacity: 0 como único mecanismo
+        para ocultar controles interactivos que no
+        deban estar disponibles.
+      </p>
+
+      <p>
+        El usuario podría interactuar con elementos
+        que no puede ver.
+      </p>
+
+    </aside>
+
+    <h3>5.4. Comparación de los tres mecanismos</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Declaración</th>
+          <th>¿Se ve?</th>
+          <th>¿Ocupa espacio?</th>
+          <th>Interacción habitual</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td><code>display: none</code></td>
+          <td>No</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td><code>visibility: hidden</code></td>
+          <td>No</td>
+          <td>Sí</td>
+          <td>No</td>
+        </tr>
+
+        <tr>
+          <td><code>opacity: 0</code></td>
+          <td>No</td>
+          <td>Sí</td>
+          <td>Puede seguir activa</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p>
+      Display: none y visibility: hidden también
+      suelen excluir el contenido oculto del árbol
+      de accesibilidad. Opacity: 0 no lo hace
+      automáticamente.
+    </p>
+
+    <!-- LABORATORIO 2 -->
+
+    <div class="laboratorio" id="lab-visibilidad">
+
+      <h3>Laboratorio 2. Ocultar no siempre significa eliminar espacio</h3>
+
+      <p>
+        Cambia el estado de la segunda caja
+        y observa cómo se comportan las demás.
+      </p>
+
+      <label class="control">
+
+        Estado de la segunda caja
+
+        <select data-state>
+
+          <option value="normal">
+            Elemento visible
+          </option>
+
+          <option value="display">
+            display: none
+          </option>
+
+          <option value="visibility">
+            visibility: hidden
+          </option>
+
+          <option value="opacity">
+            opacity: 0
+          </option>
+
+        </select>
+
+      </label>
+
+      <div class="lab-visual cajas-visibilidad">
+
+        <span class="caja-visible">
+          Caja 1
+        </span>
+
+        <span class="caja-visible caja-destacada" data-hidden-box>
+          Caja 2
+        </span>
+
+        <span class="caja-visible">
+          Caja 3
+        </span>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <Practice>
+
+      <p>
+        Tienes tres avisos en una página y quieres
+        ocultar el segundo sin modificar la posición
+        de los demás. ¿Qué propiedad utilizarías?
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`.segundo-aviso {
+    visibility: hidden;
+}`}</code></pre>
+
+        <p>
+          La caja continúa ocupando espacio,
+          aunque no sea visible.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       6. OVERFLOW
+       ========================================= -->
+
+  <section id="overflow">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>6. Desbordamiento del contenido: overflow</h2></summary>
+
+    <p>
+      En el modelo de caja aprendimos a establecer
+      una anchura y una altura determinadas.
+    </p>
+
+    <p>
+      Pero ¿qué sucede cuando el contenido necesita
+      más espacio del que hemos reservado?
+    </p>
+
+    <p>
+      Cuando un contenido excede las dimensiones
+      disponibles de su caja se produce un
+      <strong>desbordamiento</strong>, conocido
+      en inglés como overflow.
+    </p>
+
+    <InfoGraphic
+      src="/images/overflow.png"
+      alt="Guía visual de overflow: contenido desbordado, valores principales y control de los ejes"
+      caption="Overflow: qué hacer cuando el contenido no cabe"
+    />
+
+    <h3>6.1. Ejemplo de contenido desbordado</h3>
+
+    <pre><code>{`.caja {
+    width: 250px;
+    height: 80px;
+    padding: 10px;
+    border: 2px solid purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-alta"
+        title="Ejemplo de contenido que sobresale de una caja"
+        sandbox=""
+        srcdoc={preview(
+          `<div class="caja">${textoOverflow}</div>`,
+          `.caja {
+            box-sizing: border-box;
+            width:250px;
+            max-width:100%;
+            height:80px;
+            padding:10px;
+            border:2px solid purple;
+            background-color:lavender;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El texto necesita más altura que la disponible
+      y puede sobresalir del borde.
+    </p>
+
+    <p>
+      CSS permite decidir cómo gestionar esta situación
+      mediante la propiedad overflow.
+    </p>
+
+    <h3>6.2. overflow: visible</h3>
+
+    <p>
+      Permite que el contenido desbordado aparezca
+      fuera de la caja.
+    </p>
+
+    <p>
+      Es el valor inicial de overflow.
+    </p>
+
+    <pre><code>{`.caja {
+    overflow: visible;
+}`}</code></pre>
+
+    <h3>6.3. overflow: hidden</h3>
+
+    <p>
+      Recorta el contenido que excede la zona
+      disponible y no ofrece al usuario barras
+      de desplazamiento para consultarlo.
+    </p>
+
+    <pre><code>{`.caja {
+    overflow: hidden;
+}`}</code></pre>
+
+    <p>
+      Puede ser útil para recortar contenido decorativo.
+      No debemos utilizarlo indiscriminadamente
+      para ocultar textos importantes.
+    </p>
+
+    <h3>6.4. overflow: scroll</h3>
+
+    <p>
+      Hace que la caja funcione como un contenedor
+      desplazable, incluso cuando el contenido cabe.
+    </p>
+
+    <pre><code>{`.caja {
+    overflow: scroll;
+}`}</code></pre>
+
+    <p>
+      La apariencia de las barras de desplazamiento
+      puede variar dependiendo del navegador
+      y del sistema operativo.
+    </p>
+
+    <h3>6.5. overflow: auto</h3>
+
+    <p>
+      Permite el desplazamiento cuando el contenido
+      supera las dimensiones disponibles.
+    </p>
+
+    <pre><code>{`.caja {
+    overflow: auto;
+}`}</code></pre>
+
+    <p>
+      Es una opción habitual cuando queremos
+      limitar el tamaño de una zona sin impedir
+      el acceso a su contenido.
+    </p>
+
+    <h3>6.6. Comparación visual</h3>
+
+    <div class="comparacion">
+
+      {valoresOverflow.map(item => (
+
+        <figure class="muestra">
+
+          <figcaption>
+            <code>{`overflow: ${item.valor};`}</code>
+          </figcaption>
+
+          <iframe
+            class="preview-alta"
+            title={`Demostración de overflow ${item.valor}`}
+            sandbox=""
+            srcdoc={preview(
+              `<div class="caja">${textoOverflow}</div>`,
+              `.caja {
+                box-sizing:border-box;
+                width:100%;
+                height:100px;
+                padding:10px;
+                border:2px solid purple;
+                background-color:lavender;
+                overflow:${item.valor};
+                line-height:1.5;
+              }`
+            )}
+          ></iframe>
+
+          <p class="pie-muestra">
+            {item.descripcion}
+          </p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <!-- LABORATORIO 3 -->
+
+    <div class="laboratorio" id="lab-overflow">
+
+      <h3>Laboratorio 3. Controla el contenido desbordado</h3>
+
+      <p>
+        Modifica las dimensiones de la caja y cambia
+        el valor de overflow.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          overflow
+
+          <select data-control="overflow">
+
+            <option value="visible">visible</option>
+            <option value="hidden">hidden</option>
+            <option value="scroll">scroll</option>
+            <option value="auto">auto</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          height
+
+          <input
+            type="range"
+            min="60"
+            max="260"
+            value="100"
+            data-control="height"
+          />
+
+          <output data-value="height">100px</output>
+
+        </label>
+
+        <label>
+
+          width
+
+          <input
+            type="range"
+            min="180"
+            max="400"
+            value="260"
+            data-control="width"
+          />
+
+          <output data-value="width">260px</output>
+
+        </label>
+
+      </div>
+
+      <div class="overflow-escenario">
+
+        <div
+          class="overflow-caja"
+          data-overflow-box
+          tabindex="0"
+          aria-label="Caja de texto de la demostración"
+        >
+          {textoOverflow}
+        </div>
+
+      </div>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <pre><code data-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>No todas las cajas necesitan una altura fija</strong>
+
+      <p>
+        En muchas ocasiones, la mejor solución
+        no consiste en utilizar overflow.
+      </p>
+
+      <p>
+        Si queremos que un párrafo o una ficha
+        se adapte a la cantidad de contenido,
+        podemos dejar su altura automática.
+      </p>
+
+      <pre><code>{`.caja {
+    height: auto;
+}`}</code></pre>
+
+      <p>
+        De esta manera, la caja podrá crecer
+        cuando su contenido necesite más espacio.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>
+        Crea una caja de 250px de anchura y 100px
+        de altura que contenga un párrafo largo.
+      </p>
+
+      <p>
+        Aplica sucesivamente visible, hidden,
+        scroll y auto. Identifica qué opción
+        permite consultar todo el contenido.
+      </p>
+
+      <details>
+
+        <summary>Consultar ejemplo CSS</summary>
+
+        <pre><code>{`.caja {
+    box-sizing: border-box;
+    width: 250px;
+    height: 100px;
+    padding: 10px;
+    border: 2px solid purple;
+    overflow: auto;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       7. OVERFLOW-X Y OVERFLOW-Y
+       ========================================= -->
+
+  <section id="ejes">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>7. Desbordamiento horizontal y vertical</h2></summary>
+
+    <p>
+      Hasta ahora hemos utilizado overflow para
+      controlar el desbordamiento de ambos ejes.
+    </p>
+
+    <p>
+      CSS permite también controlar cada dirección
+      mediante propiedades específicas.
+    </p>
+
+    <figure class="diagrama-ejes">
+
+      <svg
+        viewBox="0 0 400 220"
+        role="img"
+        aria-labelledby="titulo-ejes"
+      >
+
+        <title id="titulo-ejes">
+          Eje horizontal X y eje vertical Y
+        </title>
+
+        <defs>
+
+          <marker
+            id="flecha-ejes"
+            markerWidth="8"
+            markerHeight="8"
+            refX="6"
+            refY="3"
+            orient="auto-start-reverse"
+          >
+            <path
+              d="M0 0 L6 3 L0 6Z"
+              fill="#6D3FA9"
+            />
+          </marker>
+
+        </defs>
+
+        <rect
+          x="100"
+          y="50"
+          width="200"
+          height="120"
+          fill="#F2EBFA"
+          stroke="#6D3FA9"
+          stroke-width="2"
+        />
+
+        <text
+          x="200"
+          y="105"
+          text-anchor="middle"
+          fill="#272332"
+          font-size="16"
+        >
+          Caja CSS
+        </text>
+
+        <line
+          x1="55"
+          y1="190"
+          x2="345"
+          y2="190"
+          stroke="#6D3FA9"
+          stroke-width="2"
+          marker-start="url(#flecha-ejes)"
+          marker-end="url(#flecha-ejes)"
+        />
+
+        <text
+          x="200"
+          y="212"
+          text-anchor="middle"
+          fill="#6D3FA9"
+          font-size="14"
+        >
+          Eje X · Horizontal
+        </text>
+
+        <line
+          x1="325"
+          y1="25"
+          x2="325"
+          y2="175"
+          stroke="#6D3FA9"
+          stroke-width="2"
+          marker-start="url(#flecha-ejes)"
+          marker-end="url(#flecha-ejes)"
+        />
+
+        <text
+          x="345"
+          y="100"
+          text-anchor="middle"
+          transform="rotate(90 345 100)"
+          fill="#6D3FA9"
+          font-size="14"
+        >
+          Eje Y · Vertical
+        </text>
+
+      </svg>
+
+      <figcaption>
+        El eje X corresponde a la dirección horizontal.
+        El eje Y corresponde a la dirección vertical.
+      </figcaption>
+
+    </figure>
+
+    <h3>7.1. overflow-x</h3>
+
+    <p>
+      Controla el desbordamiento horizontal.
+    </p>
+
+    <pre><code>{`.contenedor {
+    overflow-x: auto;
+}`}</code></pre>
+
+    <p>
+      Es especialmente útil cuando una tabla,
+      una imagen o un bloque de código necesita
+      más anchura que la disponible.
+    </p>
+
+    <h3>7.2. Ejemplo práctico con tablas</h3>
+
+    <p>
+      Imagina una tabla con muchas columnas que
+      debemos mostrar en una pantalla pequeña.
+    </p>
+
+    <p>
+      Podemos envolver la tabla dentro de un div
+      y permitir el desplazamiento horizontal
+      de ese contenedor.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<div class="tabla-contenedor">
+
+    <table>
+
+        <tr>
+            <th>Nombre</th>
+            <th>Curso</th>
+            <th>Actividad</th>
+            <th>Calificación</th>
+            <th>Estado</th>
+        </tr>
+
+        <tr>
+            <td>Ana</td>
+            <td>HTML</td>
+            <td>Actividad 1</td>
+            <td>9</td>
+            <td>Completada</td>
+        </tr>
+
+    </table>
+
+</div>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Desplaza horizontalmente la tabla
+      </span>
+
+      <div
+        class="tabla-desplazable"
+        tabindex="0"
+        aria-label="Tabla de seguimiento con desplazamiento horizontal"
+      >
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Curso</th>
+              <th>Actividad</th>
+              <th>Calificación</th>
+              <th>Estado</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Ana</td>
+              <td>HTML</td>
+              <td>Actividad 1</td>
+              <td>9</td>
+              <td>Completada</td>
+              <td>Buen trabajo</td>
+            </tr>
+
+            <tr>
+              <td>Pedro</td>
+              <td>CSS</td>
+              <td>Actividad 2</td>
+              <td>8</td>
+              <td>Completada</td>
+              <td>Revisar los bordes</td>
+            </tr>
+
+            <tr>
+              <td>Lucía</td>
+              <td>CSS</td>
+              <td>Actividad 3</td>
+              <td>10</td>
+              <td>Completada</td>
+              <td>Excelente</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <p>
+      La tabla conserva sus datos y el usuario
+      puede desplazarse para consultar las columnas
+      que no caben en la pantalla.
+    </p>
+
+    <h3>7.3. overflow-y</h3>
+
+    <p>
+      Controla el desbordamiento vertical.
+    </p>
+
+    <pre><code>{`.avisos {
+    max-height: 150px;
+    overflow-y: auto;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <div
+        class="avisos-desplazables"
+        tabindex="0"
+        aria-label="Lista de avisos desplazable"
+      >
+
+        {[
+          'Disponible el Tema 1.',
+          'Consulta los ejemplos de selectores.',
+          'Revisa las propiedades de texto.',
+          'Practica el modelo de caja.',
+          'Realiza los laboratorios de display.',
+          'Completa la autoevaluación.',
+          'Entrega la actividad final.'
+        ].map(aviso => (
+
+          <p>{aviso}</p>
+
+        ))}
+
+      </div>
+
+    </div>
+
+    <p>
+      Este recurso puede utilizarse para mostrar
+      listas de avisos o zonas de contenido
+      cuya altura queremos limitar.
+    </p>
+
+    <h3>7.4. Combinar ambas propiedades</h3>
+
+    <pre><code>{`.contenedor {
+    overflow-x: auto;
+    overflow-y: hidden;
+}`}</code></pre>
+
+    <p>
+      Esta combinación permite el desplazamiento
+      horizontal y recorta el desbordamiento vertical.
+    </p>
+
+    <p>
+      Ten en cuenta que los valores de overflow-x
+      y overflow-y pueden influir entre sí.
+      Por ejemplo, visible puede calcularse como auto
+      cuando el otro eje utiliza determinados valores.
+    </p>
+
+    <p>
+      Para los primeros ejercicios es suficiente
+      comprender qué eje queremos controlar.
+    </p>
+
+    <Practice>
+
+      <p>
+        Tienes una tabla que se sale horizontalmente
+        de la pantalla de un teléfono móvil.
+      </p>
+
+      <p>
+        ¿Qué solución permite consultar todos
+        sus datos sin eliminar columnas?
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`.tabla-contenedor {
+    max-width: 100%;
+    overflow-x: auto;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       8. VERTICAL-ALIGN
+       ========================================= -->
+
+  <section id="vertical-align">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>8. Alineación vertical de elementos en línea</h2></summary>
+
+    <p>
+      En el tema de texto estudiamos text-align
+      para controlar la alineación horizontal.
+    </p>
+
+    <p>
+      Cuando tenemos imágenes, texto o cajas
+      inline-block dentro de una misma línea,
+      también podemos necesitar controlar
+      su alineación vertical.
+    </p>
+
+    <p>
+      Para determinadas situaciones utilizamos
+      la propiedad <code>vertical-align</code>.
+    </p>
+
+    <h3>8.1. Valores habituales</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor</th>
+          <th>Comportamiento</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td><code>baseline</code></td>
+          <td>Alineación respecto a la línea base del contenido.</td>
+        </tr>
+
+        <tr>
+          <td><code>top</code></td>
+          <td>Alineación con la parte superior de la caja de línea.</td>
+        </tr>
+
+        <tr>
+          <td><code>middle</code></td>
+          <td>Alineación respecto a la línea base y la altura de las letras del elemento padre.</td>
+        </tr>
+
+        <tr>
+          <td><code>bottom</code></td>
+          <td>Alineación con la parte inferior de la caja de línea.</td>
+        </tr>
+
+        <tr>
+          <td><code>text-top</code></td>
+          <td>Alineación respecto a la parte superior de la fuente del padre.</td>
+        </tr>
+
+        <tr>
+          <td><code>text-bottom</code></td>
+          <td>Alineación respecto a la parte inferior de la fuente del padre.</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <h3>8.2. Alinear una imagen con un texto</h3>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<p>
+    <img src="imagen.svg" alt="">
+    Aprende desarrollo web.
+</p>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`img {
+    vertical-align: middle;
+}`}</code></pre>
+
+    <div class="comparacion">
+
+      {['baseline', 'middle', 'top', 'bottom'].map(valor => (
+
+        <figure class="muestra">
+
+          <figcaption>
+            <code>{`vertical-align: ${valor};`}</code>
+          </figcaption>
+
+          <iframe
+            class="preview-media"
+            title={`Alineación de imagen con ${valor}`}
+            sandbox=""
+            srcdoc={preview(
+              `<p>
+                <img src="${imagen}" alt="">
+                Aprende CSS
+              </p>`,
+              `img {
+                width:80px;
+                height:60px;
+                vertical-align:${valor};
+              }`
+            )}
+          ></iframe>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <h3>8.3. Alinear fichas de diferente altura</h3>
+
+    <p>
+      Si tenemos varias cajas inline-block de
+      diferente altura, sus bordes superiores
+      pueden quedar a distintas alturas.
+    </p>
+
+    <pre><code>{`.ficha {
+    display: inline-block;
+    width: 100px;
+    vertical-align: top;
+}`}</code></pre>
+
+    <p>
+      El valor top permite alinear las fichas
+      con la parte superior de su línea.
+    </p>
+
+    <!-- LABORATORIO 4 -->
+
+    <div class="laboratorio" id="lab-alineacion">
+
+      <h3>Laboratorio 4. Alineación de cajas inline-block</h3>
+
+      <label class="control">
+
+        vertical-align
+
+        <select data-align>
+
+          <option value="baseline">baseline</option>
+          <option value="top">top</option>
+          <option value="middle">middle</option>
+          <option value="bottom">bottom</option>
+
+        </select>
+
+      </label>
+
+      <div class="alineacion-escenario">
+
+        <div
+          class="ficha-alineacion ficha-pequena"
+          data-align-box
+        >
+          Caja 1
+        </div>
+
+        <div
+          class="ficha-alineacion ficha-grande"
+          data-align-box
+        >
+          Caja 2
+          <br />
+          Más contenido
+        </div>
+
+        <div
+          class="ficha-alineacion ficha-mediana"
+          data-align-box
+        >
+          Caja 3
+        </div>
+
+      </div>
+
+      <pre><code data-code></code></pre>
+
+      <p class="explicacion-lab" data-explanation></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <aside class="error">
+
+      <strong>Error habitual</strong>
+
+      <p>
+        Vertical-align no permite centrar verticalmente
+        cualquier elemento de bloque dentro de su padre.
+      </p>
+
+      <p>
+        Se utiliza principalmente con elementos en línea,
+        inline-block y celdas de tabla.
+      </p>
+
+      <p>
+        Más adelante estudiaremos otros sistemas
+        de alineación y distribución.
+      </p>
+
+    </aside>
+
+    <h3>8.4. Alineación vertical en tablas</h3>
+
+    <p>
+      También podemos utilizar vertical-align
+      para controlar la posición vertical
+      del contenido de una celda.
+    </p>
+
+    <pre><code>{`td {
+    height: 100px;
+    vertical-align: middle;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <table class="tabla-alineacion">
+
+        <thead>
+          <tr>
+            <th>top</th>
+            <th>middle</th>
+            <th>bottom</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td style="vertical-align:top">
+              Texto
+            </td>
+
+            <td style="vertical-align:middle">
+              Texto
+            </td>
+
+            <td style="vertical-align:bottom">
+              Texto
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       9. DISTRIBUCIÓN HORIZONTAL
+       ========================================= -->
+
+  <section id="distribucion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>9. Crear distribuciones horizontales sencillas</h2></summary>
+
+    <p>
+      Vamos a combinar los conocimientos sobre
+      selectores, colores, modelo de caja y display
+      para construir algunos componentes habituales
+      de una página web.
+    </p>
+
+    <h3>9.1. Enlaces con apariencia de botón</h3>
+
+    <p>
+      Un enlace es normalmente un elemento en línea.
+    </p>
+
+    <p>
+      Si queremos darle dimensiones, relleno y
+      una apariencia similar a un botón,
+      podemos utilizar inline-block.
+    </p>
+
+    <pre><code>{`<a class="boton" href="contacto.html">
+    Contactar
+</a>`}</code></pre>
+
+    <pre><code>{`.boton {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: purple;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.boton:hover {
+    background-color: green;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <a class="boton-demo" href="#distribucion">
+        Contactar
+      </a>
+
+    </div>
+
+    <p>
+      El elemento sigue siendo un enlace HTML.
+      CSS solamente modifica su presentación.
+    </p>
+
+    <h3>9.2. Crear un menú vertical</h3>
+
+    <p>
+      Una forma semántica de organizar un menú
+      consiste en utilizar nav, una lista ul
+      y varios elementos li con enlaces.
+    </p>
+
+    <pre><code>{`<nav>
+
+    <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Contacto</a></li>
+    </ul>
+
+</nav>`}</code></pre>
+
+    <pre><code>{`nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    display: block;
+    background-color: lavender;
+    color: purple;
+    padding: 10px;
+    margin: 5px;
+    text-decoration: none;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Menú de navegación vertical"
+        sandbox=""
+        srcdoc={preview(
+          `<nav>
+            <ul>
+              <li><a href="#">Inicio</a></li>
+              <li><a href="#">Servicios</a></li>
+              <li><a href="#">Contacto</a></li>
+            </ul>
+          </nav>`,
+          `nav ul {
+            list-style:none;
+            padding:0;
+            margin:0;
+          }
+          nav a {
+            display:block;
+            background-color:lavender;
+            color:purple;
+            padding:10px;
+            margin:5px;
+            text-decoration:none;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>9.3. Transformar el menú vertical en horizontal</h3>
+
+    <p>
+      Para que los elementos de la lista puedan
+      compartir la misma línea, modificamos
+      el display de los li.
+    </p>
+
+    <pre><code>{`nav li {
+    display: inline-block;
+}`}</code></pre>
+
+    <p>
+      No necesitamos modificar la estructura HTML.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-media"
+        title="Menú de navegación horizontal"
+        sandbox=""
+        srcdoc={preview(
+          `<nav>
+            <ul>
+              <li><a href="#">Inicio</a></li>
+              <li><a href="#">Servicios</a></li>
+              <li><a href="#">Contacto</a></li>
+            </ul>
+          </nav>`,
+          `nav ul {
+            list-style:none;
+            padding:0;
+            margin:0;
+          }
+          nav li {
+            display:inline-block;
+          }
+          nav a {
+            display:block;
+            background-color:lavender;
+            color:purple;
+            padding:10px;
+            margin:5px;
+            text-decoration:none;
+          }
+          nav a:hover {
+            background-color:purple;
+            color:white;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Observa que hemos aplicado inline-block
+      a los elementos li, mientras que los enlaces
+      mantienen display: block dentro de cada li.
+    </p>
+
+    <h3>9.4. Colocar varias fichas en una misma línea</h3>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<article class="ficha">
+
+    <h2>HTML</h2>
+
+    <p>Estructura de páginas web.</p>
+
+</article>
+
+<article class="ficha">
+
+    <h2>CSS</h2>
+
+    <p>Presentación de páginas web.</p>
+
+</article>
+
+<article class="ficha">
+
+    <h2>JavaScript</h2>
+
+    <p>Interactividad.</p>
+
+</article>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`.ficha {
+    display: inline-block;
+    vertical-align: top;
+    box-sizing: border-box;
+    width: 180px;
+    max-width: 100%;
+    margin: 5px;
+    padding: 15px;
+    background-color: lavender;
+    border: 1px solid purple;
+    border-radius: 6px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-alta"
+        title="Distribución de fichas mediante inline-block"
+        sandbox=""
+        srcdoc={preview(
+          `<article class="ficha">
+             <h2>HTML</h2>
+             <p>Estructura de páginas web.</p>
+           </article>
+
+           <article class="ficha">
+             <h2>CSS</h2>
+             <p>Presentación de páginas web.</p>
+           </article>
+
+           <article class="ficha">
+             <h2>JavaScript</h2>
+             <p>Interactividad.</p>
+           </article>`,
+          `.ficha {
+            display:inline-block;
+            vertical-align:top;
+            box-sizing:border-box;
+            width:180px;
+            max-width:100%;
+            margin:5px;
+            padding:15px;
+            background-color:lavender;
+            border:1px solid purple;
+            border-radius:6px;
+          }
+          h2 {
+            color:purple;
+          }`
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Las fichas comparten una línea cuando existe
+      espacio suficiente. Si no caben, pueden pasar
+      a la siguiente línea.
+    </p>
+
+    <h3>9.5. El espacio en blanco entre inline-block</h3>
+
+    <p>
+      Cuando escribimos varios elementos en línea
+      en nuestro documento HTML, los espacios y
+      saltos de línea pueden generar una pequeña
+      separación visible entre ellos.
+    </p>
+
+    <pre><code>{`<span class="caja">Uno</span>
+<span class="caja">Dos</span>`}</code></pre>
+
+    <p>
+      Aunque las cajas tengan margin: 0,
+      puede existir un pequeño espacio entre ambas.
+    </p>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>
+          HTML con espacio entre elementos
+        </figcaption>
+
+        <iframe
+          class="preview-media"
+          title="Espacio entre elementos inline-block"
+          sandbox=""
+          srcdoc={preview(
+            '<span>Uno</span> <span>Dos</span>',
+            `span {
+              display:inline-block;
+              background-color:lavender;
+              border:1px solid purple;
+              padding:10px;
+              margin:0;
+            }`
+          )}
+        ></iframe>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>
+          HTML sin espacio entre elementos
+        </figcaption>
+
+        <iframe
+          class="preview-media"
+          title="Elementos inline-block sin espacio HTML"
+          sandbox=""
+          srcdoc={preview(
+            '<span>Uno</span><span>Dos</span>',
+            `span {
+              display:inline-block;
+              background-color:lavender;
+              border:1px solid purple;
+              padding:10px;
+              margin:0;
+            }`
+          )}
+        ></iframe>
+
+      </figure>
+
+    </div>
+
+    <p>
+      Esto explica por qué dos elementos con
+      anchuras del 50% pueden no caber juntos
+      en una misma línea si existe espacio
+      adicional entre ellos.
+    </p>
+
+    <p>
+      Los márgenes y el modelo de caja también
+      deben tenerse en cuenta al calcular
+      el espacio disponible.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Inline-block y la maquetación moderna</strong>
+
+      <p>
+        Inline-block es útil para comprender el flujo
+        normal y crear distribuciones sencillas.
+      </p>
+
+      <p>
+        Para distribuciones más complejas existen
+        otros sistemas, como Flexbox y Grid,
+        que estudiaremos posteriormente.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       10. ERRORES HABITUALES
+       ========================================= -->
+
+  <section id="errores">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>10. Errores habituales</h2></summary>
+
+    <h3>10.1. Establecer width y height en un span normal</h3>
+
+    <div class="comparacion">
+
+      <div>
+
+        <p class="incorrecto">
+          No consigue las dimensiones deseadas
+        </p>
+
+        <pre><code>{`span {
+    width: 150px;
+    height: 50px;
+}`}</code></pre>
+
+      </div>
+
+      <div>
+
+        <p class="correcto">Una posible solución</p>
+
+        <pre><code>{`span {
+    display: inline-block;
+    width: 150px;
+    height: 50px;
+}`}</code></pre>
+
+      </div>
+
+    </div>
+
+    <h3>10.2. Confundir display con visibility</h3>
+
+    <div class="comparacion">
+
+      <div>
+
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`.caja {
+    display: hidden;
+}`}</code></pre>
+
+      </div>
+
+      <div>
+
+        <p class="correcto">Declaraciones válidas</p>
+
+        <pre><code>{`.caja {
+    display: none;
+}
+
+/* O bien */
+.caja {
+    visibility: hidden;
+}`}</code></pre>
+
+      </div>
+
+    </div>
+
+    <p>
+      Hidden no es un valor válido de display.
+      Debemos elegir la propiedad correspondiente
+      según el resultado que queramos obtener.
+    </p>
+
+    <h3>10.3. Confundir block con anchura completa</h3>
+
+    <p>
+      Un bloque no tiene que ocupar necesariamente
+      el 100% de la anchura del contenedor.
+    </p>
+
+    <pre><code>{`.caja {
+    display: block;
+    width: 200px;
+}`}</code></pre>
+
+    <p>
+      La caja tendrá la anchura indicada, siempre
+      que ninguna otra restricción modifique
+      sus dimensiones.
+    </p>
+
+    <h3>10.4. Utilizar text-align para centrar una caja</h3>
+
+    <div class="comparacion">
+
+      <div>
+
+        <p class="incorrecto">
+          Centra el texto, no la propia caja
+        </p>
+
+        <pre><code>{`.caja {
+    width: 200px;
+    text-align: center;
+}`}</code></pre>
+
+      </div>
+
+      <div>
+
+        <p class="correcto">
+          Centra horizontalmente una caja de bloque
+        </p>
+
+        <pre><code>{`.caja {
+    display: block;
+    width: 200px;
+    margin: 0 auto;
+}`}</code></pre>
+
+      </div>
+
+    </div>
+
+    <p>
+      Para centrar cajas inline-block podemos
+      aplicar text-align: center a su contenedor,
+      porque participan en el flujo en línea.
+    </p>
+
+    <h3>10.5. Ocultar texto para resolver problemas de altura</h3>
+
+    <div class="comparacion">
+
+      <div>
+
+        <p class="incorrecto">
+          Puede impedir leer parte del contenido
+        </p>
+
+        <pre><code>{`.texto {
+    height: 50px;
+    overflow: hidden;
+}`}</code></pre>
+
+      </div>
+
+      <div>
+
+        <p class="correcto">
+          Permite que el contenido crezca
+        </p>
+
+        <pre><code>{`.texto {
+    min-height: 50px;
+    height: auto;
+}`}</code></pre>
+
+      </div>
+
+    </div>
+
+    <h3>10.6. Aplicar overflow a un elemento sin limitar su tamaño</h3>
+
+    <p>
+      Para que una caja presente desplazamiento
+      vertical suele ser necesario limitar
+      su altura disponible.
+    </p>
+
+    <pre><code>{`.avisos {
+    max-height: 180px;
+    overflow-y: auto;
+}`}</code></pre>
+
+    <p>
+      Si la altura permanece automática,
+      normalmente la caja crecerá con su contenido
+      y no se producirá ese desbordamiento vertical.
+    </p>
+
+    <h3>10.7. Lista de comprobación</h3>
+
+    <p>
+      Si los elementos no se distribuyen como esperas,
+      revisa los siguientes aspectos:
+    </p>
+
+    <div class="checklist">
+
+      {[
+        'He identificado si el elemento es de bloque o en línea.',
+        'He comprobado su valor de display.',
+        'He revisado si width y height se aplican a ese tipo de caja.',
+        'He tenido en cuenta padding, margin y border.',
+        'He comprobado el espacio disponible en el contenedor.',
+        'He revisado el espacio en blanco entre elementos inline-block.',
+        'He utilizado vertical-align cuando corresponde.',
+        'He comprobado si existe contenido desbordado.',
+        'He evitado ocultar información importante.',
+        'He probado el resultado en una pantalla estrecha.'
+      ].map(texto => (
+
+        <label>
+
+          <input type="checkbox" />
+
+          <span>{texto}</span>
+
+        </label>
+
+      ))}
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       11. RESUMEN
+       ========================================= -->
+
+  <section id="resumen">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>11. Resumen de propiedades</h2></summary>
+
+    <p>
+      Utiliza estas tablas como material de consulta
+      cuando realices tus propios ejercicios.
+    </p>
+
+    <h3>11.1. Visualización y visibilidad</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Propiedad</th>
+          <th>Valor</th>
+          <th>Resultado</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {[
+          ['display', 'block', 'Caja de bloque.'],
+          ['display', 'inline', 'Elemento en línea.'],
+          ['display', 'inline-block', 'Caja dimensionable que participa en línea.'],
+          ['display', 'none', 'Elimina la caja de la distribución.'],
+          ['visibility', 'visible', 'Muestra el elemento.'],
+          ['visibility', 'hidden', 'Oculta el elemento conservando el espacio.'],
+          ['opacity', '0', 'Hace transparente el elemento completo.'],
+          ['opacity', '1', 'Mantiene la opacidad completa.']
+        ].map(([propiedad, valor, resultado]) => (
+
+          <tr>
+
+            <td><code>{propiedad}</code></td>
+
+            <td><code>{valor}</code></td>
+
+            <td>{resultado}</td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h3>11.2. Desbordamiento</h3>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Declaración</th>
+          <th>Resultado</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        {[
+          ['overflow: visible', 'Permite que el contenido sobresalga.'],
+          ['overflow: hidden', 'Recorta el contenido desbordado.'],
+          ['overflow: scroll', 'Crea un contenedor desplazable.'],
+          ['overflow: auto', 'Permite desplazamiento cuando es necesario.'],
+          ['overflow-x: auto', 'Controla el desplazamiento horizontal.'],
+          ['overflow-y: auto', 'Controla el desplazamiento vertical.']
+        ].map(([declaracion, resultado]) => (
+
+          <tr>
+
+            <td><code>{declaracion}</code></td>
+
+            <td>{resultado}</td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h3>11.3. Alineación y distribución</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Necesidad</th>
+          <th>Declaración habitual</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Centrar el texto</td>
+          <td><code>text-align: center</code></td>
+        </tr>
+
+        <tr>
+          <td>Centrar una caja de bloque con anchura limitada</td>
+          <td><code>margin: 0 auto</code></td>
+        </tr>
+
+        <tr>
+          <td>Colocar cajas dimensionables en una misma línea</td>
+          <td><code>display: inline-block</code></td>
+        </tr>
+
+        <tr>
+          <td>Alinear las partes superiores de las cajas inline-block</td>
+          <td><code>vertical-align: top</code></td>
+        </tr>
+
+        <tr>
+          <td>Alinear una imagen respecto al texto</td>
+          <td><code>vertical-align: middle</code></td>
+        </tr>
+
+        <tr>
+          <td>Permitir que una caja crezca con el contenido</td>
+          <td><code>height: auto</code></td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <InfoGraphic
+      src="/images/Infografía CSS_ propiedades esenciales II.png"
+      alt="Infografía sobre display, alineación, tablas, fondos y modelo de caja"
+      caption="Guía visual de propiedades esenciales: visualización y distribución"
+    />
+    <InfoGraphic
+      src="/images/Guía visual de límites CSS y overflow.png"
+      alt="Guía visual sobre límites de cajas, overflow, proporciones y contenido que no cabe"
+      caption="Límites de una caja y overflow"
+    />
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       12. PRÁCTICA FINAL
+       ========================================= -->
+
+  <section id="practica-final">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>12. Práctica final: una página de cursos</h2></summary>
+
+    <p>
+      En esta actividad vamos a crear una pequeña
+      página web que incluya una cabecera,
+      un menú horizontal, varias fichas de cursos
+      y un pie de página.
+    </p>
+
+    <p>
+      Utilizaremos exclusivamente las propiedades
+      CSS estudiadas hasta este momento.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Objetivo de la actividad</strong>
+
+      <p>
+        Comprender cómo podemos modificar
+        la distribución de una página HTML
+        utilizando el flujo normal,
+        el modelo de caja e inline-block.
+      </p>
+
+      <p>
+        No es necesario utilizar Flexbox ni Grid.
+      </p>
+
+    </aside>
+
+    <h3>Paso 1. Crear la estructura del proyecto</h3>
+
+    <pre><code>{`escuela-web/
+├── index.html
+└── estilos.css`}</code></pre>
+
+    <h3>Paso 2. Preparar el documento HTML</h3>
+
+    <p>
+      Utiliza el siguiente documento como punto
+      de partida. Ya contiene los elementos
+      necesarios y el enlace a la hoja de estilos.
+    </p>
+
+    <p class="nombre-archivo">index.html</p>
+
+    <pre><code>{htmlPractica}</code></pre>
+
+    <h3>Paso 3. Estilos generales</h3>
+
+    <ul>
+      <li>Utiliza box-sizing: border-box en todos los elementos.</li>
+      <li>Elimina el margen predeterminado de body.</li>
+      <li>Utiliza Arial como fuente general.</li>
+      <li>Establece un fondo #FCFAFD.</li>
+      <li>Utiliza un color de texto #272332.</li>
+      <li>Establece una altura de línea de 1.6.</li>
+    </ul>
+
+    <h3>Paso 4. Diseñar la cabecera</h3>
+
+    <ul>
+      <li>Fondo morado #6D3FA9.</li>
+      <li>Texto blanco.</li>
+      <li>Contenido centrado.</li>
+      <li>Relleno interior de 25px.</li>
+    </ul>
+
+    <h3>Paso 5. Crear el menú horizontal</h3>
+
+    <ul>
+      <li>Establece un fondo #F2EBFA en nav.</li>
+      <li>Elimina las viñetas, márgenes y rellenos de la lista.</li>
+      <li>Utiliza display: inline-block en los li.</li>
+      <li>Añade un margen de 5px a cada li.</li>
+      <li>Aplica display: block a los enlaces.</li>
+      <li>Utiliza un relleno interior de 8px y 16px.</li>
+      <li>Personaliza los colores mediante :hover.</li>
+    </ul>
+
+    <h3>Paso 6. Diseñar el contenido principal</h3>
+
+    <ul>
+      <li>Anchura del 100%.</li>
+      <li>Anchura máxima de 1000px.</li>
+      <li>Margen vertical de 20px.</li>
+      <li>Márgenes horizontales automáticos.</li>
+      <li>Relleno interior de 15px.</li>
+    </ul>
+
+    <h3>Paso 7. Colocar las fichas de cursos</h3>
+
+    <p>
+      Utiliza el selector de clase ficha.
+      Todas las fichas compartirán las mismas reglas.
+    </p>
+
+    <ul>
+      <li>Visualización inline-block.</li>
+      <li>Alineación vertical superior.</li>
+      <li>Anchura de 240px.</li>
+      <li>Anchura máxima del 100%.</li>
+      <li>Altura mínima de 230px.</li>
+      <li>Margen exterior de 8px.</li>
+      <li>Relleno interior de 20px.</li>
+      <li>Fondo blanco.</li>
+      <li>Borde morado de 1px.</li>
+      <li>Esquinas redondeadas de 8px.</li>
+    </ul>
+
+    <p>
+      Aplica text-align: center al contenedor cursos
+      para centrar las fichas en cada línea.
+    </p>
+
+    <p>
+      Aplica text-align: left a las fichas
+      para que su contenido permanezca alineado
+      a la izquierda.
+    </p>
+
+    <h3>Paso 8. Personalizar los enlaces</h3>
+
+    <ul>
+      <li>Utiliza display: inline-block en la clase boton.</li>
+      <li>Añade relleno interior.</li>
+      <li>Utiliza fondo verde oscuro y texto blanco.</li>
+      <li>Redondea ligeramente las esquinas.</li>
+      <li>Elimina el subrayado.</li>
+      <li>Cambia el color de fondo mediante :hover.</li>
+    </ul>
+
+    <h3>Paso 9. Diseñar el aviso y el pie de página</h3>
+
+    <ul>
+      <li>Utiliza fondo verde claro.</li>
+      <li>Utiliza texto verde oscuro.</li>
+      <li>Añade un borde izquierdo al aviso.</li>
+      <li>Centra el texto del pie de página.</li>
+      <li>Añade relleno para mejorar la separación interior.</li>
+    </ul>
+
+    <h3>Resultado visual esperado</h3>
+
+    <div class="resultado practica-preview">
+
+      <iframe
+        title="Resultado de la práctica final de visualización"
+        sandbox=""
+        loading="lazy"
+        srcdoc={htmlPractica.replace(
+          '<link rel="stylesheet" href="estilos.css">',
+          `<style>${cssPractica}</style>`
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>Paso 10. Comprobar el comportamiento de la página</h3>
+
+    <p>
+      Reduce la anchura de la ventana del navegador
+      y observa cómo se distribuyen las fichas.
+    </p>
+
+    <p>
+      Cuando existe espacio suficiente, varias fichas
+      aparecen juntas. Cuando la anchura se reduce,
+      pueden pasar a la siguiente línea.
+    </p>
+
+    <p>
+      Los elementos del menú también pueden
+      distribuirse en varias líneas si es necesario.
+    </p>
+
+    <details>
+
+      <summary>Consultar solución CSS completa</summary>
+
+      <p class="nombre-archivo">estilos.css</p>
+
+      <pre><code>{cssPractica}</code></pre>
+
+      <h4>Claves de la solución</h4>
+
+      <ul>
+
+        <li>
+          Los li utilizan inline-block para
+          construir el menú horizontal.
+        </li>
+
+        <li>
+          Los enlaces del menú utilizan block
+          para ocupar el interior de sus elementos li.
+        </li>
+
+        <li>
+          Las fichas utilizan inline-block para
+          compartir una línea cuando existe espacio.
+        </li>
+
+        <li>
+          Vertical-align: top evita que las fichas
+          queden alineadas por sus líneas base.
+        </li>
+
+        <li>
+          Box-sizing: border-box facilita
+          el cálculo de las dimensiones.
+        </li>
+
+        <li>
+          Max-width ayuda a evitar que las cajas
+          sean más anchas que su contenedor.
+        </li>
+
+        <li>
+          Min-height permite establecer una altura
+          mínima sin impedir que las fichas crezcan.
+        </li>
+
+      </ul>
+
+    </details>
+
+    <Practice>
+
+      <h4>Continúa experimentando</h4>
+
+      <ol>
+
+        <li>
+          Cambia el display de las fichas a block.
+          Observa cómo aparecen unas debajo de otras.
+        </li>
+
+        <li>
+          Recupera inline-block.
+        </li>
+
+        <li>
+          Añade una cuarta ficha llamada Diseño web.
+        </li>
+
+        <li>
+          Modifica la anchura de las fichas.
+        </li>
+
+        <li>
+          Elimina temporalmente vertical-align: top
+          y observa la diferencia cuando las fichas
+          tienen alturas distintas.
+        </li>
+
+        <li>
+          Oculta el aviso mediante display: none.
+        </li>
+
+        <li>
+          Sustituye display: none por visibility: hidden
+          y compara los resultados.
+        </li>
+
+      </ol>
+
+      <p>
+        Intenta realizar todas estas modificaciones
+        sin cambiar innecesariamente la estructura HTML.
+      </p>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       13. AUTOEVALUACIÓN
+       ========================================= -->
+
+  <section id="autoevaluacion" class="quiz">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>13. Comprueba lo que has aprendido</h2></summary>
+
+    <p>
+      Responde las veinte preguntas siguientes.
+      Cuando termines, podrás comprobar tu puntuación
+      y consultar una explicación de cada respuesta.
+    </p>
+
+    <form id="quiz-tema5">
+
+      <div class="quiz-progreso">
+
+        <label for="quiz-progress-tema5">
+          Preguntas respondidas
+        </label>
+
+        <progress
+          id="quiz-progress-tema5"
+          value="0"
+          max={preguntas.length}
+        ></progress>
+
+        <span data-progress-text>
+          0 de {preguntas.length}
+        </span>
+
+      </div>
+
+      {preguntas.map((pregunta, i) => (
+
+        <fieldset
+          data-question
+          data-correct={pregunta.correcta}
+          data-explanation={pregunta.explicacion}
+        >
+
+          <legend>
+
+            {i + 1}. {pregunta.q}
+
+          </legend>
+
+          {pregunta.opciones.map((opcion, j) => (
+
+            <label class="quiz-opcion">
+
+              <input
+                type="radio"
+                name={`tema5-pregunta-${i}`}
+                value={j}
+              />
+
+              <span>
+                {String.fromCharCode(65 + j)}. {opcion}
+              </span>
+
+            </label>
+
+          ))}
+
+          <p
+            class="quiz-explicacion"
+            data-feedback
+            hidden
+          ></p>
+
+        </fieldset>
+
+      ))}
+
+      <div class="buttons">
+
+        <button type="submit">
+          Corregir autoevaluación
+        </button>
+
+        <button type="reset">
+          Volver a empezar
+        </button>
+
+      </div>
+
+      <div
+        data-quiz-result
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <aside class="nota-esencial">
+
+      <strong>Antes de continuar</strong>
+
+      <p>
+        Ya sabes seleccionar elementos, modificar
+        su apariencia, establecer dimensiones
+        y controlar su comportamiento visual.
+      </p>
+
+      <p>
+        En el siguiente tema aplicarás lo aprendido
+        para crear una página completa con estilo.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <TopicNav
+    previous={{
+      href: '/modelo-caja/',
+      label: 'Tema 5: Modelo de caja'
+    }}
+    next={{
+      href: '/proyecto/',
+      label: 'Tema 7: Proyecto guiado'
+    }}
+  />
+
+</Base>
+
+<!-- =========================================
+     FUNCIONAMIENTO DE LOS LABORATORIOS
+     ========================================= -->
+
+<script is:inline>
+
+  (() => {
+
+    // ========================================
+    // FUNCIONES COMUNES
+    // ========================================
+
+    function prepareLab(lab, update, reset) {
+
+      if (!lab) return;
+
+      const status = lab.querySelector('[data-status]');
+      const code = lab.querySelector('[data-code]');
+
+      function refresh() {
+
+        update();
+
+        if (status) {
+          status.textContent = '';
+        }
+
+      }
+
+      lab.querySelectorAll('input, select').forEach(control => {
+
+        control.addEventListener('input', refresh);
+
+      });
+
+      lab.querySelector('[data-reset]')
+        ?.addEventListener('click', () => {
+
+          reset();
+
+          refresh();
+
+          if (status) {
+            status.textContent = 'Valores iniciales restaurados.';
+          }
+
+        });
+
+      lab.querySelector('[data-copy]')
+        ?.addEventListener('click', async () => {
+
+          try {
+
+            await navigator.clipboard.writeText(
+              code.textContent
+            );
+
+            status.textContent = 'Código CSS copiado.';
+
+          } catch {
+
+            status.textContent =
+              'Selecciona el código y cópialo manualmente.';
+
+          }
+
+        });
+
+      refresh();
+
+    }
+
+    function getControls(lab) {
+
+      return Object.fromEntries(
+
+        Array.from(
+          lab.querySelectorAll('[data-control]')
+        ).map(control => [
+
+          control.dataset.control,
+
+          control
+
+        ])
+
+      );
+
+    }
+
+    function updateOutputs(lab, controls) {
+
+      lab.querySelectorAll('[data-value]').forEach(output => {
+
+        const name = output.dataset.value;
+
+        if (controls[name]) {
+
+          output.textContent =
+            controls[name].value + 'px';
+
+        }
+
+      });
+
+    }
+
+    // ========================================
+    // LABORATORIO 1: DISPLAY
+    // ========================================
+
+    const displayLab = document.getElementById(
+      'lab-display'
+    );
+
+    if (displayLab) {
+
+      const controls = getControls(displayLab);
+
+      const boxes = displayLab.querySelectorAll('[data-box]');
+
+      const code = displayLab.querySelector('[data-code]');
+
+      const explanation = displayLab.querySelector(
+        '[data-explanation]'
+      );
+
+      const explanations = {
+
+        block:
+          'Cada caja comienza en una nueva línea y respeta las dimensiones establecidas.',
+
+        inline:
+          'Las cajas pueden compartir la línea. Width y height no determinan las dimensiones de estos elementos en línea no reemplazados.',
+
+        'inline-block':
+          'Las cajas pueden compartir la línea y respetan sus dimensiones. Si no caben, pueden pasar a la siguiente línea.'
+
+      };
+
+      function updateDisplay() {
+
+        const display = controls.display.value;
+
+        const width = controls.width.value;
+
+        const height = controls.height.value;
+
+        const padding = controls.padding.value;
+
+        boxes.forEach(box => {
+
+          box.style.display = display;
+
+          box.style.width = width + 'px';
+
+          box.style.height = height + 'px';
+
+          box.style.padding = padding + 'px';
+
+        });
+
+        updateOutputs(displayLab, controls);
+
+        code.textContent =
+
+`.caja {
+    display: ${display};
+    box-sizing: border-box;
+    width: ${width}px;
+    height: ${height}px;
+    padding: ${padding}px;
+    margin: 5px;
+    border: 2px solid purple;
+    background-color: lavender;
+}`;
+
+        explanation.textContent = explanations[display];
+
+      }
+
+      prepareLab(
+
+        displayLab,
+
+        updateDisplay,
+
+        () => {
+
+          controls.display.value = 'block';
+
+          controls.width.value = '120';
+
+          controls.height.value = '60';
+
+          controls.padding.value = '10';
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 2: VISIBILIDAD
+    // ========================================
+
+    const visibilityLab = document.getElementById(
+      'lab-visibilidad'
+    );
+
+    if (visibilityLab) {
+
+      const state = visibilityLab.querySelector('[data-state]');
+
+      const box = visibilityLab.querySelector(
+        '[data-hidden-box]'
+      );
+
+      const code = visibilityLab.querySelector('[data-code]');
+
+      const explanation = visibilityLab.querySelector(
+        '[data-explanation]'
+      );
+
+      function updateVisibility() {
+
+        // Restablecer todas las propiedades antes
+        // de aplicar el nuevo estado.
+
+        box.style.display = 'inline-block';
+
+        box.style.visibility = 'visible';
+
+        box.style.opacity = '1';
+
+        let css = '';
+
+        if (state.value === 'display') {
+
+          box.style.display = 'none';
+
+          css = 'display: none;';
+
+          explanation.textContent =
+            'La segunda caja desaparece y deja de ocupar espacio. La tercera ocupa su lugar.';
+
+        } else if (state.value === 'visibility') {
+
+          box.style.visibility = 'hidden';
+
+          css = 'visibility: hidden;';
+
+          explanation.textContent =
+            'La segunda caja no se ve, pero conserva su espacio.';
+
+        } else if (state.value === 'opacity') {
+
+          box.style.opacity = '0';
+
+          css = 'opacity: 0;';
+
+          explanation.textContent =
+            'La segunda caja es transparente y conserva su espacio. Si fuese interactiva, podría seguir recibiendo interacciones.';
+
+        } else {
+
+          css = 'visibility: visible;';
+
+          explanation.textContent =
+            'Los tres elementos se muestran normalmente.';
+
+        }
+
+        code.textContent =
+
+`.segunda-caja {
+    ${css}
+}`;
+
+      }
+
+      prepareLab(
+
+        visibilityLab,
+
+        updateVisibility,
+
+        () => {
+
+          state.value = 'normal';
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // LABORATORIO 3: OVERFLOW
+    // ========================================
+
+    const overflowLab = document.getElementById(
+      'lab-overflow'
+    );
+
+    if (overflowLab) {
+
+      const controls = getControls(overflowLab);
+
+      const box = overflowLab.querySelector(
+        '[data-overflow-box]'
+      );
+
+      const code = overflowLab.querySelector('[data-code]');
+
+      const explanation = overflowLab.querySelector(
+        '[data-explanation]'
+      );
+
+      const explanations = {
+
+        visible:
+          'El contenido que no cabe puede sobresalir de la caja.',
+
+        hidden:
+          'El contenido que excede la caja queda recortado y no se ofrecen barras de desplazamiento al usuario.',
+
+        scroll:
+          'La caja se convierte en un contenedor desplazable, incluso aunque no sea necesario.',
+
+        auto:
+          'El usuario puede desplazarse cuando el contenido supera las dimensiones disponibles.'
+
+      };
+
+      function updateOverflow() {
+
+        const overflow = controls.overflow.value;
+
+        const height = controls.height.value;
+
+        const width = controls.width.value;
+
+        box.style.overflow = overflow;
+
+        box.style.height = height + 'px';
+
+        box.style.width = width + 'px';
+
+        box.scrollTop = 0;
+
+        box.scrollLeft = 0;
+
+        updateOutputs(overflowLab, controls);
+
+        const desbordamiento =
+          box.scrollHeight > box.clientHeight ||
+          box.scrollWidth > box.clientWidth;
+
+        explanation.textContent =
+
+          explanations[overflow] +
+
+          (desbordamiento
+            ? ' Actualmente existe contenido desbordado.'
+            : ' Actualmente el contenido cabe en la caja.');
+
+        code.textContent =
+
+`.caja {
+    box-sizing: border-box;
+    width: ${width}px;
+    max-width: 100%;
+    height: ${height}px;
+    padding: 10px;
+    border: 2px solid purple;
+    overflow: ${overflow};
+}`;
+
+      }
+
+      prepareLab(
+
+        overflowLab,
+
+        updateOverflow,
+
+        () => {
+
+          controls.overflow.value = 'visible';
+
+          controls.height.value = '100';
+
+          controls.width.value = '260';
+
+        }
+
+      );
+
+      if ('ResizeObserver' in window) {
+
+        const observer = new ResizeObserver(
+          updateOverflow
+        );
+
+        observer.observe(box);
+
+      }
+
+    }
+
+    // ========================================
+    // LABORATORIO 4: VERTICAL-ALIGN
+    // ========================================
+
+    const alignLab = document.getElementById(
+      'lab-alineacion'
+    );
+
+    if (alignLab) {
+
+      const select = alignLab.querySelector('[data-align]');
+
+      const boxes = alignLab.querySelectorAll('[data-align-box]');
+
+      const code = alignLab.querySelector('[data-code]');
+
+      const explanation = alignLab.querySelector(
+        '[data-explanation]'
+      );
+
+      const explanations = {
+
+        baseline:
+          'Las cajas se alinean respecto a su línea base.',
+
+        top:
+          'Las cajas se alinean por la parte superior de la línea.',
+
+        middle:
+          'Las cajas se alinean respecto a la línea base y la altura de las letras del padre. No equivale a centrar un bloque dentro de cualquier contenedor.',
+
+        bottom:
+          'Las cajas se alinean por la parte inferior de la línea.'
+
+      };
+
+      function updateAlignment() {
+
+        const align = select.value;
+
+        boxes.forEach(box => {
+
+          box.style.verticalAlign = align;
+
+        });
+
+        code.textContent =
+
+`.ficha {
+    display: inline-block;
+    vertical-align: ${align};
+}`;
+
+        explanation.textContent = explanations[align];
+
+      }
+
+      prepareLab(
+
+        alignLab,
+
+        updateAlignment,
+
+        () => {
+
+          select.value = 'baseline';
+
+        }
+
+      );
+
+    }
+
+    // ========================================
+    // AUTOEVALUACIÓN
+    // ========================================
+
+    const quiz = document.getElementById('quiz-tema5');
+
+    if (quiz) {
+
+      const fields = Array.from(
+        quiz.querySelectorAll('[data-question]')
+      );
+
+      const progress = quiz.querySelector('progress');
+
+      const progressText = quiz.querySelector(
+        '[data-progress-text]'
+      );
+
+      const result = quiz.querySelector(
+        '[data-quiz-result]'
+      );
+
+      function updateProgress() {
+
+        const answered = fields.filter(field =>
+
+          field.querySelector('input:checked')
+
+        ).length;
+
+        progress.value = answered;
+
+        progressText.textContent =
+          answered + ' de ' + fields.length;
+
+      }
+
+      function clearFeedback() {
+
+        fields.forEach(field => {
+
+          field.classList.remove('correct', 'wrong');
+
+          field.querySelectorAll(
+            '.quiz-opcion'
+          ).forEach(label => {
+
+            label.classList.remove(
+              'correct-answer',
+              'wrong-answer'
+            );
+
+          });
+
+          const feedback = field.querySelector(
+            '[data-feedback]'
+          );
+
+          feedback.hidden = true;
+
+          feedback.textContent = '';
+
+        });
+
+        result.textContent = '';
+
+      }
+
+      quiz.addEventListener('change', () => {
+
+        clearFeedback();
+
+        updateProgress();
+
+      });
+
+      quiz.addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        clearFeedback();
+
+        const unanswered = fields.find(field =>
+
+          !field.querySelector('input:checked')
+
+        );
+
+        if (unanswered) {
+
+          result.textContent =
+            'Responde todas las preguntas antes de corregir.';
+
+          unanswered.querySelector('input').focus();
+
+          return;
+
+        }
+
+        let score = 0;
+
+        fields.forEach(field => {
+
+          const correct = Number(field.dataset.correct);
+
+          const selected = field.querySelector(
+            'input:checked'
+          );
+
+          const isCorrect =
+            Number(selected.value) === correct;
+
+          if (isCorrect) {
+
+            score++;
+
+            field.classList.add('correct');
+
+          } else {
+
+            field.classList.add('wrong');
+
+          }
+
+          field.querySelectorAll(
+            'input[type="radio"]'
+          ).forEach(input => {
+
+            const label = input.closest('label');
+
+            if (Number(input.value) === correct) {
+
+              label.classList.add('correct-answer');
+
+            } else if (input.checked) {
+
+              label.classList.add('wrong-answer');
+
+            }
+
+          });
+
+          const feedback = field.querySelector(
+            '[data-feedback]'
+          );
+
+          feedback.textContent =
+
+            (isCorrect ? 'Correcto. ' : 'Incorrecto. ') +
+
+            'Respuesta ' +
+
+            String.fromCharCode(65 + correct) +
+
+            '. ' +
+
+            field.dataset.explanation;
+
+          feedback.hidden = false;
+
+        });
+
+        const porcentaje = Math.round(
+          score / fields.length * 100
+        );
+
+        result.textContent =
+
+          'Resultado: ' +
+
+          score +
+
+          ' de ' +
+
+          fields.length +
+
+          ' respuestas correctas (' +
+
+          porcentaje +
+
+          '%).';
+
+      });
+
+      quiz.addEventListener('reset', () => {
+
+        clearFeedback();
+
+        setTimeout(updateProgress, 0);
+
+      });
+
+      updateProgress();
+
+    }
+
+  })();
+
+</script>
+
+<!-- =========================================
+     ESTILOS DEL TEMA
+     ========================================= -->
+
+<style>
+
+  /* NAVEGACIÓN E IDENTIDAD VISUAL */
+
+  .indice-tema {
+    margin: 2rem 0 3rem;
+    padding: 1.25rem 1.5rem;
+    background-color: #fcfafd;
+    border-left: 4px solid #6d3fa9;
+    color: #272332;
+  }
+
+  .indice-tema h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: #6d3fa9;
+  }
+
+  .indice-tema li {
+    margin-bottom: .45rem;
+  }
+
+  .indice-tema a {
+    color: #6d3fa9;
+    text-underline-offset: 3px;
+  }
+
+  section[id] {
+    margin-top: 3.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  section[id] > h2 {
+    padding-bottom: .65rem;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  section[id] > h3 {
+    margin-top: 2rem;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* NOTAS DIDÁCTICAS */
+
+  .nota-esencial {
+    background-color: #f2ebfa;
+    color: #272332;
+    border-left: 4px solid #6d3fa9;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .nota-esencial > strong {
+    color: #6d3fa9;
+  }
+
+  .nota-esencial p:last-child {
+    margin-bottom: 0;
+  }
+
+  .error {
+    background-color: #fceaf3;
+    color: #272332;
+    border-left: 4px solid #b83c79;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .error > strong {
+    color: #93345f;
+  }
+
+  .correcto {
+    color: #17684f;
+    font-weight: 600;
+  }
+
+  .incorrecto {
+    color: #a1244d;
+    font-weight: 600;
+  }
+
+  /* EJEMPLOS Y RESULTADOS */
+
+  .resultado {
+    border: 1px solid #bbdccc;
+    background-color: white;
+    color: #272332;
+    padding: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .resultado-label {
+    display: block;
+    color: #17684f;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .nombre-archivo {
+    display: inline-block;
+    font-family: monospace;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #6d3fa9;
+    background-color: #f2ebfa;
+    padding: .3rem .75rem;
+    margin-bottom: .25rem;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: 0;
+    background-color: white;
+  }
+
+  iframe.preview-corta {
+    height: 100px;
+  }
+
+  iframe.preview-media {
+    height: 150px;
+  }
+
+  iframe.preview-alta {
+    height: 320px;
+  }
+
+  /* COMPARACIONES */
+
+  .comparacion {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .comparacion > * {
+    min-width: 0;
+  }
+
+  .muestra {
+    margin: 0;
+    border: 1px solid #dfd5eb;
+    background-color: white;
+    color: #272332;
+  }
+
+  .muestra figcaption {
+    padding: .75rem 1rem;
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .muestra figcaption strong,
+  .muestra figcaption code {
+    display: block;
+  }
+
+  .muestra figcaption code {
+    background: transparent;
+    margin-top: .25rem;
+  }
+
+  .pie-muestra {
+    border-top: 1px solid #eee8f4;
+    font-size: .85rem;
+    color: #625a6c;
+    padding: .75rem 1rem;
+    margin: 0;
+  }
+
+  .display-comparacion {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .display-comparacion iframe {
+    height: 250px;
+  }
+
+  /* LABORATORIOS */
+
+  .laboratorio {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid #c9b8de;
+    border-top: 4px solid #6d3fa9;
+    background-color: #fcfafd;
+    color: #272332;
+  }
+
+  .laboratorio > h3:first-child {
+    margin-top: 0;
+    color: #6d3fa9;
+  }
+
+  .controles {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .controles label,
+  .control {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .control {
+    margin: 1rem 0;
+  }
+
+  .laboratorio select {
+    width: 100%;
+    max-width: 100%;
+    background-color: white;
+    color: #272332;
+    border: 1px solid #b9a8d1;
+    padding: .6rem;
+    font: inherit;
+  }
+
+  .laboratorio input[type="range"] {
+    width: 100%;
+    accent-color: #6d3fa9;
+  }
+
+  .laboratorio output {
+    color: #6d3fa9;
+    font-weight: 600;
+  }
+
+  .lab-visual {
+    display: block;
+    min-height: 110px;
+    margin: 1.25rem 0;
+    padding: 15px;
+    border: 1px solid #dfd5eb;
+    background-color: white;
+    color: #272332;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 2.3;
+  }
+
+  .explicacion-lab {
+    border-left: 3px solid #6d3fa9;
+    padding: .75rem 1rem;
+    background-color: #f2ebfa;
+    color: #272332;
+    font-size: .9rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+
+  .laboratorio [role="status"] {
+    min-height: 1.25rem;
+    margin-bottom: 0;
+    color: #17684f;
+    font-size: .85rem;
+  }
+
+  /* LABORATORIO DISPLAY */
+
+  .caja-display {
+    display: block;
+    box-sizing: border-box;
+    width: 120px;
+    height: 60px;
+    padding: 10px;
+    margin: 5px;
+    background-color: lavender;
+    color: #272332;
+    border: 2px solid purple;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  /* LABORATORIO VISIBILIDAD */
+
+  .cajas-visibilidad {
+    line-height: 1.4;
+  }
+
+  .caja-visible {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 95px;
+    max-width: 100%;
+    margin: 4px;
+    padding: 15px 8px;
+    background-color: lavender;
+    color: #272332;
+    border: 2px solid #6d3fa9;
+    text-align: center;
+    vertical-align: top;
+  }
+
+  .caja-destacada {
+    background-color: #fceaf3;
+    border-color: #d94f91;
+  }
+
+  /* LABORATORIO OVERFLOW */
+
+  .overflow-escenario {
+    box-sizing: border-box;
+    min-height: 430px;
+    margin: 1.25rem 0;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #dfd5eb;
+  }
+
+  .overflow-caja {
+    box-sizing: border-box;
+    width: 260px;
+    max-width: 100%;
+    height: 100px;
+    padding: 10px;
+    overflow: visible;
+    background-color: lavender;
+    color: #272332;
+    border: 2px solid purple;
+    font: 16px/1.6 Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  /* EJES */
+
+  .diagrama-ejes {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+    background-color: #fcfafd;
+  }
+
+  .diagrama-ejes svg {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .diagrama-ejes figcaption {
+    font-size: .85rem;
+    color: #625a6c;
+    text-align: center;
+    margin-top: .75rem;
+  }
+
+  /* TABLA CON DESPLAZAMIENTO */
+
+  .tabla-desplazable {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .tabla-desplazable table {
+    min-width: 760px;
+    border-collapse: collapse;
+  }
+
+  .tabla-desplazable th,
+  .tabla-desplazable td {
+    border: 1px solid #bca4d9;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .tabla-desplazable th {
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+  }
+
+  /* AVISOS CON DESPLAZAMIENTO VERTICAL */
+
+  .avisos-desplazables {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #bca4d9;
+    background-color: #fcfafd;
+  }
+
+  .avisos-desplazables p {
+    padding: .75rem 1rem;
+    margin: 0;
+    color: #272332;
+    border-bottom: 1px solid #eee8f4;
+  }
+
+  /* LABORATORIO VERTICAL-ALIGN */
+
+  .alineacion-escenario {
+    background-color: white;
+    color: #272332;
+    padding: 15px;
+    margin: 1.25rem 0;
+    border: 1px solid #dfd5eb;
+    min-height: 190px;
+    font: 16px/1.6 Arial, sans-serif;
+  }
+
+  .ficha-alineacion {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 105px;
+    max-width: 100%;
+    margin: 4px;
+    padding: 8px;
+    background-color: #f2ebfa;
+    color: #272332;
+    border: 2px solid #6d3fa9;
+    vertical-align: baseline;
+  }
+
+  .ficha-pequena {
+    height: 70px;
+  }
+
+  .ficha-grande {
+    height: 140px;
+    background-color: #fceaf3;
+    border-color: #d94f91;
+  }
+
+  .ficha-mediana {
+    height: 100px;
+    background-color: #e9f6ef;
+    border-color: #24856a;
+  }
+
+  /* ALINEACIÓN DE TABLAS */
+
+  .tabla-alineacion {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .tabla-alineacion td {
+    height: 110px;
+    width: 33.33%;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #bca4d9;
+    background-color: #fcfafd;
+  }
+
+  .tabla-alineacion th {
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+  }
+
+  /* BOTÓN DEMOSTRATIVO */
+
+  .boton-demo {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: purple;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+  }
+
+  .boton-demo:hover {
+    background-color: green;
+    color: white;
+  }
+
+  /* SOLUCIONES */
+
+  details {
+    margin: 1rem 0;
+    padding: .75rem 1rem;
+    border: 1px solid #bbdccc;
+    background-color: #f5faf7;
+    color: #272332;
+  }
+
+  summary {
+    color: #17684f;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details[open] summary {
+    margin-bottom: 1rem;
+  }
+
+  /* LISTA DE COMPROBACIÓN */
+
+  .checklist {
+    border: 1px solid #dfd5eb;
+    background-color: #fcfafd;
+    padding: 1rem;
+  }
+
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .65rem 0;
+    cursor: pointer;
+  }
+
+  .checklist label + label {
+    border-top: 1px solid #eee8f4;
+  }
+
+  .checklist input {
+    flex-shrink: 0;
+    margin-top: .3rem;
+    accent-color: #24856a;
+  }
+
+  .checklist input:checked + span {
+    color: #17684f;
+    text-decoration: line-through;
+  }
+
+  /* PRÁCTICA FINAL */
+
+  .practica-preview iframe {
+    height: 850px;
+  }
+
+  /* AUTOEVALUACIÓN */
+
+  .quiz fieldset {
+    min-width: 0;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz legend {
+    font-weight: 600;
+    padding: 0 .4rem;
+  }
+
+  .quiz-opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .65rem;
+    margin: .35rem 0;
+    cursor: pointer;
+  }
+
+  .quiz-opcion input {
+    flex-shrink: 0;
+    margin-top: .3rem;
+    accent-color: #6d3fa9;
+  }
+
+  .quiz fieldset.correct {
+    border-color: #24856a;
+  }
+
+  .quiz fieldset.wrong {
+    border-color: #b83c79;
+  }
+
+  .quiz-opcion.correct-answer {
+    background-color: #e9f6ef;
+    color: #17684f;
+  }
+
+  .quiz-opcion.wrong-answer {
+    background-color: #fceaf3;
+    color: #93345f;
+  }
+
+  .quiz-explicacion {
+    background-color: #f2ebfa;
+    color: #272332;
+    font-size: .9rem;
+    padding: .75rem;
+    border-left: 3px solid #6d3fa9;
+  }
+
+  .quiz-explicacion[hidden] {
+    display: none;
+  }
+
+  .quiz-progreso {
+    padding: 1rem;
+    background-color: #fcfafd;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz-progreso label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .quiz-progreso progress {
+    width: 100%;
+    height: .7rem;
+    accent-color: #6d3fa9;
+  }
+
+  [data-progress-text] {
+    display: block;
+    margin-top: .4rem;
+    color: #6d3fa9;
+    font-size: .85rem;
+  }
+
+  [data-quiz-result]:not(:empty) {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border-left: 4px solid #6d3fa9;
+    background-color: #f2ebfa;
+    color: #6d3fa9;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* ACCESIBILIDAD */
+
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #6d3fa9;
+    outline-offset: 3px;
+  }
+
+  /* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+  @media (max-width: 800px) {
+
+    .display-comparacion {
+      grid-template-columns: 1fr;
+    }
+
+  }
+
+  @media (max-width: 650px) {
+
+    .comparacion,
+    .controles {
+      grid-template-columns: 1fr;
+    }
+
+    section[id] {
+      scroll-margin-top: 2rem;
+    }
+
+    .indice-tema,
+    .laboratorio,
+    .resultado {
+      padding: .85rem;
+    }
+
+    .lab-visual {
+      padding: 10px;
+    }
+
+    .overflow-escenario {
+      min-height: 540px;
+    }
+
+    .alineacion-escenario {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .ficha-alineacion {
+      width: 80px;
+      white-space: normal;
+      font-size: 13px;
+    }
+
+    .practica-preview iframe {
+      height: 1250px;
+    }
+
+    .quiz fieldset {
+      padding: .75rem;
+    }
+
+  }
+
+</style>

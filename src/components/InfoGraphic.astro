@@ -1,0 +1,4 @@
+---
+const { src, alt, caption, descargable = false } = Astro.props;
+---
+<figure class="infographic"><a href={src} target="_blank" rel="noopener" aria-label={`Ampliar: ${caption}`}><img src={src} alt={alt} loading="lazy" /></a><figcaption>{caption}. <a href={src} target="_blank" rel="noopener">Abrir a tamaño completo</a>{descargable && <> · <a href={src} download>Descargar imagen</a></>}</figcaption></figure>

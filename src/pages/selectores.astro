@@ -1,0 +1,5252 @@
+
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+const apartados = [
+  ['introduccion', 'Qué es un selector'],
+  ['etiqueta', 'Selectores de etiqueta'],
+  ['universal', 'Selector universal'],
+  ['clases', 'Selectores de clase'],
+  ['identificadores', 'Selectores de identificador'],
+  ['agrupacion', 'Agrupación de selectores'],
+  ['compuestos', 'Selectores compuestos'],
+  ['relaciones', 'Relaciones entre elementos HTML'],
+  ['combinadores', 'Selectores contextuales y combinadores'],
+  ['atributos', 'Selectores de atributo'],
+  ['pseudoclases', 'Pseudoclases'],
+  ['pseudoelementos', 'Pseudoelementos'],
+  ['resumen', 'Clasificación y resumen'],
+  ['practica-final', 'Práctica final'],
+  ['autoevaluacion', 'Autoevaluación']
+];
+
+// Genera demostraciones aisladas de los estilos del manual.
+const preview = (html, css = '') => `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>${css}</style>
+</head>
+<body>
+${html}
+</body>
+</html>`;
+
+const htmlBasico = `<h2>Aprendiendo CSS</h2>
+
+<p>Este es el primer párrafo.</p>
+<p>Este es el segundo párrafo.</p>
+
+<a href="#">Más información</a>`;
+
+const htmlClases = `<h2>Noticias del curso</h2>
+
+<p class="aviso">Actividad obligatoria.</p>
+
+<p>Información general.</p>
+
+<p class="aviso">Recuerda entregar las tareas.</p>`;
+
+const htmlCompuestos = `<p class="nota">Párrafo con clase nota.</p>
+
+<p>Párrafo sin clase.</p>
+
+<div class="nota">Div con clase nota.</div>
+
+<p>
+    Texto con <span class="nota">una nota interna</span>.
+</p>`;
+
+const htmlCombinadores = `<article>
+    <h2>Noticias</h2>
+
+    <p>Primer párrafo</p>
+
+    <div>
+        <p>Segundo párrafo</p>
+    </div>
+
+    <p>Tercer párrafo</p>
+</article>`;
+
+const htmlTablaInicial = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica de selectores</title>
+    <link rel="stylesheet" href="tabla.css">
+</head>
+<body>
+
+    <table>
+        <tr>
+            <td>Celda 1</td>
+            <td>Celda 2</td>
+            <td>Celda 3</td>
+            <td>Celda 4</td>
+        </tr>
+
+        <tr>
+            <td>Celda 5</td>
+            <td>Celda 6</td>
+            <td>Celda 7</td>
+            <td>Celda 8</td>
+        </tr>
+
+        <tr>
+            <td>Celda 9</td>
+            <td>Celda 10</td>
+            <td>Celda 11</td>
+            <td>Celda 12</td>
+        </tr>
+    </table>
+
+</body>
+</html>`;
+
+const htmlTablaSolucion = htmlTablaInicial.replace(
+  /(<tr>\s*)<td>/g,
+  '$1<td class="primera">'
+);
+
+const cssTablaSolucion = `table {
+    border: 3px solid black;
+    border-collapse: collapse;
+}
+
+td {
+    border: 2px solid black;
+    padding: 10px;
+}
+
+/* Primera celda de cada fila */
+.primera {
+    color: blue;
+    background-color: yellow;
+}
+
+/* Última celda de cada fila */
+td:last-child {
+    color: red;
+    background-color: gray;
+}`;
+
+const preguntas = [
+  {
+    q: '¿Qué selector permite aplicar estilos a todos los párrafos?',
+    opciones: ['.p', '#p', 'p', '*'],
+    correcta: 2,
+    explicacion: 'El selector de etiqueta se escribe utilizando directamente el nombre de la etiqueta HTML.'
+  },
+  {
+    q: '¿Qué símbolo identifica al selector universal?',
+    opciones: ['*', '#', '.', '>'],
+    correcta: 0,
+    explicacion: 'El asterisco selecciona cualquier elemento HTML.'
+  },
+  {
+    q: '¿Cómo seleccionamos los elementos con class="aviso"?',
+    opciones: ['aviso', '#aviso', 'class.aviso', '.aviso'],
+    correcta: 3,
+    explicacion: 'Las clases se seleccionan mediante un punto seguido del nombre de la clase.'
+  },
+  {
+    q: '¿Qué selector corresponde a id="contacto"?',
+    opciones: ['.contacto', '#contacto', 'contacto', '*contacto'],
+    correcta: 1,
+    explicacion: 'El símbolo # permite seleccionar un elemento por su identificador.'
+  },
+  {
+    q: '¿Puede una misma clase aparecer en varios elementos HTML?',
+    opciones: ['Sí', 'No', 'Solo en párrafos', 'Solo dos veces'],
+    correcta: 0,
+    explicacion: 'Las clases son reutilizables y pueden aplicarse a diferentes tipos de elementos.'
+  },
+  {
+    q: '¿Qué significa h1, h2, p?',
+    opciones: [
+      'Un párrafo dentro de h2',
+      'Un encabezado con tres clases',
+      'Todos los h1, h2 y p',
+      'El primer párrafo de la página'
+    ],
+    correcta: 2,
+    explicacion: 'La coma separa selectores independientes que comparten un bloque de declaraciones.'
+  },
+  {
+    q: '¿Qué elementos selecciona p.nota?',
+    opciones: [
+      'Todos los elementos con clase nota',
+      'Los elementos nota dentro de un párrafo',
+      'Todos los párrafos',
+      'Los párrafos que tienen la clase nota'
+    ],
+    correcta: 3,
+    explicacion: 'Al escribir dos condiciones sin espacio, ambas deben cumplirse en el mismo elemento.'
+  },
+  {
+    q: '¿Qué selecciona article p?',
+    opciones: [
+      'Solo los hijos directos',
+      'Todos los párrafos descendientes de article',
+      'Todos los artículos',
+      'El primer párrafo'
+    ],
+    correcta: 1,
+    explicacion: 'El espacio es el combinador de descendientes y permite seleccionar elementos a cualquier nivel de profundidad.'
+  },
+  {
+    q: '¿Qué selecciona article > p?',
+    opciones: [
+      'Los párrafos hijos directos de article',
+      'Todos los párrafos de la página',
+      'Los hermanos de article',
+      'Todos los descendientes de article'
+    ],
+    correcta: 0,
+    explicacion: 'El combinador > exige que article sea el padre inmediato del párrafo.'
+  },
+  {
+    q: '¿Qué selecciona h2 + p?',
+    opciones: [
+      'Todos los párrafos anteriores a h2',
+      'Todos los párrafos de la página',
+      'El párrafo hermano inmediatamente posterior a h2',
+      'Los párrafos hijos de h2'
+    ],
+    correcta: 2,
+    explicacion: 'El combinador + selecciona al hermano que aparece inmediatamente después.'
+  },
+  {
+    q: '¿Cómo seleccionamos un campo de correo electrónico?',
+    opciones: [
+      'input.email',
+      'input > email',
+      '#email input',
+      'input[type="email"]'
+    ],
+    correcta: 3,
+    explicacion: 'El selector de atributo permite comprobar que type tiene exactamente el valor email.'
+  },
+  {
+    q: '¿Qué pseudoclase se aplica al pasar el puntero sobre un elemento?',
+    opciones: [':focus', ':hover', '::before', ':checked'],
+    correcta: 1,
+    explicacion: ':hover se aplica mientras el puntero está situado sobre el elemento.'
+  },
+  {
+    q: '¿Cómo seleccionamos la última celda de cada fila?',
+    opciones: [
+      'td:first-child',
+      'td::last-child',
+      'td:last-child',
+      'tr:last-child'
+    ],
+    correcta: 2,
+    explicacion: 'td:last-child selecciona una celda td cuando es el último hijo de su fila.'
+  },
+  {
+    q: '¿Qué selector permite aplicar estilos a las filas pares?',
+    opciones: [
+      'tr:nth-child(even)',
+      'tr:nth-child(odd)',
+      'td:first-child',
+      'tr::even'
+    ],
+    correcta: 0,
+    explicacion: 'even significa par y selecciona las posiciones 2, 4, 6, etc.'
+  },
+  {
+    q: '¿Qué selector permite modificar la primera letra de un párrafo?',
+    opciones: [
+      'p:first-child',
+      'p:first-letter()',
+      'p::first-line',
+      'p::first-letter'
+    ],
+    correcta: 3,
+    explicacion: '::first-letter es un pseudoelemento que permite aplicar estilos a la primera letra de un bloque de texto compatible.'
+  },
+  {
+    q: '¿Qué propiedad utilizamos habitualmente con ::before y ::after?',
+    opciones: ['text', 'content', 'value', 'html'],
+    correcta: 1,
+    explicacion: 'content establece el contenido generado por estos pseudoelementos.'
+  }
+];
+---
+
+<Base title="Tema 2 · Selectores CSS">
+
+  <p class="tag">Tema 2</p>
+
+  <h1>Selectores CSS</h1>
+
+  <p class="lead">
+    Antes de cambiar el color, el tamaño o el fondo de un
+    elemento HTML, necesitamos indicar a CSS qué elemento
+    queremos modificar. Para ello utilizamos los selectores.
+    En este tema aprenderás a seleccionar desde una etiqueta
+    sencilla hasta elementos que cumplen condiciones concretas.
+  </p>
+
+  <Objetivos items={[
+    'Comprender qué es un selector CSS.',
+    'Utilizar selectores de etiqueta, universales, de clase y de identificador.',
+    'Agrupar selectores para evitar repetir código.',
+    'Combinar varias condiciones sobre un mismo elemento.',
+    'Comprender las relaciones entre elementos HTML.',
+    'Utilizar selectores contextuales y de atributo.',
+    'Aplicar pseudoclases a enlaces, formularios, listas y tablas.',
+    'Diferenciar pseudoclases y pseudoelementos.',
+    'Elegir el selector adecuado para cada situación.'
+  ]} />
+
+  <InfoGraphic
+    src="/images/cascada.png"
+    alt="Infografía sobre cascada, herencia, especificidad, estilos en línea e important"
+    caption="Introducción visual a la cascada, la herencia y la especificidad"
+  />
+  <p>
+    La infografía simplifica algunas reglas: la especificidad se compara por componentes,
+    no sumando puntos, y <code>!important</code> no siempre gana.
+    Encontrarás una explicación más detallada en el <a href="/cascada/">tema 3</a>.
+  </p>
+
+  <InfoGraphic
+    src="/images/selectores.png"
+    alt="Guía visual de selectores simples, combinadores, pseudoclases y pseudoelementos"
+    caption="Infografía de consulta: selectores CSS"
+  />
+
+  <figure class="video-explicativo">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/o4srpChv-eg"
+      title="Qué son los selectores en CSS: elementos, clases e ID, por TodoCode"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+    ></iframe>
+    <figcaption>
+      Vídeo: Qué son los selectores en CSS, por TodoCode.
+      <a href="https://www.youtube.com/watch?v=o4srpChv-eg" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>.
+    </figcaption>
+  </figure>
+
+  <nav class="indice-tema" aria-label="Contenido del tema">
+    <h2>En este tema</h2>
+
+    <ol>
+      {apartados.map(([id, texto]) => (
+        <li>
+          <a href={`#${id}`}>{texto}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <!-- =========================================
+       1. QUÉ ES UN SELECTOR
+       ========================================= -->
+
+  <section id="introduccion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>1. ¿Qué es un selector CSS?</h2></summary>
+
+    <p>
+      En el tema anterior aprendimos que una regla CSS
+      está formada por un selector y un bloque de declaraciones.
+    </p>
+
+    <p>
+      El <strong>selector</strong> es la parte de la regla
+      que permite identificar los elementos HTML a los
+      que queremos aplicar determinados estilos.
+    </p>
+
+    <div class="anatomia">
+
+      <pre><code><span class="token-selector">p</span> &#123;
+    <span class="token-propiedad">color</span>: <span class="token-valor">purple</span>;
+&#125;</code></pre>
+
+      <p>
+        <strong class="texto-morado">p:</strong>
+        selector que identifica los párrafos.
+      </p>
+
+      <p>
+        <strong class="texto-verde">color:</strong>
+        propiedad que controla el color del texto.
+      </p>
+
+      <p>
+        <strong class="texto-rosa">purple:</strong>
+        valor asignado a la propiedad.
+      </p>
+
+    </div>
+
+    <p>
+      El navegador busca los elementos que coinciden
+      con el selector y aplica las declaraciones
+      correspondientes.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<h1>Mi página web</h1>
+
+<p>Primer párrafo.</p>
+
+<p>Segundo párrafo.</p>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`p {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Aplicación de un selector de párrafos"
+        sandbox=""
+        srcdoc={preview(
+          '<h1>Mi página web</h1><p>Primer párrafo.</p><p>Segundo párrafo.</p>',
+          'p { color: purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Observa que los dos párrafos aparecen de color morado,
+      pero el encabezado conserva su color original.
+    </p>
+
+    <p>
+      Esto sucede porque el selector <code>p</code>
+      coincide con los párrafos, pero no con el
+      encabezado <code>h1</code>.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Una regla puede seleccionar:</strong>
+
+      <ul>
+        <li>Un único elemento.</li>
+        <li>Varios elementos.</li>
+        <li>Ningún elemento, si no existen coincidencias.</li>
+      </ul>
+
+      <p>
+        Si el selector no encuentra elementos, la regla
+        puede ser perfectamente válida, pero no producirá
+        ningún cambio visible.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       2. SELECTORES DE ETIQUETA
+       ========================================= -->
+
+  <section id="etiqueta">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>2. Selectores de etiqueta</h2></summary>
+
+    <p>
+      El selector de etiqueta, también llamado
+      <strong>selector de tipo</strong>, es uno de los
+      selectores más sencillos de CSS.
+    </p>
+
+    <p>
+      Permite seleccionar todos los elementos HTML que
+      tienen un determinado nombre de etiqueta.
+    </p>
+
+    <figure class="video-explicativo">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/kvYoOCzJwMc"
+        title="Cascada, important y especificidad en CSS, por Eureka Tutoriales"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+      <figcaption>
+        Vídeo complementario sobre cascada y especificidad, por Eureka Tutoriales.
+        Estos conceptos se estudian con más detalle en el <a href="/cascada/">tema 3</a>.
+        <a href="https://www.youtube.com/watch?v=kvYoOCzJwMc" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>.
+      </figcaption>
+    </figure>
+
+    <h3>2.1. Sintaxis</h3>
+
+    <pre><code>{`etiqueta {
+    propiedad: valor;
+}`}</code></pre>
+
+    <p>
+      Escribimos directamente el nombre de la etiqueta,
+      sin los signos de apertura y cierre de HTML.
+    </p>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`p {
+    color: green;
+}`}</code></pre>
+      </div>
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`<p> {
+    color: green;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <h3>2.2. Ejemplo completo</h3>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{htmlBasico}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`h2 {
+    color: purple;
+}
+
+p {
+    color: green;
+}
+
+a {
+    color: #93345F;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Selectores de etiqueta h2, p y a"
+        sandbox=""
+        srcdoc={preview(
+          htmlBasico,
+          'h2 { color: purple; } p { color: green; } a { color: #93345F; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Cada regla afecta únicamente a los elementos
+      que coinciden con su selector.
+    </p>
+
+    <h3>2.3. Selectores de etiqueta habituales</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Elementos seleccionados</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>body</code></td>
+          <td>El cuerpo del documento.</td>
+        </tr>
+        <tr>
+          <td><code>h1</code></td>
+          <td>Encabezados de primer nivel.</td>
+        </tr>
+        <tr>
+          <td><code>h2</code></td>
+          <td>Encabezados de segundo nivel.</td>
+        </tr>
+        <tr>
+          <td><code>p</code></td>
+          <td>Todos los párrafos.</td>
+        </tr>
+        <tr>
+          <td><code>a</code></td>
+          <td>Todos los elementos de enlace.</td>
+        </tr>
+        <tr>
+          <td><code>img</code></td>
+          <td>Todas las imágenes.</td>
+        </tr>
+        <tr>
+          <td><code>li</code></td>
+          <td>Todos los elementos de lista.</td>
+        </tr>
+        <tr>
+          <td><code>table</code></td>
+          <td>Todas las tablas.</td>
+        </tr>
+        <tr>
+          <td><code>td</code></td>
+          <td>Todas las celdas de datos.</td>
+        </tr>
+        <tr>
+          <td><code>button</code></td>
+          <td>Todos los elementos button.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <Practice>
+
+      <p>
+        Escribe las reglas CSS necesarias para conseguir
+        que todos los encabezados h2 sean verdes,
+        los párrafos azules y los elementos de lista
+        tengan un tamaño de letra de 20px.
+      </p>
+
+      <details>
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`h2 {
+    color: green;
+}
+
+p {
+    color: blue;
+}
+
+li {
+    font-size: 20px;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    <aside class="nota-esencial">
+
+      <strong>¿Cuándo utilizamos selectores de etiqueta?</strong>
+
+      <p>
+        Cuando queremos establecer un estilo común
+        para todos los elementos de un determinado tipo.
+      </p>
+
+      <p>
+        Si queremos modificar solamente algunos párrafos,
+        necesitaremos un selector más específico.
+        Para eso aprenderemos a utilizar clases.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       3. SELECTOR UNIVERSAL
+       ========================================= -->
+
+  <section id="universal">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>3. El selector universal</h2></summary>
+
+    <p>
+      El selector universal se representa mediante
+      un asterisco: <code>*</code>.
+    </p>
+
+    <p>
+      Coincide con cualquier elemento HTML,
+      independientemente de su etiqueta.
+    </p>
+
+    <h3>3.1. Sintaxis</h3>
+
+    <pre><code>{`* {
+    propiedad: valor;
+}`}</code></pre>
+
+    <h3>3.2. Ejemplo</h3>
+
+    <pre><code>{`* {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Demostración del selector universal"
+        sandbox=""
+        srcdoc={preview(
+          htmlBasico,
+          '* { color: purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Ahora el encabezado, los párrafos y el enlace
+      aparecen de color morado, porque todos coinciden
+      con el selector universal.
+    </p>
+
+    <h3>3.3. Diferencia entre selector universal y de etiqueta</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Qué selecciona</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>*</code></td>
+          <td>Todos los elementos.</td>
+        </tr>
+        <tr>
+          <td><code>p</code></td>
+          <td>Solamente los párrafos.</td>
+        </tr>
+        <tr>
+          <td><code>h2</code></td>
+          <td>Solamente los encabezados h2.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      El selector universal suele utilizarse para
+      establecer determinadas reglas generales de
+      un documento.
+    </p>
+
+    <p>
+      Sin embargo, no conviene aplicarle indiscriminadamente
+      propiedades decorativas, porque podemos modificar
+      elementos que no queríamos cambiar.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       4. SELECTORES DE CLASE
+       ========================================= -->
+
+  <section id="clases">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>4. Selectores de clase</h2></summary>
+
+    <p>
+      Imagina que tienes diez párrafos en una página,
+      pero solamente quieres destacar dos de ellos.
+    </p>
+
+    <p>
+      Si utilizas el selector <code>p</code>,
+      modificarás los diez párrafos.
+      Para seleccionar únicamente algunos elementos
+      podemos utilizar <strong>clases</strong>.
+    </p>
+
+    <h3>4.1. Qué es una clase</h3>
+
+    <p>
+      Una clase es un nombre que asignamos a un elemento
+      HTML mediante el atributo <code>class</code>.
+    </p>
+
+    <pre><code>{`<p class="aviso">Actividad obligatoria.</p>`}</code></pre>
+
+    <p>
+      En este ejemplo hemos asignado al párrafo
+      una clase llamada <code>aviso</code>.
+    </p>
+
+    <h3>4.2. Cómo seleccionar una clase desde CSS</h3>
+
+    <p>
+      Para seleccionar una clase utilizamos un punto,
+      seguido del nombre de la clase.
+    </p>
+
+    <pre><code>{`.aviso {
+    color: purple;
+    background-color: lavender;
+}`}</code></pre>
+
+    <div class="comparacion">
+
+      <div class="sintaxis-html">
+
+        <p><strong>En HTML</strong></p>
+
+        <pre><code>{`class="aviso"`}</code></pre>
+
+        <p>Sin punto.</p>
+
+      </div>
+
+      <div class="sintaxis-css">
+
+        <p><strong>En CSS</strong></p>
+
+        <pre><code>{`.aviso {
+    color: purple;
+}`}</code></pre>
+
+        <p>Con punto delante del nombre.</p>
+
+      </div>
+
+    </div>
+
+    <h3>4.3. Una clase puede utilizarse varias veces</h3>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{htmlClases}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`.aviso {
+    color: #93345F;
+    background-color: #FCEAF3;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Clase aviso aplicada a varios párrafos"
+        sandbox=""
+        srcdoc={preview(
+          htmlClases,
+          '.aviso { color: #93345F; background-color: #FCEAF3; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Solamente se modifican los párrafos que tienen
+      la clase <code>aviso</code>.
+    </p>
+
+    <p>
+      El párrafo de información general conserva su
+      apariencia porque no tiene esa clase.
+    </p>
+
+    <h3>4.4. Una clase puede utilizarse en diferentes etiquetas</h3>
+
+    <p>
+      No es necesario que todos los elementos que
+      comparten una clase sean del mismo tipo.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<h2 class="destacado">Información importante</h2>
+
+<p class="destacado">Entrega tus actividades.</p>
+
+<p>Información general.</p>
+
+<button class="destacado">Consultar</button>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`.destacado {
+    background-color: #E9F6EF;
+    color: #17684F;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Una clase aplicada a diferentes etiquetas"
+        sandbox=""
+        srcdoc={preview(
+          `<h2 class="destacado">Información importante</h2>
+          <p class="destacado">Entrega tus actividades.</p>
+          <p>Información general.</p>
+          <button class="destacado">Consultar</button>`,
+          '.destacado { background-color: #E9F6EF; color: #17684F; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El encabezado, el párrafo y el botón comparten
+      los estilos porque todos tienen la misma clase.
+    </p>
+
+    <h3>4.5. Un elemento puede tener varias clases</h3>
+
+    <p>
+      Podemos asignar varias clases a un mismo
+      elemento HTML. Para ello escribimos sus nombres
+      separados mediante espacios.
+    </p>
+
+    <pre><code>{`<p class="aviso urgente">
+    Entrega pendiente.
+</p>`}</code></pre>
+
+    <p>
+      El elemento tiene dos clases diferentes:
+      <code>aviso</code> y <code>urgente</code>.
+    </p>
+
+    <pre><code>{`.aviso {
+    background-color: lavender;
+}
+
+.urgente {
+    color: red;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        class="preview-corta"
+        title="Elemento con dos clases"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso urgente">Entrega pendiente.</p>',
+          '.aviso { background-color: lavender; } .urgente { color: red; font-weight: bold; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El párrafo recibe las declaraciones de las dos
+      reglas porque coincide con ambos selectores.
+    </p>
+
+    <h3>4.6. Elegir nombres de clase</h3>
+
+    <p>
+      Utiliza nombres que describan la finalidad
+      del elemento o del estilo.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre recomendable</th>
+          <th>Finalidad</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>.aviso</code></td>
+          <td>Destacar avisos.</td>
+        </tr>
+        <tr>
+          <td><code>.destacado</code></td>
+          <td>Resaltar información.</td>
+        </tr>
+        <tr>
+          <td><code>.boton-principal</code></td>
+          <td>Identificar botones importantes.</td>
+        </tr>
+        <tr>
+          <td><code>.imagen-portada</code></td>
+          <td>Aplicar estilos a imágenes de portada.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Es recomendable utilizar letras minúsculas
+      y separar las palabras mediante guiones.
+    </p>
+
+    <aside class="error">
+
+      <strong>Errores habituales al utilizar clases</strong>
+
+      <div class="comparacion">
+
+        <div>
+          <p class="incorrecto">Incorrecto</p>
+
+          <pre><code>{`<p class=".aviso">Texto</p>`}</code></pre>
+        </div>
+
+        <div>
+          <p class="correcto">Correcto</p>
+
+          <pre><code>{`<p class="aviso">Texto</p>`}</code></pre>
+        </div>
+
+      </div>
+
+      <p>
+        El punto solamente se escribe en el selector CSS.
+        No debe formar parte del nombre de clase que
+        pretendemos seleccionar en este ejemplo.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>Partimos de este documento HTML:</p>
+
+      <pre><code>{`<p>Primer aviso.</p>
+
+<p>Información general.</p>
+
+<p>Segundo aviso.</p>`}</code></pre>
+
+      <p>
+        Modifica el HTML y escribe el CSS necesario
+        para que solamente el primer y el tercer
+        párrafo tengan fondo amarillo y texto azul.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <p class="nombre-archivo">HTML</p>
+
+        <pre><code>{`<p class="aviso">Primer aviso.</p>
+
+<p>Información general.</p>
+
+<p class="aviso">Segundo aviso.</p>`}</code></pre>
+
+        <p class="nombre-archivo">CSS</p>
+
+        <pre><code>{`.aviso {
+    background-color: yellow;
+    color: blue;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       5. SELECTORES DE IDENTIFICADOR
+       ========================================= -->
+
+  <section id="identificadores">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>5. Selectores de identificador</h2></summary>
+
+    <p>
+      En HTML podemos identificar un elemento concreto
+      mediante el atributo <code>id</code>.
+    </p>
+
+    <p>
+      A diferencia de una clase, un identificador
+      debe ser único dentro del documento.
+    </p>
+
+    <h3>5.1. Sintaxis en HTML</h3>
+
+    <pre><code>{`<h1 id="titulo-principal">
+    Mi página web
+</h1>`}</code></pre>
+
+    <h3>5.2. Sintaxis en CSS</h3>
+
+    <p>
+      Para seleccionar un identificador escribimos
+      el símbolo almohadilla <code>#</code>
+      seguido de su nombre.
+    </p>
+
+    <pre><code>{`#titulo-principal {
+    color: purple;
+    text-align: center;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        class="preview-corta"
+        title="Selector de identificador"
+        sandbox=""
+        srcdoc={preview(
+          '<h1 id="titulo-principal">Mi página web</h1>',
+          '#titulo-principal { color: purple; text-align: center; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>5.3. Diferencia entre clase e identificador</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Característica</th>
+          <th>Clase</th>
+          <th>Identificador</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Atributo HTML</td>
+          <td><code>class</code></td>
+          <td><code>id</code></td>
+        </tr>
+        <tr>
+          <td>Símbolo CSS</td>
+          <td><code>.</code></td>
+          <td><code>#</code></td>
+        </tr>
+        <tr>
+          <td>Se puede reutilizar</td>
+          <td>Sí</td>
+          <td>No, debe ser único.</td>
+        </tr>
+        <tr>
+          <td>Ejemplo HTML</td>
+          <td><code>class="aviso"</code></td>
+          <td><code>id="contacto"</code></td>
+        </tr>
+        <tr>
+          <td>Ejemplo CSS</td>
+          <td><code>.aviso</code></td>
+          <td><code>#contacto</code></td>
+        </tr>
+        <tr>
+          <td>Uso habitual</td>
+          <td>Estilos reutilizables.</td>
+          <td>Identificar un elemento concreto.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <h3>5.4. Un elemento puede tener clase e ID</h3>
+
+    <pre><code>{`<p id="aviso-principal" class="aviso">
+    Información importante.
+</p>`}</code></pre>
+
+    <pre><code>{`.aviso {
+    background-color: lavender;
+}
+
+#aviso-principal {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <p>
+      El elemento coincide con los dos selectores.
+      Por tanto, en este ejemplo recibe los estilos
+      de ambas reglas.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>¿Qué debo utilizar normalmente?</strong>
+
+      <p>
+        Para aplicar estilos reutilizables, utiliza clases.
+        Para identificar de manera única un elemento,
+        puedes utilizar un ID.
+      </p>
+
+      <p>
+        No es necesario asignar un identificador diferente
+        a cada elemento que quieras modificar.
+      </p>
+
+    </aside>
+
+    <!-- LABORATORIO 1 -->
+
+    <div
+      class="lab selector-lab"
+      data-selector-lab
+    >
+
+      <h3>Laboratorio 1. Selectores básicos</h3>
+
+      <p>
+        Selecciona una regla CSS y observa qué elementos
+        quedan resaltados.
+      </p>
+
+      <pre><code>{`<h3>Título</h3>
+
+<p>Primer párrafo</p>
+
+<p class="aviso">Segundo párrafo</p>
+
+<a class="aviso">Un enlace</a>
+
+<p id="especial">Tercer párrafo</p>`}</code></pre>
+
+      <label class="control-selector">
+
+        Selector CSS
+
+        <select data-choice>
+
+          <option value="p"
+            data-description="Selecciona los tres párrafos, independientemente de sus clases o identificadores.">
+            p — Todos los párrafos
+          </option>
+
+          <option value="h3"
+            data-description="Selecciona únicamente el encabezado h3.">
+            h3 — Encabezado
+          </option>
+
+          <option value="*"
+            data-description="Selecciona todos los elementos HTML de la demostración.">
+            * — Selector universal
+          </option>
+
+          <option value=".aviso"
+            data-description="Selecciona el segundo párrafo y el enlace porque ambos tienen la clase aviso.">
+            .aviso — Selector de clase
+          </option>
+
+          <option value="#especial"
+            data-description="Selecciona el tercer párrafo porque tiene el identificador especial.">
+            #especial — Selector de ID
+          </option>
+
+        </select>
+
+      </label>
+
+      <div class="lab-output" data-target>
+
+        <h3>Título</h3>
+
+        <p>Primer párrafo</p>
+
+        <p class="aviso">Segundo párrafo</p>
+
+        <a class="aviso">Un enlace</a>
+
+        <p id="especial">Tercer párrafo</p>
+
+      </div>
+
+      <p class="nombre-archivo">CSS aplicado</p>
+
+      <pre><code data-code></code></pre>
+
+      <p data-explanation aria-live="polite"></p>
+
+      <p class="contador" data-count></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       6. AGRUPACIÓN
+       ========================================= -->
+
+  <section id="agrupacion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>6. Agrupación de selectores</h2></summary>
+
+    <p>
+      En ocasiones queremos aplicar exactamente
+      los mismos estilos a diferentes elementos.
+    </p>
+
+    <p>
+      Podemos escribir una regla independiente para
+      cada selector, pero esto produce código repetido.
+    </p>
+
+    <h3>6.1. Sin agrupar selectores</h3>
+
+    <pre><code>{`h1 {
+    color: purple;
+}
+
+h2 {
+    color: purple;
+}
+
+h3 {
+    color: purple;
+}`}</code></pre>
+
+    <h3>6.2. Agrupando selectores</h3>
+
+    <pre><code>{`h1, h2, h3 {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      Las dos formas producen el mismo resultado.
+      La segunda resulta más breve y fácil de mantener.
+    </p>
+
+    <p>
+      La coma permite crear una lista de selectores.
+      Los estilos se aplican a cualquier elemento
+      que coincida con alguno de ellos.
+    </p>
+
+    <h3>6.3. Podemos agrupar diferentes tipos de selectores</h3>
+
+    <pre><code>{`h2, .aviso, #contacto {
+    color: green;
+}`}</code></pre>
+
+    <p>Esta regla selecciona:</p>
+
+    <ul>
+      <li>Todos los encabezados h2.</li>
+      <li>Todos los elementos con clase aviso.</li>
+      <li>El elemento con identificador contacto.</li>
+    </ul>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Agrupación de diferentes selectores"
+        sandbox=""
+        srcdoc={preview(
+          `<h2>Encabezado</h2>
+          <p class="aviso">Párrafo de aviso</p>
+          <p>Párrafo normal</p>
+          <div id="contacto">Contacto</div>`,
+          'h2, .aviso, #contacto { color: green; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <Practice>
+
+      <p>Simplifica el siguiente código:</p>
+
+      <pre><code>{`p {
+    font-size: 18px;
+}
+
+li {
+    font-size: 18px;
+}
+
+a {
+    font-size: 18px;
+}`}</code></pre>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`p, li, a {
+    font-size: 18px;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       7. SELECTORES COMPUESTOS
+       ========================================= -->
+
+  <section id="compuestos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>7. Selectores compuestos</h2></summary>
+
+    <p>
+      Hasta ahora hemos utilizado selectores que
+      comprueban una característica de los elementos:
+      su etiqueta, su clase o su identificador.
+    </p>
+
+    <p>
+      Un selector compuesto permite comprobar
+      varias características del mismo elemento.
+    </p>
+
+    <h3>7.1. Combinar etiqueta y clase</h3>
+
+    <pre><code>{`p.nota {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      Este selector exige dos condiciones al mismo tiempo:
+    </p>
+
+    <ol>
+      <li>El elemento debe ser un párrafo.</li>
+      <li>El elemento debe tener la clase nota.</li>
+    </ol>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{htmlCompuestos}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado de p.nota</span>
+
+      <iframe
+        title="Selector compuesto de etiqueta y clase"
+        sandbox=""
+        srcdoc={preview(
+          htmlCompuestos,
+          'p.nota { color: purple; background-color: lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El div con clase nota no cambia porque,
+      aunque tiene la clase correcta, no es un párrafo.
+    </p>
+
+    <h3>7.2. Combinar varias clases</h3>
+
+    <pre><code>{`<p class="aviso urgente">Primer mensaje</p>
+
+<p class="aviso">Segundo mensaje</p>
+
+<p class="urgente">Tercer mensaje</p>`}</code></pre>
+
+    <pre><code>{`.aviso.urgente {
+    color: red;
+    background-color: yellow;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Selector compuesto con dos clases"
+        sandbox=""
+        srcdoc={preview(
+          `<p class="aviso urgente">Primer mensaje</p>
+          <p class="aviso">Segundo mensaje</p>
+          <p class="urgente">Tercer mensaje</p>`,
+          '.aviso.urgente { color: red; background-color: yellow; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Solamente el primer mensaje coincide con
+      el selector porque tiene las dos clases.
+    </p>
+
+    <h3>7.3. La importancia de la coma y el espacio</h3>
+
+    <p>
+      En CSS, introducir o eliminar un espacio
+      puede cambiar completamente el significado
+      de un selector.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>p, .nota</code></td>
+          <td>
+            Todos los párrafos y todos los elementos
+            que tienen la clase nota.
+          </td>
+        </tr>
+
+        <tr>
+          <td><code>p.nota</code></td>
+          <td>
+            Párrafos que tienen la clase nota.
+          </td>
+        </tr>
+
+        <tr>
+          <td><code>p .nota</code></td>
+          <td>
+            Elementos con clase nota que se encuentran
+            dentro de un párrafo.
+          </td>
+        </tr>
+
+        <tr>
+          <td><code>.aviso.urgente</code></td>
+          <td>
+            Elementos que tienen ambas clases.
+          </td>
+        </tr>
+
+        <tr>
+          <td><code>.aviso .urgente</code></td>
+          <td>
+            Elementos con clase urgente situados
+            dentro de otro elemento con clase aviso.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <!-- LABORATORIO 2 -->
+
+    <div class="lab selector-lab" data-selector-lab>
+
+      <h3>Laboratorio 2. Coma, espacio o condiciones juntas</h3>
+
+      <pre><code>{htmlCompuestos}</code></pre>
+
+      <label class="control-selector">
+
+        Elige un selector
+
+        <select data-choice>
+
+          <option value="p, .nota"
+            data-description="Selecciona todos los párrafos y todos los elementos con clase nota.">
+            p, .nota
+          </option>
+
+          <option value="p.nota"
+            data-description="Selecciona únicamente el párrafo que tiene la clase nota.">
+            p.nota
+          </option>
+
+          <option value="p .nota"
+            data-description="Selecciona el span con clase nota que está dentro de un párrafo.">
+            p .nota
+          </option>
+
+          <option value=".nota"
+            data-description="Selecciona cualquier elemento con clase nota, independientemente de su etiqueta.">
+            .nota
+          </option>
+
+        </select>
+
+      </label>
+
+      <div class="lab-output" data-target>
+
+        <p class="nota">Párrafo con clase nota.</p>
+
+        <p>Párrafo sin clase.</p>
+
+        <div class="nota">Div con clase nota.</div>
+
+        <p>
+          Texto con
+          <span class="nota">una nota interna</span>.
+        </p>
+
+      </div>
+
+      <pre><code data-code></code></pre>
+
+      <p data-explanation aria-live="polite"></p>
+
+      <p class="contador" data-count></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Recuerda</strong>
+
+      <ul>
+        <li>Coma: diferentes alternativas.</li>
+        <li>Sin espacio: condiciones sobre el mismo elemento.</li>
+        <li>Con espacio: relación entre elementos.</li>
+      </ul>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       8. RELACIONES HTML
+       ========================================= -->
+
+  <section id="relaciones">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>8. Relaciones entre elementos HTML</h2></summary>
+
+    <p>
+      Antes de estudiar los selectores contextuales,
+      necesitamos comprender cómo se organizan
+      los elementos dentro de un documento HTML.
+    </p>
+
+    <p>
+      Los elementos pueden contener otros elementos.
+      De esta manera se establece una estructura
+      jerárquica que podemos representar como un árbol.
+    </p>
+
+    <pre><code>{htmlCombinadores}</code></pre>
+
+    <div class="arbol-html">
+
+      <svg
+        viewBox="0 0 640 300"
+        role="img"
+        aria-labelledby="titulo-arbol descripcion-arbol"
+      >
+
+        <title id="titulo-arbol">
+          Árbol de relaciones entre elementos HTML
+        </title>
+
+        <desc id="descripcion-arbol">
+          Article contiene directamente un h2,
+          un primer párrafo, un div y un tercer párrafo.
+          El div contiene un segundo párrafo.
+        </desc>
+
+        <g
+          stroke="#9c90aa"
+          stroke-width="2"
+          fill="none"
+        >
+          <path d="M320 58 V90 H85 V120" />
+          <path d="M245 90 V120" />
+          <path d="M405 90 V120" />
+          <path d="M320 90 H555 V120" />
+          <path d="M405 165 V220" />
+        </g>
+
+        <rect
+          x="250" y="12"
+          width="140" height="46"
+          rx="4"
+          fill="#F2EBFA"
+          stroke="#6D3FA9"
+        />
+
+        <text x="320" y="40" text-anchor="middle">
+          article
+        </text>
+
+        <g fill="#FCEAF3" stroke="#BC4781">
+
+          <rect x="20" y="120" width="130" height="45" rx="4" />
+
+          <rect x="180" y="120" width="130" height="45" rx="4" />
+
+          <rect x="340" y="120" width="130" height="45" rx="4" />
+
+          <rect x="490" y="120" width="130" height="45" rx="4" />
+
+        </g>
+
+        <text x="85" y="148" text-anchor="middle">
+          h2
+        </text>
+
+        <text x="245" y="148" text-anchor="middle">
+          p
+        </text>
+
+        <text x="405" y="148" text-anchor="middle">
+          div
+        </text>
+
+        <text x="555" y="148" text-anchor="middle">
+          p
+        </text>
+
+        <rect
+          x="340" y="220"
+          width="130" height="45"
+          rx="4"
+          fill="#E9F6EF"
+          stroke="#24856A"
+        />
+
+        <text x="405" y="248" text-anchor="middle">
+          p
+        </text>
+
+        <g font-size="12">
+
+          <text x="85" y="185" text-anchor="middle">
+            Título
+          </text>
+
+          <text x="245" y="185" text-anchor="middle">
+            Primer párrafo
+          </text>
+
+          <text x="555" y="185" text-anchor="middle">
+            Tercer párrafo
+          </text>
+
+          <text x="405" y="285" text-anchor="middle">
+            Segundo párrafo
+          </text>
+
+        </g>
+
+      </svg>
+
+    </div>
+
+    <h3>8.1. Elemento padre</h3>
+
+    <p>
+      Un elemento es padre de otro cuando
+      lo contiene directamente.
+    </p>
+
+    <p>
+      En nuestro ejemplo, article es el padre
+      del encabezado h2, del primer párrafo,
+      del div y del tercer párrafo.
+    </p>
+
+    <h3>8.2. Elemento hijo</h3>
+
+    <p>
+      Un elemento es hijo de otro cuando está
+      situado directamente dentro de él.
+    </p>
+
+    <p>
+      El segundo párrafo es hijo del div,
+      pero no es hijo directo del article.
+    </p>
+
+    <h3>8.3. Elemento descendiente</h3>
+
+    <p>
+      Un descendiente es cualquier elemento situado
+      dentro de otro, independientemente del número
+      de niveles que existan entre ambos.
+    </p>
+
+    <p>
+      Los tres párrafos son descendientes del article.
+      Sin embargo, solamente el primero y el tercero
+      son hijos directos.
+    </p>
+
+    <h3>8.4. Elementos hermanos</h3>
+
+    <p>
+      Dos elementos son hermanos cuando tienen
+      el mismo elemento padre.
+    </p>
+
+    <p>
+      El encabezado h2, el primer párrafo,
+      el div y el tercer párrafo son hermanos.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Hijo y descendiente no significan lo mismo</strong>
+
+      <p>
+        Todos los hijos son descendientes,
+        pero no todos los descendientes son hijos directos.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>Observa la siguiente estructura:</p>
+
+      <pre><code>{`<section>
+    <h2>Productos</h2>
+
+    <div>
+        <p>Producto 1</p>
+        <p>Producto 2</p>
+    </div>
+</section>`}</code></pre>
+
+      <ol>
+        <li>¿Quién es el padre de los párrafos?</li>
+        <li>¿Son los párrafos hijos directos de section?</li>
+        <li>¿Son descendientes de section?</li>
+        <li>¿Son hermanos los dos párrafos?</li>
+      </ol>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <ol>
+          <li>El elemento div.</li>
+          <li>No.</li>
+          <li>Sí, están situados dentro de section.</li>
+          <li>Sí, comparten el mismo padre.</li>
+        </ol>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       9. COMBINADORES
+       ========================================= -->
+
+  <section id="combinadores">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>9. Selectores contextuales y combinadores</h2></summary>
+
+    <p>
+      Los selectores contextuales permiten seleccionar
+      elementos teniendo en cuenta su posición o
+      su relación con otros elementos HTML.
+    </p>
+
+    <p>
+      Para expresar estas relaciones utilizamos
+      los <strong>combinadores</strong>.
+    </p>
+
+    <h3>9.1. Selector descendiente: espacio</h3>
+
+    <p>
+      El espacio entre dos selectores indica que
+      queremos seleccionar elementos situados
+      dentro de otros elementos.
+    </p>
+
+    <pre><code>{`article p {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      Se interpreta como todos los párrafos que
+      están dentro de un article, aunque existan
+      otros elementos intermedios.
+    </p>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Resultado de article p
+      </span>
+
+      <iframe
+        title="Combinador descendiente"
+        sandbox=""
+        srcdoc={preview(
+          htmlCombinadores,
+          'article p { color: purple; background-color: lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Se seleccionan los tres párrafos.
+    </p>
+
+    <h3>9.2. Selector de hijo directo: &gt;</h3>
+
+    <p>
+      El símbolo <code>&gt;</code> permite seleccionar
+      únicamente los elementos que son hijos directos
+      de otro elemento.
+    </p>
+
+    <pre><code>{`article > p {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Resultado de article &gt; p
+      </span>
+
+      <iframe
+        title="Combinador de hijo directo"
+        sandbox=""
+        srcdoc={preview(
+          htmlCombinadores,
+          'article > p { color: purple; background-color: lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Se seleccionan el primer y el tercer párrafo.
+      El segundo no se modifica porque su padre
+      inmediato es el div.
+    </p>
+
+    <h3>9.3. Selector de hermano adyacente: +</h3>
+
+    <p>
+      El símbolo <code>+</code> selecciona un elemento
+      que aparece inmediatamente después de otro
+      y comparte con él el mismo padre.
+    </p>
+
+    <pre><code>{`h2 + p {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Resultado de h2 + p
+      </span>
+
+      <iframe
+        title="Combinador de hermano adyacente"
+        sandbox=""
+        srcdoc={preview(
+          htmlCombinadores,
+          'h2 + p { color: purple; background-color: lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Solamente se selecciona el primer párrafo,
+      porque es el hermano situado inmediatamente
+      después del encabezado h2.
+    </p>
+
+    <h3>9.4. Selector de hermanos posteriores: ~</h3>
+
+    <p>
+      El símbolo <code>~</code> permite seleccionar
+      todos los hermanos posteriores que coinciden
+      con el segundo selector.
+    </p>
+
+    <p>
+      No es necesario que aparezcan inmediatamente
+      después. Pueden existir otros elementos entre ellos.
+    </p>
+
+    <pre><code>{`h2 ~ p {
+    color: purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Resultado de h2 ~ p
+      </span>
+
+      <iframe
+        title="Combinador de hermanos posteriores"
+        sandbox=""
+        srcdoc={preview(
+          htmlCombinadores,
+          'h2 ~ p { color: purple; background-color: lavender; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Se seleccionan el primer y el tercer párrafo.
+      Ambos son hermanos del h2 y aparecen después de él.
+    </p>
+
+    <p>
+      El segundo párrafo no coincide porque
+      pertenece al interior del div y, por tanto,
+      tiene un padre diferente.
+    </p>
+
+    <h3>9.5. Resumen de combinadores</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Símbolo</th>
+          <th>Ejemplo</th>
+          <th>Relación</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Espacio</td>
+          <td><code>div p</code></td>
+          <td>Descendientes.</td>
+        </tr>
+        <tr>
+          <td><code>&gt;</code></td>
+          <td><code>div &gt; p</code></td>
+          <td>Hijos directos.</td>
+        </tr>
+        <tr>
+          <td><code>+</code></td>
+          <td><code>h2 + p</code></td>
+          <td>Hermano inmediatamente posterior.</td>
+        </tr>
+        <tr>
+          <td><code>~</code></td>
+          <td><code>h2 ~ p</code></td>
+          <td>Hermanos posteriores.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <!-- LABORATORIO 3 -->
+
+    <div class="lab selector-lab" data-selector-lab>
+
+      <h3>Laboratorio 3. Combinadores CSS</h3>
+
+      <p>
+        Prueba los cuatro combinadores sobre
+        la misma estructura HTML.
+      </p>
+
+      <pre><code>{htmlCombinadores}</code></pre>
+
+      <label class="control-selector">
+
+        Selecciona una regla
+
+        <select data-choice>
+
+          <option value="article p"
+            data-description="Selecciona los tres párrafos porque todos son descendientes de article.">
+            article p — Descendientes
+          </option>
+
+          <option value="article > p"
+            data-description="Selecciona el primer y el tercer párrafo, hijos directos de article.">
+            article &gt; p — Hijos directos
+          </option>
+
+          <option value="h2 + p"
+            data-description="Selecciona únicamente el párrafo hermano inmediatamente posterior a h2.">
+            h2 + p — Hermano adyacente
+          </option>
+
+          <option value="h2 ~ p"
+            data-description="Selecciona los párrafos hermanos posteriores al encabezado.">
+            h2 ~ p — Hermanos posteriores
+          </option>
+
+        </select>
+
+      </label>
+
+      <div class="lab-output" data-target>
+
+        <article class="estructura-article">
+
+          <span class="etiqueta-estructura">
+            article
+          </span>
+
+          <h2>Noticias</h2>
+
+          <p>Primer párrafo</p>
+
+          <div class="estructura-div">
+
+            <span class="etiqueta-estructura">
+              div
+            </span>
+
+            <p>Segundo párrafo</p>
+
+          </div>
+
+          <p>Tercer párrafo</p>
+
+        </article>
+
+      </div>
+
+      <pre><code data-code></code></pre>
+
+      <p data-explanation aria-live="polite"></p>
+
+      <p class="contador" data-count></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Sobre los selectores anidados</strong>
+
+      <p>
+        Algunos materiales formativos utilizan el término
+        selectores anidados para referirse a selectores
+        contextuales, como <code>article p</code>.
+      </p>
+
+      <p>
+        No debemos confundir este concepto con CSS Nesting,
+        que es una sintaxis moderna que permite escribir
+        determinadas reglas CSS dentro de otras.
+        Estudiaremos ahora únicamente los combinadores.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       10. SELECTORES DE ATRIBUTO
+       ========================================= -->
+
+  <section id="atributos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>10. Selectores de atributo</h2></summary>
+
+    <p>
+      Los elementos HTML pueden tener atributos
+      que aportan información adicional.
+    </p>
+
+    <pre><code>{`<input type="email">
+
+<a href="documento.pdf">Descargar documento</a>
+
+<button disabled>Enviar</button>`}</code></pre>
+
+    <p>
+      En estos ejemplos aparecen los atributos
+      type, href y disabled.
+    </p>
+
+    <p>
+      CSS permite seleccionar elementos según
+      los atributos que tienen o sus valores.
+      Para hacerlo utilizamos corchetes.
+    </p>
+
+    <h3>10.1. Seleccionar por la presencia de un atributo</h3>
+
+    <pre><code>{`[disabled] {
+    background-color: lightgray;
+}`}</code></pre>
+
+    <p>
+      Selecciona cualquier elemento que tenga
+      el atributo disabled.
+    </p>
+
+    <p>
+      El selector no desactiva ningún elemento.
+      Solamente aplica estilos a los elementos
+      que ya tienen ese atributo.
+    </p>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        class="preview-corta"
+        title="Selector de atributo disabled"
+        sandbox=""
+        srcdoc={preview(
+          '<button>Enviar</button> <button disabled>No disponible</button>',
+          '[disabled] { background-color: lightgray; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>10.2. Seleccionar por un valor concreto</h3>
+
+    <pre><code>{`input[type="email"] {
+    background-color: lavender;
+}`}</code></pre>
+
+    <p>
+      Selecciona los elementos input cuyo atributo
+      type tiene exactamente el valor email.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<label>
+    Nombre
+    <input type="text">
+</label>
+
+<label>
+    Correo electrónico
+    <input type="email">
+</label>
+
+<label>
+    Contraseña
+    <input type="password">
+</label>`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <div class="demo-atributos">
+
+        <label>
+          Nombre
+          <input type="text" />
+        </label>
+
+        <label>
+          Correo electrónico
+          <input type="email" />
+        </label>
+
+        <label>
+          Contraseña
+          <input type="password" />
+        </label>
+
+      </div>
+
+    </div>
+
+    <p>
+      Solamente cambia el fondo del campo
+      de correo electrónico.
+    </p>
+
+    <h3>10.3. Seleccionar enlaces por sus atributos</h3>
+
+    <pre><code>{`a[target="_blank"] {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <p>
+      Selecciona los enlaces cuyo atributo target
+      tiene el valor _blank.
+    </p>
+
+    <pre><code>{`<a href="contacto.html">Contacto</a>
+
+<a href="https://example.com" target="_blank">
+    Página externa
+</a>`}</code></pre>
+
+    <div class="resultado demo-enlaces">
+
+      <span class="resultado-label">Resultado</span>
+
+      <p>
+        <a href="#atributos">Contacto</a>
+      </p>
+
+      <p>
+        <a
+          href="https://example.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Página externa
+        </a>
+      </p>
+
+    </div>
+
+    <h3>10.4. Otros selectores de atributo</h3>
+
+    <p>
+      También podemos comprobar si el valor de un
+      atributo empieza, termina o contiene
+      determinados caracteres.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>[atributo]</code></td>
+          <td>El atributo existe.</td>
+        </tr>
+        <tr>
+          <td><code>[atributo="valor"]</code></td>
+          <td>Coincide con el valor exacto.</td>
+        </tr>
+        <tr>
+          <td><code>[atributo^="valor"]</code></td>
+          <td>Empieza por ese valor.</td>
+        </tr>
+        <tr>
+          <td><code>[atributo$="valor"]</code></td>
+          <td>Termina con ese valor.</td>
+        </tr>
+        <tr>
+          <td><code>[atributo*="valor"]</code></td>
+          <td>Contiene esa cadena de caracteres.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <details>
+
+      <summary>Ampliación: ejemplos con enlaces</summary>
+
+      <pre><code>{`/* Enlaces cuyo href empieza por https */
+a[href^="https"] {
+    color: green;
+}
+
+/* Enlaces cuyo href termina en .pdf */
+a[href$=".pdf"] {
+    font-weight: bold;
+}
+
+/* Enlaces cuyo href contiene la palabra curso */
+a[href*="curso"] {
+    color: purple;
+}`}</code></pre>
+
+    </details>
+
+    <Practice>
+
+      <p>
+        Escribe una regla CSS que aplique un fondo
+        amarillo únicamente a los campos
+        <code>input</code> de tipo password.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`input[type="password"] {
+    background-color: yellow;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       11. PSEUDOCLASES
+       ========================================= -->
+
+  <section id="pseudoclases">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>11. Pseudoclases</h2></summary>
+
+    <p>
+      Una pseudoclase permite seleccionar elementos
+      según un estado, una posición o una condición
+      que puede reconocer el navegador.
+    </p>
+
+    <p>
+      Hasta ahora utilizábamos clases que asignábamos
+      nosotros manualmente mediante class.
+    </p>
+
+    <p>
+      Las pseudoclases permiten seleccionar elementos
+      sin necesidad de añadir una clase HTML
+      cada vez que cambia su estado.
+    </p>
+
+    <h3>11.1. Sintaxis de una pseudoclase</h3>
+
+    <pre><code>{`selector:pseudoclase {
+    propiedad: valor;
+}`}</code></pre>
+
+    <p>
+      Se identifican porque utilizan un signo
+      de dos puntos <code>:</code> delante de su nombre.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Clase y pseudoclase no son lo mismo</strong>
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Clase</th>
+            <th>Pseudoclase</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td><code>.aviso</code></td>
+            <td><code>:hover</code></td>
+          </tr>
+          <tr>
+            <td>La asignamos desde HTML.</td>
+            <td>CSS comprueba una condición.</td>
+          </tr>
+          <tr>
+            <td>Utiliza un punto.</td>
+            <td>Utiliza un signo de dos puntos.</td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </aside>
+
+    <h3>11.2. Pseudoclase :hover</h3>
+
+    <p>
+      Se aplica cuando el puntero se sitúa
+      sobre un elemento.
+    </p>
+
+    <p>
+      Es habitual utilizarla para modificar
+      el aspecto de enlaces y botones.
+    </p>
+
+    <pre><code>{`<button>Consultar información</button>`}</code></pre>
+
+    <pre><code>{`button {
+    background-color: lavender;
+    color: purple;
+}
+
+button:hover {
+    background-color: purple;
+    color: white;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Pasa el puntero sobre el botón
+      </span>
+
+      <div class="demo-hover">
+
+        <button type="button">
+          Consultar información
+        </button>
+
+      </div>
+
+    </div>
+
+    <p>
+      Cuando el puntero abandona el botón,
+      este recupera su estado normal.
+    </p>
+
+    <p>
+      No debemos depender exclusivamente de hover
+      para proporcionar información importante,
+      porque los dispositivos táctiles no tienen
+      necesariamente un puntero equivalente.
+    </p>
+
+    <h3>11.3. Pseudoclase :focus</h3>
+
+    <p>
+      Se aplica cuando un elemento recibe el foco.
+    </p>
+
+    <p>
+      Por ejemplo, cuando hacemos clic dentro
+      de un campo de formulario o llegamos a
+      él mediante la tecla Tab.
+    </p>
+
+    <pre><code>{`input:focus {
+    background-color: lavender;
+    outline: 2px solid purple;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Haz clic o utiliza la tecla Tab
+      </span>
+
+      <div class="demo-focus">
+
+        <label>
+          Nombre
+          <input type="text" placeholder="Escribe tu nombre" />
+        </label>
+
+        <label>
+          Apellidos
+          <input type="text" placeholder="Escribe tus apellidos" />
+        </label>
+
+      </div>
+
+    </div>
+
+    <p>
+      El campo que recibe el foco cambia de fondo
+      y muestra un contorno.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Accesibilidad</strong>
+
+      <p>
+        Los indicadores de foco permiten saber qué
+        elemento estamos utilizando al navegar
+        mediante el teclado.
+      </p>
+
+      <p>
+        No elimines el contorno del foco sin proporcionar
+        un indicador alternativo visible.
+      </p>
+
+    </aside>
+
+    <h3>11.4. Pseudoclase :active</h3>
+
+    <p>
+      Se aplica durante la activación de un elemento,
+      por ejemplo mientras mantenemos pulsado un botón
+      con el puntero.
+    </p>
+
+    <pre><code>{`button:active {
+    background-color: green;
+    color: white;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">
+        Mantén pulsado el botón
+      </span>
+
+      <div class="demo-active">
+
+        <button type="button">
+          Mantén pulsado
+        </button>
+
+      </div>
+
+    </div>
+
+    <h3>11.5. Pseudoclases de enlaces</h3>
+
+    <p>
+      Los enlaces pueden presentar diferentes estados.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Pseudoclase</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>:link</code></td>
+          <td>Enlace que no se ha visitado.</td>
+        </tr>
+        <tr>
+          <td><code>:visited</code></td>
+          <td>Enlace visitado.</td>
+        </tr>
+        <tr>
+          <td><code>:hover</code></td>
+          <td>Puntero situado sobre el enlace.</td>
+        </tr>
+        <tr>
+          <td><code>:active</code></td>
+          <td>Enlace durante su activación.</td>
+        </tr>
+        <tr>
+          <td><code>:focus</code></td>
+          <td>Enlace que tiene el foco.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <pre><code>{`a:link {
+    color: blue;
+}
+
+a:visited {
+    color: purple;
+}
+
+a:hover {
+    color: green;
+}
+
+a:active {
+    color: red;
+}
+
+a:focus-visible {
+    outline: 2px solid purple;
+}`}</code></pre>
+
+    <p>
+      Los navegadores limitan los estilos permitidos
+      en :visited por motivos de privacidad.
+      Cambiar el color del enlace es un uso habitual.
+    </p>
+
+    <!-- PSEUDOCLASES DE POSICIÓN -->
+
+    <h3>11.6. Pseudoclases relacionadas con la posición</h3>
+
+    <p>
+      Estas pseudoclases son especialmente útiles
+      para trabajar con listas y tablas.
+    </p>
+
+    <h4>:first-child</h4>
+
+    <p>
+      Selecciona un elemento cuando ocupa la primera
+      posición entre los hijos de su padre.
+    </p>
+
+    <pre><code>{`<ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+</ul>`}</code></pre>
+
+    <pre><code>{`li:first-child {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <ul class="demo-first-child">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+
+    </div>
+
+    <p>
+      Solamente se selecciona el primer elemento
+      de la lista.
+    </p>
+
+    <h4>:last-child</h4>
+
+    <p>
+      Selecciona un elemento cuando ocupa
+      la última posición entre los hijos de su padre.
+    </p>
+
+    <pre><code>{`li:last-child {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <ul class="demo-last-child">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+
+    </div>
+
+    <h4>:nth-child()</h4>
+
+    <p>
+      Permite seleccionar un elemento según
+      la posición que ocupa entre sus hermanos.
+    </p>
+
+    <p>
+      Las posiciones comienzan en 1, no en 0.
+    </p>
+
+    <pre><code>{`li:nth-child(2) {
+    background-color: lavender;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <ul class="demo-nth-child">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+
+    </div>
+
+    <p>
+      Se selecciona el elemento que ocupa
+      la segunda posición de la lista.
+    </p>
+
+    <h4>Seleccionar posiciones pares e impares</h4>
+
+    <p>
+      Podemos utilizar las palabras even y odd
+      para seleccionar grupos de posiciones.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Expresión</th>
+          <th>Posiciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>:nth-child(even)</code></td>
+          <td>2, 4, 6, 8...</td>
+        </tr>
+        <tr>
+          <td><code>:nth-child(odd)</code></td>
+          <td>1, 3, 5, 7...</td>
+        </tr>
+        <tr>
+          <td><code>:nth-child(3)</code></td>
+          <td>Solamente la tercera.</td>
+        </tr>
+        <tr>
+          <td><code>:nth-child(3n)</code></td>
+          <td>3, 6, 9, 12...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <pre><code>{`li:nth-child(even) {
+    background-color: #F2EBFA;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <ul class="demo-even">
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+        <li>Elemento 4</li>
+        <li>Elemento 5</li>
+        <li>Elemento 6</li>
+      </ul>
+
+    </div>
+
+    <h3>11.7. Diferencia entre :first-child y :first-of-type</h3>
+
+    <p>
+      Es importante distinguir estas dos pseudoclases,
+      porque no siempre seleccionan el mismo elemento.
+    </p>
+
+    <pre><code>{`<section>
+    <h2>Título</h2>
+    <p>Primer párrafo</p>
+    <p>Segundo párrafo</p>
+</section>`}</code></pre>
+
+    <div class="comparacion">
+
+      <div>
+
+        <pre><code>{`p:first-child {
+    color: red;
+}`}</code></pre>
+
+        <div class="resultado">
+
+          <iframe
+            title="Resultado de p:first-child"
+            sandbox=""
+            srcdoc={preview(
+              '<section><h2>Título</h2><p>Primer párrafo</p><p>Segundo párrafo</p></section>',
+              'p:first-child { color: red; }'
+            )}
+          ></iframe>
+
+        </div>
+
+        <p>
+          No selecciona ningún párrafo porque
+          el primer hijo es h2.
+        </p>
+
+      </div>
+
+      <div>
+
+        <pre><code>{`p:first-of-type {
+    color: red;
+}`}</code></pre>
+
+        <div class="resultado">
+
+          <iframe
+            title="Resultado de p:first-of-type"
+            sandbox=""
+            srcdoc={preview(
+              '<section><h2>Título</h2><p>Primer párrafo</p><p>Segundo párrafo</p></section>',
+              'p:first-of-type { color: red; }'
+            )}
+          ></iframe>
+
+        </div>
+
+        <p>
+          Selecciona el primer párrafo porque
+          es el primer elemento de su tipo.
+        </p>
+
+      </div>
+
+    </div>
+
+    <p>
+      Del mismo modo, <code>:last-child</code>
+      comprueba la última posición entre todos los hermanos,
+      mientras que <code>:last-of-type</code>
+      comprueba la última posición entre los hermanos
+      del mismo tipo de etiqueta.
+    </p>
+
+    <!-- PSEUDOCLASES EN TABLAS -->
+
+    <h3>11.8. Aplicar pseudoclases a las tablas</h3>
+
+    <p>
+      Una tabla HTML está formada por filas
+      representadas mediante tr.
+    </p>
+
+    <p>
+      Dentro de cada fila encontramos celdas,
+      representadas mediante td o th.
+    </p>
+
+    <pre><code>{`<table>
+    <tr>
+        <td>A1</td>
+        <td>B1</td>
+        <td>C1</td>
+    </tr>
+
+    <tr>
+        <td>A2</td>
+        <td>B2</td>
+        <td>C2</td>
+    </tr>
+</table>`}</code></pre>
+
+    <p>
+      Cada fila es el elemento padre de sus celdas.
+      Por tanto, podemos seleccionar la primera
+      o la última celda de cada fila.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Qué selecciona</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>td:first-child</code></td>
+          <td>Primera celda td de cada fila, si es su primer hijo.</td>
+        </tr>
+        <tr>
+          <td><code>td:last-child</code></td>
+          <td>Última celda td de cada fila, si es su último hijo.</td>
+        </tr>
+        <tr>
+          <td><code>td:nth-child(2)</code></td>
+          <td>Celda td situada en segunda posición.</td>
+        </tr>
+        <tr>
+          <td><code>tr:nth-child(even)</code></td>
+          <td>Filas situadas en posiciones pares dentro de su grupo.</td>
+        </tr>
+        <tr>
+          <td><code>tr:nth-child(odd)</code></td>
+          <td>Filas situadas en posiciones impares dentro de su grupo.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <!-- LABORATORIO 4 -->
+
+    <div class="lab selector-lab" data-selector-lab>
+
+      <h3>Laboratorio 4. Pseudoclases en tablas</h3>
+
+      <p>
+        Selecciona una regla y comprueba qué celdas
+        o filas modifica.
+      </p>
+
+      <label class="control-selector">
+
+        Pseudoclase
+
+        <select data-choice>
+
+          <option value="td:first-child"
+            data-description="Selecciona la primera celda td de cada fila.">
+            Primera celda de cada fila
+          </option>
+
+          <option value="td:last-child"
+            data-description="Selecciona la última celda td de cada fila.">
+            Última celda de cada fila
+          </option>
+
+          <option value="td:nth-child(2)"
+            data-description="Selecciona la celda situada en segunda posición de cada fila.">
+            Segunda celda
+          </option>
+
+          <option value="tr:nth-child(even) td"
+            data-description="Selecciona las celdas de las filas pares.">
+            Filas pares
+          </option>
+
+          <option value="tr:nth-child(odd) td"
+            data-description="Selecciona las celdas de las filas impares.">
+            Filas impares
+          </option>
+
+          <option value="td:nth-child(even)"
+            data-description="Selecciona las celdas situadas en las posiciones 2 y 4 de cada fila.">
+            Columnas pares
+          </option>
+
+        </select>
+
+      </label>
+
+      <div class="lab-output" data-target>
+
+        <table class="tabla-laboratorio">
+
+          <tbody>
+
+            {[1, 2, 3].map(fila => (
+              <tr>
+                {['A', 'B', 'C', 'D'].map(columna => (
+                  <td>{columna}{fila}</td>
+                ))}
+              </tr>
+            ))}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <pre><code data-code></code></pre>
+
+      <p data-explanation aria-live="polite"></p>
+
+      <p class="contador" data-count></p>
+
+      <div class="buttons">
+
+        <button type="button" data-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-status role="status"></p>
+
+    </div>
+
+    <p>
+      En esta tabla sencilla todas las filas tienen
+      el mismo número de celdas y no existen combinaciones
+      mediante colspan o rowspan.
+    </p>
+
+    <p>
+      En tablas más complejas, la posición de una celda
+      entre sus hermanos no siempre coincide con su
+      columna visual.
+    </p>
+
+    <!-- FORMULARIOS -->
+
+    <h3>11.9. Pseudoclases de formularios</h3>
+
+    <p>
+      Las pseudoclases también permiten aplicar
+      estilos según el estado de los campos
+      de un formulario.
+    </p>
+
+    <h4>:checked</h4>
+
+    <p>
+      Selecciona casillas de verificación y botones
+      de opción que están marcados.
+    </p>
+
+    <pre><code>{`<input type="checkbox" id="tarea">
+
+<label for="tarea">Tarea terminada</label>`}</code></pre>
+
+    <pre><code>{`input:checked + label {
+    color: green;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado demo-checked">
+
+      <input type="checkbox" id="tarea-demo" />
+
+      <label for="tarea-demo">
+        Tarea terminada
+      </label>
+
+    </div>
+
+    <p>
+      En este ejemplo combinamos la pseudoclase
+      :checked con el combinador + para modificar
+      la etiqueta label situada inmediatamente
+      después del campo marcado.
+    </p>
+
+    <h4>:disabled</h4>
+
+    <p>
+      Selecciona controles de formulario que se
+      encuentran deshabilitados.
+    </p>
+
+    <pre><code>{`button:disabled {
+    background-color: lightgray;
+    color: gray;
+}`}</code></pre>
+
+    <div class="resultado demo-disabled">
+
+      <button type="button">
+        Disponible
+      </button>
+
+      <button type="button" disabled>
+        No disponible
+      </button>
+
+    </div>
+
+    <h4>:required</h4>
+
+    <p>
+      Selecciona campos de formulario obligatorios.
+    </p>
+
+    <pre><code>{`input:required {
+    border: 2px solid purple;
+}`}</code></pre>
+
+    <div class="resultado demo-required">
+
+      <label>
+        Nombre obligatorio
+        <input type="text" required />
+      </label>
+
+      <label>
+        Apellidos opcionales
+        <input type="text" />
+      </label>
+
+    </div>
+
+    <h4>:valid e :invalid</h4>
+
+    <p>
+      Permiten seleccionar campos según si su valor
+      cumple las restricciones de validación HTML.
+    </p>
+
+    <pre><code>{`input:valid {
+    border: 2px solid green;
+}
+
+input:invalid {
+    border: 2px solid red;
+}`}</code></pre>
+
+    <div class="resultado demo-validacion">
+
+      <label>
+        Correo electrónico obligatorio
+        <input
+          type="email"
+          required
+          placeholder="nombre@ejemplo.es"
+        />
+      </label>
+
+      <p class="ayuda">
+        Prueba primero con una palabra sin arroba
+        y después con nombre@ejemplo.es.
+      </p>
+
+    </div>
+
+    <p>
+      El navegador comprobará el formato del campo.
+      Esto no garantiza que la dirección de correo
+      exista realmente.
+    </p>
+
+    <h3>11.10. Pseudoclase de negación :not()</h3>
+
+    <p>
+      Permite seleccionar elementos que no coinciden
+      con la condición indicada entre paréntesis.
+    </p>
+
+    <pre><code>{`p:not(.destacado) {
+    color: gray;
+}`}</code></pre>
+
+    <p>
+      Selecciona los párrafos que no tienen
+      la clase destacado.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        title="Ejemplo de pseudoclase de negación"
+        sandbox=""
+        srcdoc={preview(
+          `<p>Párrafo normal</p>
+          <p class="destacado">Párrafo destacado</p>
+          <p>Otro párrafo normal</p>`,
+          'p:not(.destacado) { color: gray; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <Practice>
+
+      <p>Escribe los selectores necesarios para:</p>
+
+      <ol>
+        <li>
+          Cambiar el color de un enlace cuando
+          pasamos el puntero.
+        </li>
+        <li>
+          Modificar la última celda de cada fila.
+        </li>
+        <li>
+          Aplicar un fondo a las filas impares.
+        </li>
+        <li>
+          Modificar los campos de formulario
+          que tienen el foco.
+        </li>
+      </ol>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`a:hover {
+    color: purple;
+}
+
+td:last-child {
+    color: red;
+}
+
+tr:nth-child(odd) {
+    background-color: lavender;
+}
+
+input:focus {
+    background-color: lightyellow;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       12. PSEUDOELEMENTOS
+       ========================================= -->
+
+  <section id="pseudoelementos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>12. Pseudoelementos</h2></summary>
+
+    <p>
+      Los pseudoelementos permiten aplicar estilos
+      a determinadas partes de un elemento o
+      generar contenido visual asociado a él.
+    </p>
+
+    <p>
+      Por ejemplo, podemos cambiar el tamaño de
+      la primera letra de un párrafo sin necesidad
+      de añadir una etiqueta HTML alrededor de ella.
+    </p>
+
+    <h3>12.1. Sintaxis</h3>
+
+    <pre><code>{`selector::pseudoelemento {
+    propiedad: valor;
+}`}</code></pre>
+
+    <p>
+      La sintaxis moderna utiliza dos signos
+      de dos puntos consecutivos: <code>::</code>.
+    </p>
+
+    <h3>12.2. Pseudoelemento ::first-letter</h3>
+
+    <p>
+      Permite aplicar estilos a la primera letra
+      de la primera línea de un bloque de texto compatible.
+    </p>
+
+    <pre><code>{`p::first-letter {
+    font-size: 40px;
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado demo-first-letter">
+
+      <p>
+        CSS es un lenguaje de estilos que nos permite
+        controlar la presentación de una página web
+        y personalizar sus elementos.
+      </p>
+
+    </div>
+
+    <p>
+      No hemos añadido ninguna etiqueta alrededor
+      de la letra inicial.
+    </p>
+
+    <h3>12.3. Pseudoelemento ::first-line</h3>
+
+    <p>
+      Permite aplicar determinados estilos
+      a la primera línea visual de un bloque de texto.
+    </p>
+
+    <pre><code>{`p::first-line {
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado demo-first-line">
+
+      <p>
+        Las hojas de estilos permiten separar la
+        presentación del contenido de una página.
+        Podemos utilizar diferentes reglas para
+        controlar los colores, los tamaños y otros
+        aspectos de los documentos HTML.
+      </p>
+
+    </div>
+
+    <p>
+      La primera línea puede cambiar cuando
+      modificamos la anchura de la pantalla.
+      El navegador calcula qué texto ocupa
+      esa primera línea en cada momento.
+    </p>
+
+    <h3>12.4. Pseudoelemento ::before</h3>
+
+    <p>
+      Permite generar contenido antes del contenido
+      original de un elemento.
+    </p>
+
+    <p>
+      Para establecer ese contenido utilizamos
+      la propiedad <code>content</code>.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<p class="nota">
+    Actividad de repaso
+</p>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+
+    <pre><code>{`.nota::before {
+    content: "— ";
+    color: purple;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado demo-before">
+
+      <p class="nota">
+        Actividad de repaso
+      </p>
+
+    </div>
+
+    <p>
+      El guion no está escrito en el documento HTML.
+      Es contenido generado por CSS.
+    </p>
+
+    <h3>12.5. Pseudoelemento ::after</h3>
+
+    <p>
+      Permite generar contenido después
+      del contenido original de un elemento.
+    </p>
+
+    <pre><code>{`<p class="completado">
+    Actividad completada
+</p>`}</code></pre>
+
+    <pre><code>{`.completado::after {
+    content: " ✓";
+    color: green;
+    font-weight: bold;
+}`}</code></pre>
+
+    <div class="resultado demo-after">
+
+      <p class="completado">
+        Actividad completada
+      </p>
+
+    </div>
+
+    <p>
+      La marca de verificación se genera mediante CSS,
+      mientras que la información importante
+      está escrita directamente en el HTML.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Buenas prácticas con ::before y ::after</strong>
+
+      <p>
+        Son útiles para incorporar adornos y detalles
+        visuales.
+      </p>
+
+      <p>
+        No debemos utilizarlos como única fuente de
+        información importante. El contenido esencial
+        debe estar presente en el HTML para conservar
+        su significado aunque CSS no se cargue y
+        facilitar el acceso mediante tecnologías de asistencia.
+      </p>
+
+    </aside>
+
+    <h3>12.6. Pseudoelemento ::placeholder</h3>
+
+    <p>
+      Permite modificar determinados estilos del
+      texto de ayuda que aparece dentro de un
+      campo de formulario.
+    </p>
+
+    <pre><code>{`<input
+    type="email"
+    placeholder="nombre@correo.es"
+>`}</code></pre>
+
+    <pre><code>{`input::placeholder {
+    color: purple;
+    font-style: italic;
+}`}</code></pre>
+
+    <div class="resultado demo-placeholder">
+
+      <label>
+        Correo electrónico
+
+        <input
+          type="email"
+          placeholder="nombre@correo.es"
+        />
+      </label>
+
+    </div>
+
+    <p>
+      El placeholder no sustituye a la etiqueta
+      label que identifica el campo.
+    </p>
+
+    <h3>12.7. Pseudoelemento ::selection</h3>
+
+    <p>
+      Permite personalizar determinados estilos
+      de la parte del texto que selecciona el usuario.
+    </p>
+
+    <pre><code>{`p::selection {
+    background-color: purple;
+    color: white;
+}`}</code></pre>
+
+    <div class="resultado demo-selection">
+
+      <p>
+        Selecciona con el ratón una parte de este texto
+        y observa cómo cambia el color de fondo.
+      </p>
+
+    </div>
+
+    <h3>12.8. Diferencias entre pseudoclases y pseudoelementos</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Característica</th>
+          <th>Pseudoclase</th>
+          <th>Pseudoelemento</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Sintaxis habitual</td>
+          <td><code>:</code></td>
+          <td><code>::</code></td>
+        </tr>
+
+        <tr>
+          <td>Finalidad</td>
+          <td>Estado, posición o condición.</td>
+          <td>Parte de un elemento o contenido generado.</td>
+        </tr>
+
+        <tr>
+          <td>Ejemplo</td>
+          <td><code>p:first-child</code></td>
+          <td><code>p::first-letter</code></td>
+        </tr>
+
+        <tr>
+          <td>Interpretación</td>
+          <td>Un párrafo que es primer hijo.</td>
+          <td>La primera letra de un párrafo.</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <Practice>
+
+      <p>
+        Escribe una regla CSS para que la primera
+        letra de todos los párrafos sea verde y
+        tenga un tamaño de 30px.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`p::first-letter {
+    color: green;
+    font-size: 30px;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       13. CLASIFICACIÓN Y RESUMEN
+       ========================================= -->
+
+  <section id="resumen">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>13. Clasificación de los selectores CSS</h2></summary>
+
+    <p>
+      Ahora que conocemos los diferentes selectores,
+      podemos organizarlos en familias.
+    </p>
+
+    <h3>13.1. Selectores simples</h3>
+
+    <p>
+      Comprueban una característica del elemento.
+    </p>
+
+    <pre><code>{`p
+*
+.aviso
+#contacto
+[type="email"]
+:hover`}</code></pre>
+
+    <p>
+      Los selectores de etiqueta, universales,
+      de clase, ID, atributo y las pseudoclases
+      se consideran selectores simples.
+    </p>
+
+    <h3>13.2. Selectores compuestos</h3>
+
+    <p>
+      Combinan varias condiciones sobre un mismo
+      elemento sin utilizar combinadores.
+    </p>
+
+    <pre><code>{`p.aviso
+
+.aviso.urgente
+
+input[type="email"]
+
+button:hover`}</code></pre>
+
+    <h3>13.3. Selectores complejos o contextuales</h3>
+
+    <p>
+      Expresan relaciones entre elementos utilizando
+      combinadores.
+    </p>
+
+    <pre><code>{`article p
+
+article > p
+
+h2 + p
+
+h2 ~ p`}</code></pre>
+
+    <h3>13.4. Listas de selectores</h3>
+
+    <p>
+      Agrupan selectores mediante comas para compartir
+      las mismas declaraciones.
+    </p>
+
+    <pre><code>{`h1, h2, h3
+
+p, .aviso, #contacto`}</code></pre>
+
+    <aside class="nota-esencial">
+
+      <strong>Terminología del material formativo</strong>
+
+      <p>
+        Algunos manuales presentan una clasificación
+        general entre selectores simples y selectores
+        contextuales.
+      </p>
+
+      <p>
+        La documentación técnica actual utiliza
+        una clasificación más precisa que diferencia
+        selectores simples, compuestos, complejos
+        y listas de selectores.
+      </p>
+
+      <p>
+        Las pseudoclases y los pseudoelementos
+        suelen estudiarse en apartados independientes
+        debido a sus características particulares.
+      </p>
+
+    </aside>
+
+    <h3>13.5. Tabla general de consulta</h3>
+
+    <table class="tabla-resumen">
+
+      <thead>
+        <tr>
+          <th>Selector</th>
+          <th>Qué selecciona</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>*</code></td>
+          <td>Todos los elementos.</td>
+        </tr>
+        <tr>
+          <td><code>p</code></td>
+          <td>Todos los párrafos.</td>
+        </tr>
+        <tr>
+          <td><code>.aviso</code></td>
+          <td>Elementos con clase aviso.</td>
+        </tr>
+        <tr>
+          <td><code>#contacto</code></td>
+          <td>Elemento con ID contacto.</td>
+        </tr>
+        <tr>
+          <td><code>h1, h2</code></td>
+          <td>Encabezados h1 y h2.</td>
+        </tr>
+        <tr>
+          <td><code>p.aviso</code></td>
+          <td>Párrafos con clase aviso.</td>
+        </tr>
+        <tr>
+          <td><code>.aviso.urgente</code></td>
+          <td>Elementos con ambas clases.</td>
+        </tr>
+        <tr>
+          <td><code>div p</code></td>
+          <td>Párrafos descendientes de div.</td>
+        </tr>
+        <tr>
+          <td><code>div &gt; p</code></td>
+          <td>Párrafos hijos directos de div.</td>
+        </tr>
+        <tr>
+          <td><code>h2 + p</code></td>
+          <td>Párrafo hermano inmediatamente posterior.</td>
+        </tr>
+        <tr>
+          <td><code>h2 ~ p</code></td>
+          <td>Párrafos hermanos posteriores.</td>
+        </tr>
+        <tr>
+          <td><code>input[type="email"]</code></td>
+          <td>Campos de correo electrónico.</td>
+        </tr>
+        <tr>
+          <td><code>a:hover</code></td>
+          <td>Enlaces sobre los que está el puntero.</td>
+        </tr>
+        <tr>
+          <td><code>input:focus</code></td>
+          <td>Campos que tienen el foco.</td>
+        </tr>
+        <tr>
+          <td><code>li:first-child</code></td>
+          <td>Elementos li que son primeros hijos.</td>
+        </tr>
+        <tr>
+          <td><code>td:last-child</code></td>
+          <td>Celdas td que son últimos hijos.</td>
+        </tr>
+        <tr>
+          <td><code>tr:nth-child(even)</code></td>
+          <td>Filas en posiciones pares.</td>
+        </tr>
+        <tr>
+          <td><code>p::first-letter</code></td>
+          <td>Primera letra de los párrafos compatibles.</td>
+        </tr>
+        <tr>
+          <td><code>.nota::before</code></td>
+          <td>Contenido generado antes del contenido original.</td>
+        </tr>
+        <tr>
+          <td><code>.nota::after</code></td>
+          <td>Contenido generado después del contenido original.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <h3>13.6. Cómo elegir el selector adecuado</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Si necesitas...</th>
+          <th>Utiliza...</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Modificar todos los elementos de un tipo.</td>
+          <td>Selector de etiqueta.</td>
+        </tr>
+        <tr>
+          <td>Reutilizar un estilo en varios elementos.</td>
+          <td>Selector de clase.</td>
+        </tr>
+        <tr>
+          <td>Identificar un elemento concreto.</td>
+          <td>Selector de ID.</td>
+        </tr>
+        <tr>
+          <td>Compartir estilos entre varios selectores.</td>
+          <td>Lista de selectores.</td>
+        </tr>
+        <tr>
+          <td>Exigir varias condiciones simultáneas.</td>
+          <td>Selector compuesto.</td>
+        </tr>
+        <tr>
+          <td>Seleccionar según la estructura HTML.</td>
+          <td>Combinadores.</td>
+        </tr>
+        <tr>
+          <td>Seleccionar según atributos HTML.</td>
+          <td>Selector de atributo.</td>
+        </tr>
+        <tr>
+          <td>Seleccionar según estados o posiciones.</td>
+          <td>Pseudoclases.</td>
+        </tr>
+        <tr>
+          <td>Modificar partes de un elemento.</td>
+          <td>Pseudoelementos.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       14. PRÁCTICA FINAL
+       ========================================= -->
+
+  <section id="practica-final">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>14. Práctica final: elaboración de tablas con CSS</h2></summary>
+
+    <p>
+      Vamos a aplicar los conocimientos adquiridos
+      sobre selectores de etiqueta, clases y pseudoclases
+      mediante una tabla HTML.
+    </p>
+
+    <h3>Enunciado</h3>
+
+    <p>
+      Crea una tabla HTML de tres filas y cuatro columnas.
+      Utiliza una hoja de estilos externa para modificar
+      su aspecto.
+    </p>
+
+    <ol>
+      <li>
+        La tabla tendrá un borde sólido negro de 3px.
+      </li>
+
+      <li>
+        Las celdas tendrán bordes sólidos negros de 2px.
+      </li>
+
+      <li>
+        La primera celda de cada fila tendrá
+        texto azul y fondo amarillo.
+        Debes utilizar una clase.
+      </li>
+
+      <li>
+        La última celda de cada fila tendrá
+        texto rojo y fondo gris.
+        Debes utilizar una pseudoclase.
+      </li>
+    </ol>
+
+    <h3>Paso 1. Crear los archivos</h3>
+
+    <pre><code>{`practica-tabla/
+├── tabla.html
+└── tabla.css`}</code></pre>
+
+    <h3>Paso 2. Preparar el HTML inicial</h3>
+
+    <p>
+      Puedes utilizar este documento como punto de partida.
+      La hoja CSS ya está enlazada, pero todavía tienes
+      que asignar la clase correspondiente a las
+      primeras celdas.
+    </p>
+
+    <p class="nombre-archivo">tabla.html</p>
+
+    <pre><code>{htmlTablaInicial}</code></pre>
+
+    <h3>Paso 3. Elegir los selectores</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Tipo de selector</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>La tabla completa.</td>
+          <td>Selector de etiqueta.</td>
+        </tr>
+        <tr>
+          <td>Todas las celdas.</td>
+          <td>Selector de etiqueta.</td>
+        </tr>
+        <tr>
+          <td>Primera celda de cada fila.</td>
+          <td>Selector de clase.</td>
+        </tr>
+        <tr>
+          <td>Última celda de cada fila.</td>
+          <td>Pseudoclase.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <h3>Paso 4. Propiedades CSS que necesitas</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Finalidad</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>border</code></td>
+          <td>Establecer un borde.</td>
+          <td><code>2px solid black</code></td>
+        </tr>
+        <tr>
+          <td><code>border-collapse</code></td>
+          <td>Unificar bordes adyacentes de una tabla.</td>
+          <td><code>collapse</code></td>
+        </tr>
+        <tr>
+          <td><code>color</code></td>
+          <td>Color del texto.</td>
+          <td><code>blue</code></td>
+        </tr>
+        <tr>
+          <td><code>background-color</code></td>
+          <td>Color de fondo.</td>
+          <td><code>yellow</code></td>
+        </tr>
+        <tr>
+          <td><code>padding</code></td>
+          <td>Espacio interior.</td>
+          <td><code>10px</code></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p>
+      Estas propiedades se estudiarán con mayor detalle
+      en los temas siguientes. Por ahora puedes
+      utilizarlas siguiendo los ejemplos.
+    </p>
+
+    <h3>Resultado visual esperado</h3>
+
+    <div class="resultado tabla-final">
+
+      <iframe
+        title="Resultado esperado de la práctica final"
+        sandbox=""
+        srcdoc={htmlTablaSolucion.replace(
+          '<link rel="stylesheet" href="tabla.css">',
+          `<style>${cssTablaSolucion}</style>`
+        )}
+      ></iframe>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Antes de consultar la solución</strong>
+
+      <p>
+        Recuerda que el ejercicio exige utilizar
+        una clase en la primera celda de cada fila.
+      </p>
+
+      <p>
+        Aunque también podríamos seleccionar esas
+        celdas mediante :first-child, en esta actividad
+        debemos utilizar el tipo de selector que
+        solicita el enunciado.
+      </p>
+
+    </aside>
+
+    <details>
+
+      <summary>Consultar solución completa</summary>
+
+      <p class="nombre-archivo">tabla.html</p>
+
+      <pre><code>{htmlTablaSolucion}</code></pre>
+
+      <p class="nombre-archivo">tabla.css</p>
+
+      <pre><code>{cssTablaSolucion}</code></pre>
+
+      <h4>Explicación de la solución</h4>
+
+      <ul>
+        <li>
+          El selector table aplica el borde exterior.
+        </li>
+
+        <li>
+          El selector td aplica los bordes
+          a todas las celdas.
+        </li>
+
+        <li>
+          La clase primera se asigna a la primera
+          celda de cada fila.
+        </li>
+
+        <li>
+          La pseudoclase :last-child permite seleccionar
+          la última celda sin añadirle ninguna clase.
+        </li>
+      </ul>
+
+    </details>
+
+    <Practice>
+
+      <p>
+        Una vez terminada la práctica,
+        prueba a realizar estas modificaciones:
+      </p>
+
+      <ol>
+        <li>Cambia los colores de la primera columna.</li>
+        <li>
+          Utiliza nth-child(2) para modificar
+          la segunda celda de cada fila.
+        </li>
+        <li>
+          Añade una cuarta fila y observa cómo
+          se aplican las reglas existentes.
+        </li>
+        <li>
+          Recuerda asignar la clase primera
+          a la primera celda de la nueva fila.
+        </li>
+      </ol>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       15. AUTOEVALUACIÓN
+       ========================================= -->
+
+  <section id="autoevaluacion" class="quiz">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>15. Comprueba lo que has aprendido</h2></summary>
+
+    <p>
+      Responde las siguientes preguntas.
+      Cuando hayas terminado, podrás comprobar
+      tus respuestas y consultar una explicación
+      de cada una.
+    </p>
+
+    <p>
+      No es necesario memorizar todos los selectores.
+      Lo importante es comprender su significado y
+      saber elegirlos cuando los necesites.
+    </p>
+
+    <form id="form-autoevaluacion">
+
+      <div class="quiz-progreso">
+
+        <label for="quiz-progress">
+          Preguntas respondidas
+        </label>
+
+        <progress
+          id="quiz-progress"
+          value="0"
+          max={preguntas.length}
+        ></progress>
+
+        <span id="quiz-progress-text">
+          0 de {preguntas.length}
+        </span>
+
+      </div>
+
+      {preguntas.map((pregunta, i) => (
+
+        <fieldset
+          data-question
+          data-correct={pregunta.correcta}
+          data-explanation={pregunta.explicacion}
+        >
+
+          <legend>
+            {i + 1}. {pregunta.q}
+          </legend>
+
+          {pregunta.opciones.map((opcion, j) => (
+
+            <label class="quiz-opcion">
+
+              <input
+                type="radio"
+                name={`pregunta-${i}`}
+                value={j}
+              />
+
+              <span>
+                {String.fromCharCode(65 + j)}. {opcion}
+              </span>
+
+            </label>
+
+          ))}
+
+          <p
+            class="quiz-explicacion"
+            data-feedback
+            hidden
+          ></p>
+
+        </fieldset>
+
+      ))}
+
+      <div class="buttons">
+
+        <button type="submit">
+          Corregir autoevaluación
+        </button>
+
+        <button type="reset">
+          Volver a empezar
+        </button>
+
+      </div>
+
+      <div
+        id="quiz-result"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    <aside class="nota-esencial">
+
+      <strong>Practica jugando: CSS Diner</strong>
+
+      <p>
+        Pon a prueba lo aprendido con el juego de los platos.
+        En cada nivel, escribe un selector CSS para seleccionar
+        los elementos indicados de la mesa. Puedes pasar el
+        cursor sobre ellos para consultar su HTML y usar las
+        pistas del juego.
+      </p>
+
+      <p>
+        <a href="https://flukeout.github.io/" target="_blank" rel="noopener noreferrer">
+          Jugar a CSS Diner (recurso externo, se abre en una pestaña nueva)
+        </a>
+      </p>
+
+      <p>El juego y sus instrucciones están en inglés.</p>
+
+    </aside>
+
+    <aside class="nota-esencial">
+
+      <strong>Antes de pasar al siguiente tema</strong>
+
+      <p>
+        Ya sabes seleccionar todos los elementos
+        de una etiqueta, reutilizar estilos mediante
+        clases, identificar elementos concretos
+        y seleccionar según relaciones, atributos,
+        estados o posiciones.
+      </p>
+
+      <p>
+        En el siguiente tema aprenderás cómo la cascada,
+        la herencia y la especificidad determinan
+        qué estilos se aplican.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <TopicNav
+    previous={{
+      href: '/',
+      label: 'Tema 1: Primeros pasos con CSS'
+    }}
+    next={{
+      href: '/cascada/',
+      label: 'Tema 3: Cascada, herencia y especificidad'
+    }}
+  />
+
+</Base>
+
+<!-- =========================================
+     FUNCIONAMIENTO DE LOS LABORATORIOS
+     ========================================= -->
+
+<script is:inline>
+
+  document.querySelectorAll('[data-selector-lab]').forEach(lab => {
+
+    const choice = lab.querySelector('[data-choice]');
+    const target = lab.querySelector('[data-target]');
+    const code = lab.querySelector('[data-code]');
+    const explanation = lab.querySelector('[data-explanation]');
+    const count = lab.querySelector('[data-count]');
+    const reset = lab.querySelector('[data-reset]');
+    const copy = lab.querySelector('[data-copy]');
+    const status = lab.querySelector('[data-status]');
+
+    let previousStyles = new Map();
+
+    function clearSelection() {
+
+      previousStyles.forEach((previous, element) => {
+
+        element.style.backgroundColor = previous.background;
+        element.style.outline = previous.outline;
+        element.style.outlineOffset = previous.outlineOffset;
+
+      });
+
+      previousStyles.clear();
+
+    }
+
+    function updateLab() {
+
+      clearSelection();
+
+      const selector = choice.value;
+
+      const elements = Array.from(
+        target.querySelectorAll(selector)
+      ).filter(element => {
+        return !element.classList.contains('etiqueta-estructura');
+      });
+
+      elements.forEach(element => {
+
+        previousStyles.set(element, {
+          background: element.style.backgroundColor,
+          outline: element.style.outline,
+          outlineOffset: element.style.outlineOffset
+        });
+
+        element.style.backgroundColor = '#FCEAF3';
+        element.style.outline = '1px solid #D94F91';
+        element.style.outlineOffset = '-1px';
+
+      });
+
+      code.textContent =
+        selector + ' {\n    background-color: #FCEAF3;\n}';
+
+      explanation.textContent =
+        choice.selectedOptions[0].dataset.description;
+
+      count.textContent =
+        elements.length + ' elemento(s) seleccionado(s)';
+
+      status.textContent = '';
+
+    }
+
+    choice.addEventListener('change', updateLab);
+
+    reset.addEventListener('click', () => {
+
+      choice.selectedIndex = 0;
+
+      updateLab();
+
+      status.textContent = 'Laboratorio restaurado.';
+
+    });
+
+    copy.addEventListener('click', async () => {
+
+      try {
+
+        await navigator.clipboard.writeText(code.textContent);
+
+        status.textContent = 'Código CSS copiado.';
+
+      } catch {
+
+        status.textContent =
+          'Selecciona y copia el código manualmente.';
+
+      }
+
+    });
+
+    updateLab();
+
+  });
+
+  // Autoevaluación
+
+  const quiz = document.getElementById('form-autoevaluacion');
+
+  if (quiz) {
+
+    const fields = Array.from(
+      quiz.querySelectorAll('[data-question]')
+    );
+
+    const result = document.getElementById('quiz-result');
+
+    const progress = document.getElementById('quiz-progress');
+
+    const progressText = document.getElementById(
+      'quiz-progress-text'
+    );
+
+    function clearFeedback() {
+
+      fields.forEach(field => {
+
+        field.classList.remove('correct', 'wrong');
+
+        field.querySelectorAll('.quiz-opcion').forEach(label => {
+
+          label.classList.remove(
+            'correct-answer',
+            'wrong-answer'
+          );
+
+        });
+
+        const feedback = field.querySelector('[data-feedback]');
+
+        feedback.hidden = true;
+
+        feedback.textContent = '';
+
+      });
+
+      result.textContent = '';
+
+    }
+
+    function updateProgress() {
+
+      const answered = fields.filter(field =>
+        field.querySelector('input:checked')
+      ).length;
+
+      progress.value = answered;
+
+      progressText.textContent =
+        answered + ' de ' + fields.length;
+
+    }
+
+    quiz.addEventListener('change', () => {
+
+      clearFeedback();
+
+      updateProgress();
+
+    });
+
+    quiz.addEventListener('submit', event => {
+
+      event.preventDefault();
+
+      clearFeedback();
+
+      const unanswered = fields.find(field =>
+        !field.querySelector('input:checked')
+      );
+
+      if (unanswered) {
+
+        result.textContent =
+          'Responde todas las preguntas antes de corregir.';
+
+        unanswered.querySelector('input').focus();
+
+        return;
+
+      }
+
+      let score = 0;
+
+      fields.forEach(field => {
+
+        const correct = Number(field.dataset.correct);
+
+        const selected = field.querySelector('input:checked');
+
+        const selectedValue = Number(selected.value);
+
+        const isCorrect = selectedValue === correct;
+
+        const feedback = field.querySelector('[data-feedback]');
+
+        if (isCorrect) {
+
+          score++;
+
+          field.classList.add('correct');
+
+        } else {
+
+          field.classList.add('wrong');
+
+        }
+
+        field.querySelectorAll('input[type="radio"]').forEach(input => {
+
+          const label = input.closest('label');
+
+          if (Number(input.value) === correct) {
+
+            label.classList.add('correct-answer');
+
+          } else if (input.checked) {
+
+            label.classList.add('wrong-answer');
+
+          }
+
+        });
+
+        feedback.textContent =
+          (isCorrect ? 'Correcto. ' : 'Incorrecto. ') +
+          'Respuesta ' +
+          String.fromCharCode(65 + correct) +
+          '. ' +
+          field.dataset.explanation;
+
+        feedback.hidden = false;
+
+      });
+
+      const percentage = Math.round(
+        score / fields.length * 100
+      );
+
+      result.textContent =
+        'Resultado: ' +
+        score +
+        ' de ' +
+        fields.length +
+        ' respuestas correctas (' +
+        percentage +
+        '%).';
+
+    });
+
+    quiz.addEventListener('reset', () => {
+
+      clearFeedback();
+
+      setTimeout(updateProgress, 0);
+
+    });
+
+    updateProgress();
+
+  }
+
+</script>
+
+<!-- =========================================
+     ESTILOS DEL TEMA
+     ========================================= -->
+
+<style>
+
+  .indice-tema {
+    margin: 2rem 0 3rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid #6d3fa9;
+    background: #fcfafd;
+    color: #272332;
+  }
+
+  .indice-tema h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: #6d3fa9;
+  }
+
+  .indice-tema li {
+    margin-bottom: .45rem;
+  }
+
+  .indice-tema a {
+    color: #6d3fa9;
+    text-underline-offset: 3px;
+  }
+
+  section[id] {
+    margin-top: 3.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  section[id] > h2 {
+    padding-bottom: .65rem;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  section[id] > h3 {
+    margin-top: 2rem;
+  }
+
+  section[id] > h4 {
+    margin-top: 1.75rem;
+    color: #6d3fa9;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Anatomía de una regla */
+
+  .anatomia {
+    padding: 1.25rem;
+    border: 1px solid #dfd5eb;
+    background: #fcfafd;
+    margin: 1.5rem 0;
+  }
+
+  .anatomia pre {
+    background: #272332;
+    color: white;
+    padding: 1.25rem;
+  }
+
+  .anatomia code {
+    color: inherit;
+    background: transparent;
+  }
+
+  .token-selector {
+    color: #d9b5ff;
+    font-weight: 700;
+  }
+
+  .token-propiedad {
+    color: #99e1c2;
+  }
+
+  .token-valor {
+    color: #ffb8d8;
+  }
+
+  .texto-morado {
+    color: #6d3fa9;
+  }
+
+  .texto-verde {
+    color: #17684f;
+  }
+
+  .texto-rosa {
+    color: #93345f;
+  }
+
+  /* Comparaciones */
+
+  .comparacion {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .comparacion > * {
+    min-width: 0;
+  }
+
+  .sintaxis-html,
+  .sintaxis-css {
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+  }
+
+  .sintaxis-html {
+    background: #f2ebfa;
+  }
+
+  .sintaxis-css {
+    background: #e9f6ef;
+  }
+
+  .correcto {
+    color: #17684f;
+    font-weight: 600;
+  }
+
+  .incorrecto {
+    color: #a1244d;
+    font-weight: 600;
+  }
+
+  /* Notas didácticas */
+
+  .nota-esencial {
+    background: #f2ebfa;
+    color: #272332;
+    border-left: 4px solid #6d3fa9;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .nota-esencial > strong {
+    color: #6d3fa9;
+  }
+
+  .nota-esencial p:last-child {
+    margin-bottom: 0;
+  }
+
+  .error {
+    background: #fceaf3;
+    border-left: 4px solid #b83c79;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    color: #272332;
+  }
+
+  .error > strong {
+    color: #93345f;
+  }
+
+  /* Código y resultados */
+
+  .nombre-archivo {
+    display: inline-block;
+    font-family: monospace;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #6d3fa9;
+    background: #f2ebfa;
+    padding: .3rem .75rem;
+    margin-bottom: .25rem;
+  }
+
+  .resultado {
+    border: 1px solid #bbdccc;
+    border-left: 4px solid #24856a;
+    border-radius: 4px;
+    background: #fff;
+    color: #272332;
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .resultado-label {
+    display: block;
+    font-size: .8rem;
+    color: #17684f;
+    font-weight: 600;
+    margin-bottom: .75rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid #dcece4;
+  }
+
+  .resultado iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: 1px solid #dcece4;
+    border-radius: 3px;
+    background: white;
+  }
+
+  .resultado iframe.preview-corta {
+    height: 100px;
+  }
+
+  /* Árbol HTML */
+
+  .arbol-html {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: #fcfafd;
+    border: 1px solid #dfd5eb;
+  }
+
+  .arbol-html svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .arbol-html text {
+    fill: #272332;
+    font-family: monospace;
+    font-size: 16px;
+  }
+
+  /* Laboratorios */
+
+  .selector-lab {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid #c9b8de;
+    border-top: 4px solid #6d3fa9;
+    background: #fcfafd;
+    color: #272332;
+  }
+
+  .selector-lab h3:first-child {
+    margin-top: 0;
+    color: #6d3fa9;
+  }
+
+  .control-selector {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    font-weight: 600;
+    margin: 1rem 0;
+  }
+
+  .control-selector select {
+    max-width: 100%;
+    padding: .65rem;
+    font: inherit;
+    color: #272332;
+    background: white;
+    border: 1px solid #b9a8d1;
+  }
+
+  .lab-output {
+    background: white;
+    color: #272332;
+    border: 1px solid #dfd5eb;
+    padding: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .lab-output p,
+  .lab-output h2,
+  .lab-output h3 {
+    color: #272332;
+    margin: .75rem 0;
+  }
+
+  .lab-output .aviso,
+  .lab-output .nota {
+    background: transparent;
+    color: inherit;
+  }
+
+  .lab-output a {
+    display: inline-block;
+    text-decoration: underline;
+  }
+
+  .lab-output p {
+    padding: .35rem;
+  }
+
+  .estructura-article {
+    border: 1px solid #c9b8de;
+    padding: .75rem;
+  }
+
+  .estructura-div {
+    border: 1px dashed #24856a;
+    padding: .5rem;
+    margin-left: .5rem;
+  }
+
+  .etiqueta-estructura {
+    display: block;
+    font-size: .75rem;
+    font-family: monospace;
+    color: #6d3fa9;
+  }
+
+  .contador {
+    color: #6d3fa9;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+
+  [data-status] {
+    min-height: 1.25rem;
+    font-size: .85rem;
+    color: #17684f;
+    margin-bottom: 0;
+  }
+
+  /* Demostraciones de atributos */
+
+  .demo-atributos,
+  .demo-focus,
+  .demo-required,
+  .demo-validacion {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+  }
+
+  .demo-atributos label,
+  .demo-focus label,
+  .demo-required label,
+  .demo-validacion label,
+  .demo-placeholder label {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+  }
+
+  .resultado input:not([type="checkbox"]) {
+    max-width: 100%;
+    min-width: 0;
+    padding: .65rem;
+    border: 1px solid #aaa;
+    background: white;
+    color: #272332;
+    font: inherit;
+  }
+
+  .demo-atributos input[type="email"] {
+    background-color: lavender;
+  }
+
+  .demo-enlaces a[target="_blank"] {
+    color: purple;
+    font-weight: bold;
+  }
+
+  /* Demostraciones de pseudoclases */
+
+  .demo-hover button {
+    background-color: lavender;
+    color: purple;
+    padding: .75rem 1rem;
+    border: 1px solid purple;
+  }
+
+  .demo-hover button:hover {
+    background-color: purple;
+    color: white;
+  }
+
+  .demo-focus input:focus {
+    background-color: lavender;
+    outline: 2px solid purple;
+  }
+
+  .demo-active button:active {
+    background-color: green;
+    color: white;
+  }
+
+  .demo-first-child li:first-child {
+    color: purple;
+    font-weight: bold;
+  }
+
+  .demo-last-child li:last-child {
+    color: purple;
+    font-weight: bold;
+  }
+
+  .demo-nth-child li:nth-child(2) {
+    background-color: lavender;
+  }
+
+  .demo-even li:nth-child(even) {
+    background-color: #f2ebfa;
+  }
+
+  .demo-even li {
+    padding: .5rem;
+  }
+
+  .demo-checked input:checked + label {
+    color: green;
+    font-weight: bold;
+  }
+
+  .demo-disabled button:disabled {
+    background-color: lightgray;
+    color: gray;
+  }
+
+  .demo-required input:required {
+    border: 2px solid purple;
+  }
+
+  .demo-validacion input:valid {
+    border: 2px solid green;
+  }
+
+  .demo-validacion input:invalid {
+    border: 2px solid red;
+  }
+
+  .ayuda {
+    font-size: .85rem;
+    color: #625a6c;
+  }
+
+  /* Tablas de demostración */
+
+  .tabla-laboratorio {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #272332;
+    color: #272332;
+  }
+
+  .tabla-laboratorio td {
+    border: 1px solid #272332;
+    padding: .75rem;
+    text-align: center;
+    background: white;
+  }
+
+  .tabla-final iframe {
+    min-height: 160px;
+  }
+
+  /* Pseudoelementos */
+
+  .demo-first-letter p::first-letter {
+    font-size: 40px;
+    color: purple;
+    font-weight: bold;
+  }
+
+  .demo-first-line p::first-line {
+    color: purple;
+    font-weight: bold;
+  }
+
+  .demo-before .nota::before {
+    content: "— ";
+    color: purple;
+    font-weight: bold;
+  }
+
+  .demo-after .completado::after {
+    content: " ✓";
+    color: green;
+    font-weight: bold;
+  }
+
+  .demo-placeholder input::placeholder {
+    color: purple;
+    font-style: italic;
+  }
+
+  .demo-selection p::selection {
+    background-color: purple;
+    color: white;
+  }
+
+  /* Soluciones */
+
+  details {
+    margin: 1rem 0;
+    padding: .75rem 1rem;
+    border: 1px solid #bbdccc;
+    background: #f5faf7;
+    color: #272332;
+  }
+
+  summary {
+    color: #17684f;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details[open] summary {
+    margin-bottom: 1rem;
+  }
+
+  /* Autoevaluación */
+
+  .quiz fieldset {
+    min-width: 0;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz legend {
+    font-weight: 600;
+    padding: 0 .4rem;
+  }
+
+  .quiz-opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .65rem;
+    margin: .35rem 0;
+    cursor: pointer;
+  }
+
+  .quiz-opcion input {
+    margin-top: .3rem;
+    accent-color: #6d3fa9;
+    flex-shrink: 0;
+  }
+
+  .quiz fieldset.correct {
+    border-color: #24856a;
+  }
+
+  .quiz fieldset.wrong {
+    border-color: #b83c79;
+  }
+
+  .quiz-opcion.correct-answer {
+    background: #e9f6ef;
+    color: #17684f;
+  }
+
+  .quiz-opcion.wrong-answer {
+    background: #fceaf3;
+    color: #93345f;
+  }
+
+  .quiz-explicacion {
+    font-size: .9rem;
+    background: #f2ebfa;
+    padding: .75rem;
+    color: #272332;
+    border-left: 3px solid #6d3fa9;
+  }
+
+  .quiz-progreso {
+    padding: 1rem;
+    background: #fcfafd;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz-progreso label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .quiz-progreso progress {
+    width: 100%;
+    height: .7rem;
+    accent-color: #6d3fa9;
+  }
+
+  #quiz-progress-text {
+    display: block;
+    margin-top: .4rem;
+    font-size: .85rem;
+    color: #6d3fa9;
+  }
+
+  #quiz-result:not(:empty) {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: #f2ebfa;
+    color: #6d3fa9;
+    border-left: 4px solid #6d3fa9;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* Accesibilidad */
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #6d3fa9;
+    outline-offset: 3px;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 650px) {
+
+    .comparacion {
+      grid-template-columns: 1fr;
+    }
+
+    section[id] {
+      scroll-margin-top: 2rem;
+    }
+
+    .selector-lab,
+    .indice-tema,
+    .anatomia {
+      padding: 1rem;
+    }
+
+    .resultado {
+      padding: .75rem;
+    }
+
+    .tabla-laboratorio td {
+      padding: .5rem;
+    }
+
+    .quiz fieldset {
+      padding: .75rem;
+    }
+
+    .arbol-html {
+      padding: .4rem;
+    }
+
+  }
+
+</style>

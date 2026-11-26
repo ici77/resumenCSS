@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import InfoGraphic from '../components/InfoGraphic.astro';
+const { title = 'Manual esencial de CSS' } = Astro.props;
+const bloques = [
+  { nombre: 'Bloque I · Fundamentos de CSS', temas: [
+    ['/', '1. Primeros pasos con CSS'], ['/selectores/', '2. Selectores CSS'], ['/cascada/', '3. Cascada, herencia y especificidad'], ['/colores-texto/', '4. Colores, fondos y texto'], ['/modelo-caja/', '5. Modelo de caja y dimensiones'], ['/visualizacion/', '6. Flujo normal y visualización'], ['/listas-tablas/', '7. Listas y tablas'], ['/formularios/', '8. Formularios']
+  ]},
+  { nombre: 'Bloque II · Maquetación CSS', temas: [
+    ['/posicionamiento/', '9. Posicionamiento CSS'], ['/flotantes/', '10. Elementos flotantes'], ['/flexbox/', '11. Flexbox'], ['/grid/', '12. CSS Grid'], ['/responsive/', '13. Diseño responsive']
+  ]},
+  { nombre: 'Bloque III · CSS aplicado', temas: [
+    ['/transformaciones-transiciones/', '14. Transformaciones y transiciones'], ['/animaciones/', '15. Animaciones CSS'], ['/variables/', '16. Variables CSS'], ['/buenas-practicas/', '17. Organización y buenas prácticas'], ['/proyecto/', '18. Proyecto final de integración']
+  ]}
+];
+const existentes = new Set(['/', '/selectores/', '/cascada/', '/colores-texto/', '/modelo-caja/', '/visualizacion/', '/listas-tablas/', '/formularios/', '/proyecto/']);
+const current = Astro.url.pathname;
+const recursosPorTema = {
+  '/posicionamiento/': [{ src: '/images/Imagen de ChatGPT 3 oct 2026, 12_03_57.png', alt: 'Infografía sobre position, referencias espaciales y z-index', caption: 'Position y z-index: referencias espaciales' }],
+  '/flexbox/': [{ src: '/images/flexbox1.png', alt: 'Infografía introductoria de Flexbox: contenedor e hijos, ejes, separación y alineación', caption: 'Flexbox I: organizar y alinear una fila' }, { src: '/images/flex2.png', alt: 'Infografía de Flexbox sobre dirección, ajuste, tamaño base, crecimiento y alineación', caption: 'Flexbox II: alineación y adaptación' }],
+  '/grid/': [{ src: '/images/Infografía CSS Grid_ Áreas y Layouts Responsive.png', alt: 'Infografía sobre áreas CSS Grid y layouts adaptables', caption: 'Grid Areas y layouts responsive' }],
+  '/transformaciones-transiciones/': [{ src: '/images/Imagen de ChatGPT 2 oct 2026, 15_33_51.png', alt: 'Infografía sobre recorte, marcos y efectos visuales en imágenes', caption: 'Recorte, marcos y efectos visuales' }]
+};
+const recursos = recursosPorTema[current] ?? [];
+---
+<!doctype html>
+<html lang="es">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Manual interactivo de CSS para empezar aprendiendo con ejemplos."><link rel="icon" type="image/png" href="/images/favicon.png"><title>{title}</title></head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="site-header"><a href="/" class="brand">CSS <span>esencial</span></a><p>Manual para aprender haciendo</p></header>
+    <div class="shell">
+      <div class="reader-toolbar">
+        <button class="sidebar-toggle" type="button" aria-controls="indice-manual" aria-expanded="true" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M6 8h0"></path></svg>
+          <span>Ocultar índice</span>
+        </button>
+      </div>
+      <aside class="sidebar" id="indice-manual">
+        <nav aria-label="Índice de temas">
+          <div class="sidebar-heading">
+            <p class="eyebrow">Manual esencial</p>
+            <p class="sidebar-title">Índice de temas</p>
+            <p class="sidebar-description">Tu recorrido de aprendizaje CSS</p>
+          </div>
+          {bloques.map((bloque) => (
+            <details class="nav-block" open>
+              <summary>{bloque.nombre}</summary>
+              <ol>
+                {bloque.temas.map(([href, label]) => {
+                  const [numero, ...nombre] = label.split('. ');
+                  return (
+                    <li>
+                      <a href={href} aria-current={current === href ? 'page' : undefined}>
+                        <span class="nav-number" aria-hidden="true">{numero.padStart(2, '0')}</span>
+                        <span class="nav-text"><span class="visually-hidden">Tema {numero}: </span>{nombre.join('. ')}{!existentes.has(href) && <small>En preparación</small>}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            </details>
+          ))}
+        </nav>
+      </aside>
+      <main id="contenido"><slot />{recursos.length > 0 && <section class="recursos-tema" aria-label="Recursos visuales asociados"><h2>Recurso visual asociado</h2>{recursos.map((recurso) => <InfoGraphic {...recurso} />)}</section>}</main>
+    </div>
+    <footer>Manual esencial de CSS · Aprende haciendo · <a href="#contenido">Volver arriba</a></footer>
+    <script>
+      import '../scripts/apartados.js';
+      import '../scripts/menu-lateral.js';
+    </script>
+  </body>
+</html>

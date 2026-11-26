@@ -1,0 +1,307 @@
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+const temas = ['Recordatorio del flujo normal','La propiedad position','Desplazamientos: top, right, bottom y left','Position: static','Position: relative','Position: absolute','Combinar relative y absolute','Position: fixed','Position: sticky','Comparación de los cinco valores','Superposición: z-index','Contextos de apilamiento','Aplicaciones prácticas','Errores habituales','Resumen de propiedades','Práctica final','Autoevaluación'];
+const preview = (html: string, css = '') => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:12px;font:16px/1.5 Arial,sans-serif;color:#272332;background:white} ${css}</style></head><body>${html}</body></html>`;
+const cajas = `<div class="escenario">
+    <div class="caja">Caja 1</div>
+    <div class="caja especial">Caja 2</div>
+    <div class="caja">Caja 3</div>
+</div>`;
+const cssCajas = `.escenario { position: relative; border: 2px dashed #6D3FA9; padding: 12px; min-height: 210px; }
+.caja { width: 120px; padding: 8px; margin: 6px 0; background: #E9F6EF; border: 1px solid #24856A; }
+.especial { background: #FCEAF3; border-color: #93345F; }`;
+const cssTarjeta = `.tarjeta {
+    position: relative;
+    max-width: 320px;
+    padding: 20px;
+    border: 1px solid #6D3FA9;
+    background-color: white;
+}
+.etiqueta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 8px;
+    background-color: #17684F;
+    color: white;
+}
+.tarjeta h3 { margin-top: 38px; }`;
+const htmlTarjeta = `<article class="tarjeta">
+    <span class="etiqueta">Nuevo</span>
+    <h3>Curso de CSS</h3>
+    <p>Aprende a diseñar páginas web.</p>
+</article>`;
+const htmlScroll = `<header class="cabecera">Cabecera del ejemplo</header>
+<main>
+    <h2>Contenido de la página</h2>
+    ${Array.from({length: 12}, (_,i) => `<p>Bloque ${i+1}. Desplázate para observar el comportamiento de la cabecera.</p>`).join('\n    ')}
+</main>`;
+const htmlCapas = `<div class="escenario">
+    <div class="capa primera">A</div>
+    <div class="capa segunda">B</div>
+</div>`;
+const cssCapas = `.escenario { position: relative; height: 170px; }
+.capa { position: absolute; width: 135px; height: 100px; padding: 15px; border: 2px solid #6D3FA9; }
+.primera { top: 10px; left: 10px; background: #F2EBFA; z-index: 2; }
+.segunda { top: 45px; left: 70px; background: #FCEAF3; z-index: 1; }`;
+const finalHTML = `<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Escuela web</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body id="inicio">
+    <header><h1>Escuela web</h1></header>
+    <nav aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <main id="cursos">
+        <h2>Nuestros cursos</h2>
+        <article class="curso">
+            <span class="etiqueta">Nuevo</span>
+            <h3>CSS esencial</h3>
+            <p>Aprende los fundamentos del diseño web.</p>
+            <a href="#contacto">Más información</a>
+        </article>
+        <article class="curso">
+            <span class="etiqueta">Disponible</span>
+            <h3>Maquetación CSS</h3>
+            <p>Descubre cómo distribuir los elementos.</p>
+            <a href="#contacto">Más información</a>
+        </article>
+        <section><h2>Metodología</h2><p>Aprende haciendo ejercicios y proyectos.</p></section>
+        <section><h2>Materiales</h2><p>Consulta los ejemplos y practica en tu navegador.</p></section>
+    </main>
+    <footer id="contacto"><h2>Contacto</h2><p>Escuela de desarrollo web</p></footer>
+    <a class="volver" href="#inicio">Volver arriba ↑</a>
+</body>
+</html>`;
+const finalCSS = `* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 Arial, sans-serif; color: #272332; background: #FCFAFD; padding-bottom: 75px; }
+header { background: #6D3FA9; color: white; padding: 24px; text-align: center; }
+header h1 { margin: 0; }
+nav { position: sticky; top: 0; z-index: 2; background: #F2EBFA; padding: 12px; text-align: center; }
+nav a { display: inline-block; color: #6D3FA9; margin: 4px 10px; }
+main { max-width: 850px; margin: 20px auto; padding: 15px; }
+main, footer { scroll-margin-top: 100px; }
+.curso { position: relative; background: white; border: 1px solid #6D3FA9; padding: 20px; margin: 16px 0; border-radius: 6px; }
+.curso h3 { margin-top: 40px; color: #6D3FA9; }
+.etiqueta { position: absolute; top: 10px; right: 10px; padding: 4px 8px; background: #17684F; color: white; }
+main section { padding: 20px 0; }
+footer { background: #E9F6EF; padding: 20px; }
+.volver { position: fixed; right: 12px; bottom: 12px; z-index: 3; padding: 10px 15px; background: #6D3FA9; color: white; border-radius: 5px; }
+a:focus-visible { outline: 3px solid #272332; outline-offset: 3px; }`;
+type Pregunta = [string, string[], number, string];
+const preguntas: Pregunta[] = [
+ ['¿Cuál es el valor inicial de position?',['relative','absolute','static','fixed'],2,'Static mantiene el posicionamiento habitual.'],
+ ['¿Qué valor desplaza una caja respecto a su posición normal conservando su hueco?',['relative','absolute','fixed','static'],0,'Relative conserva el espacio original en el flujo.'],
+ ['¿Cuál sale del flujo normal?',['static','relative','sticky','absolute'],3,'Absolute no reserva su espacio original.'],
+ ['¿Qué declaración suele convertir un padre en referencia de un hijo absoluto?',['display: inline','position: relative','color: red','margin: auto'],1,'Relative crea un bloque contenedor para sus descendientes absolutos.'],
+ ['¿Qué significa top: 20px en un elemento relativo sin bottom?',['Desplazarlo 20px hacia abajo','Desplazarlo 20px hacia arriba','Aumentar su altura','Eliminar su margen'],0,'El desplazamiento se calcula desde su posición normal.'],
+ ['¿Qué propiedad indica la distancia desde el borde derecho de referencia?',['left','bottom','right','width'],2,'Right controla el desplazamiento o distancia desde la derecha según el tipo de posición.'],
+ ['¿Qué sucede con top en un elemento static?',['Cambia su altura','Lo centra','Lo hace absoluto','No produce el desplazamiento'],3,'Los desplazamientos no se aplican a static.'],
+ ['¿Qué valor suele mantener un elemento respecto a la ventana al desplazarnos?',['absolute','fixed','static','relative'],1,'Fixed suele tomar como referencia el viewport.'],
+ ['¿Qué necesita sticky para adherirse al borde superior?',['Un top distinto de auto','Un borde sólido','Un ID','Una altura del 100%'],0,'Debe existir un umbral en el eje correspondiente.'],
+ ['¿Qué ocurre con el espacio de un elemento sticky?',['Desaparece','Se duplica','Se conserva en el flujo','Se convierte en margen'],2,'Sticky mantiene su posición en el flujo normal.'],
+ ['¿Qué controla z-index?',['El tamaño','El color','La separación','El orden de apilamiento'],3,'Z-index participa en el orden de pintura dentro de un contexto.'],
+ ['¿Cuál queda normalmente delante en el mismo contexto si ambos son posicionados con z-index positivo?',['z-index: 1','z-index: 5','El más estrecho','El que tiene menos texto'],1,'Dentro de ese contexto, 5 tiene prioridad sobre 1.'],
+ ['¿Puede un hijo con z-index: 999 escapar libremente del contexto de apilamiento de su padre?',['No','Sí, siempre','Solo si es un párrafo','Solo con color'],0,'Un contexto se apila como una unidad frente a sus hermanos.'],
+ ['¿Qué sucede si se usa absolute en una etiqueta de una tarjeta sin establecer un contenedor adecuado?',['Siempre toma la tarjeta','No se muestra','Puede utilizar otro ancestro o el bloque contenedor inicial','Se convierte en sticky'],2,'Hay que identificar el bloque contenedor real.'],
+ ['¿Cuál es una aplicación habitual de fixed?',['Una lista ordinaria','Un título normal','Una celda de tabla','Un enlace flotante para volver arriba'],3,'Fixed permite mantener el control visible al desplazar la página.'],
+ ['¿Qué valor usarías para una cabecera que se adhiere al llegar arriba y permanece dentro de su contenedor?',['static','sticky','absolute','inherit'],1,'Sticky se desplaza dentro de los límites de su contenedor.'],
+ ['¿Qué ocurre con la posición de los hermanos al desplazar un elemento relative?',['Conservan su distribución original','Todos se desplazan igual','Se eliminan','Se convierten en absolutos'],0,'El desplazamiento relativo no recalcula el hueco de los hermanos.'],
+ ['¿Qué riesgo presenta un pie fixed sin espacio reservado?',['El texto cambia de color','Los enlaces se eliminan','Puede cubrir contenido importante','La hoja CSS no carga'],2,'Fixed no reserva espacio, por lo que puede superponerse.'],
+ ['¿Qué propiedad puede establecer cuatro desplazamientos en una sola declaración?',['margin','padding','border','inset'],3,'Inset es la abreviatura de top, right, bottom y left.'],
+ ['¿Cuál es una buena práctica de maquetación?',['Posicionar todo de forma absoluta','Usar position cuando existe una necesidad concreta','Aplicar z-index: 999999 a todo','Eliminar el flujo normal'],1,'Position complementa el flujo normal; no es un sustituto general de la maquetación.']
+];
+---
+<Base title="Tema 9 · Posicionamiento CSS">
+<div class="tema-posicionamiento">
+<p class="tag">Bloque II · Tema 9</p>
+<h1>Posicionamiento CSS</h1>
+<p class="lead">Aprende a desplazar elementos, colocarlos dentro de un contenedor, mantenerlos visibles durante el desplazamiento y controlar qué caja se dibuja encima de otra.</p>
+<Objetivos items={['Diferenciar los cinco valores principales de position.','Identificar qué cajas conservan su hueco en el flujo.','Localizar el bloque contenedor de un elemento absoluto.','Aplicar top, right, bottom y left.','Comprender fixed, sticky y z-index.','Resolver situaciones reales sin abusar del posicionamiento absoluto.']} />
+<nav class="indice" aria-label="Índice del tema"><h2>En este tema</h2><ol>{temas.map((t,i)=><li><a href={`#pos-${i+1}`}>{t}</a></li>)}</ol></nav>
+<div class="acciones"><button type="button" data-open-all>Desplegar todos</button><button type="button" data-close-all>Contraer todos</button></div>
+<p class="ayuda">Selecciona un apartado del índice para abrirlo. Las demostraciones se realizan en pequeñas páginas independientes.</p>
+
+<details class="apartado" id="pos-1" open><summary><h2>1. Recordatorio del flujo normal</h2></summary><div class="contenido">
+<p>El navegador distribuye los elementos de bloque uno debajo de otro y los elementos en línea dentro de las líneas de texto. Este comportamiento, estudiado en el Tema 6, se llama flujo normal.</p>
+<p>La propiedad position permite modificar esa ubicación. Algunos valores conservan el hueco original; otros hacen que el resto de los elementos se distribuyan como si la caja no estuviera allí.</p>
+<pre><code>{cajas}</code></pre><pre><code>{cssCajas}</code></pre><iframe title="Tres cajas en flujo normal" sandbox="" srcdoc={preview(cajas,cssCajas)}></iframe>
+<p class="nota">El borde discontinuo identifica el contenedor. La caja rosa será la que modificaremos en los ejemplos siguientes.</p>
+</div></details>
+
+<details class="apartado" id="pos-2"><summary><h2>2. La propiedad position</h2></summary><div class="contenido">
+<p>Position indica el modo de posicionamiento de una caja. No es una propiedad que por sí sola indique una coordenada: generalmente se combina con otras declaraciones.</p>
+<InfoGraphic src="/images/position.png" alt="Guía visual de posicionamiento CSS: relative, absolute, fixed, sticky y z-index" caption="Position y z-index: referencias espaciales en CSS" />
+<pre><code>{`.caja { position: relative; top: 15px; left: 20px; }`}</code></pre>
+<table><thead><tr><th>Valor</th><th>Idea inicial</th></tr></thead><tbody>{[['static','Posición habitual'],['relative','Desplazamiento respecto a su posición normal'],['absolute','Posición respecto a un bloque contenedor, fuera del flujo'],['fixed','Posición normalmente respecto a la ventana, fuera del flujo'],['sticky','Posición que se ajusta durante el desplazamiento dentro de ciertos límites']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table>
+<p>El posicionamiento no cambia por sí mismo el significado de una etiqueta HTML. No debemos utilizarlo para cambiar el orden lógico de lectura.</p>
+</div></details>
+
+<details class="apartado" id="pos-3"><summary><h2>3. Top, right, bottom y left</h2></summary><div class="contenido">
+<p>Estas propiedades se denominan desplazamientos o <em>insets</em>. Sus efectos dependen del valor de position. El valor inicial de cada una es auto.</p>
+<figure class="diagrama"><svg viewBox="0 0 360 230" role="img" aria-label="Top mide desde arriba, right desde la derecha, bottom desde abajo y left desde la izquierda"><rect x="25" y="20" width="310" height="190" fill="#F2EBFA" stroke="#6D3FA9" stroke-dasharray="5 4"/><rect x="120" y="75" width="120" height="80" fill="#E9F6EF" stroke="#24856A" stroke-width="2"/><g stroke="#6D3FA9" stroke-width="2"><path d="M180 20V75 M25 115H120 M240 115H335 M180 155V210"/></g><g fill="#272332" font-size="13" text-anchor="middle"><text x="202" y="49">top</text><text x="70" y="105">left</text><text x="288" y="105">right</text><text x="210" y="185">bottom</text><text x="180" y="120">Caja</text></g></svg><figcaption>Distancias desde los cuatro lados de referencia en un ejemplo de posicionamiento absoluto.</figcaption></figure>
+<p>En relative, top positivo desplaza hacia abajo y left positivo hacia la derecha. En absolute, top y left permiten colocar la caja a una distancia del borde de referencia. Los valores negativos también son válidos, pero pueden provocar solapamientos.</p>
+<pre><code>{`.caja { position: absolute; top: 10px; right: 20px; }`}</code></pre>
+<p>La abreviatura <code>inset: 10px 20px 30px 40px;</code> equivale a top, right, bottom y left en ese orden. No es necesario utilizar los cuatro lados simultáneamente; si una caja absoluta tiene anchura automática, establecer left y right puede estirarla.</p>
+</div></details>
+
+<details class="apartado" id="pos-4"><summary><h2>4. Position: static</h2></summary><div class="contenido">
+<p>Es el valor inicial de position. La caja permanece en el flujo normal. Las propiedades top, right, bottom y left no desplazan una caja static.</p>
+<pre><code>{`.especial { position: static; top: 35px; left: 45px; }`}</code></pre><iframe title="Static ignora los desplazamientos" sandbox="" srcdoc={preview(cajas,cssCajas+'.especial {position:static;top:35px;left:45px;}')}></iframe>
+<p>Observa que la segunda caja sigue entre las otras dos. Static no significa que la caja no pueda cambiar de tamaño o tener márgenes: significa que no está utilizando un modo de posicionamiento especial.</p>
+</div></details>
+
+<details class="apartado" id="pos-5"><summary><h2>5. Position: relative</h2></summary><div class="contenido">
+<p>Relative conserva el lugar que la caja habría ocupado en el flujo normal. Después desplaza visualmente la caja respecto a ese lugar. Los hermanos no se recolocan para compensar el desplazamiento.</p>
+<pre><code>{`.especial { position: relative; top: 25px; left: 45px; }`}</code></pre>
+<iframe title="Relative conserva el hueco original" sandbox="" srcdoc={preview(cajas,cssCajas+'.especial{position:relative;top:25px;left:45px;}')}></iframe>
+<p>La tercera caja sigue en su posición habitual, incluso si la segunda se superpone a ella. Si no establecemos desplazamientos, relative no mueve visualmente la caja, pero sigue siendo útil como referencia para descendientes absolutos.</p>
+<Practice><p>Predice qué sucede si cambias top a -10px y left a 0. Después compruébalo.</p><details><summary>Solución</summary><p>La caja sube 10px; sus hermanos conservan su posición.</p></details></Practice>
+</div></details>
+
+<details class="apartado" id="pos-6"><summary><h2>6. Position: absolute</h2></summary><div class="contenido">
+<p>Absolute saca la caja del flujo normal. Los hermanos dejan de reservarle espacio. La posición se calcula respecto a su bloque contenedor: habitualmente el ancestro más cercano con position distinto de static. Si no existe un ancestro que establezca ese bloque, se utiliza el bloque contenedor inicial.</p>
+<pre><code>{`.escenario { position: relative; }
+.especial { position: absolute; top: 25px; right: 10px; margin: 0; }`}</code></pre><iframe title="Absolute dentro de un contenedor relativo" sandbox="" srcdoc={preview(cajas,cssCajas+'.especial{position:absolute;top:25px;right:10px;margin:0;}')}></iframe>
+<p>La tercera caja pasa a ocupar el espacio que antes tenía la segunda. El borde discontinuo sirve de referencia para la caja absoluta.</p>
+<aside class="nota">Otros mecanismos como transform pueden establecer un bloque contenedor, incluso sin position. Los veremos más adelante. En estos ejercicios utilizaremos position: relative en el ancestro.</aside>
+<div class="lab" data-lab="flujo"><h3>Laboratorio 1. ¿Se conserva el hueco?</h3><p>Cambia el modo de posicionamiento y las distancias. Compara la posición de Caja 3.</p><label>position <select name="modo"><option>static</option><option selected>relative</option><option>absolute</option></select></label><label>top (px) <input name="top" type="range" min="-20" max="70" value="20"/><output data-out="top">20</output></label><label>left (px) <input name="left" type="range" min="0" max="100" value="45"/><output data-out="left">45</output></label><pre><code data-code></code></pre><iframe data-frame title="Laboratorio de flujo y posición" sandbox=""></iframe><p data-explanation class="nota"></p><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+</div></details>
+
+<details class="apartado" id="pos-7"><summary><h2>7. Combinar relative y absolute</h2></summary><div class="contenido">
+<p>Una aplicación muy frecuente consiste en situar una etiqueta, icono o distintivo dentro de una tarjeta. El padre establece la referencia con relative; el hijo se coloca mediante absolute.</p>
+<h3>HTML</h3><pre><code>{htmlTarjeta}</code></pre><h3>CSS</h3><pre><code>{cssTarjeta}</code></pre><iframe title="Distintivo en una tarjeta" sandbox="" srcdoc={preview(htmlTarjeta,cssTarjeta)}></iframe>
+<p>La tarjeta permanece en el flujo. La etiqueta no reserva espacio por sí sola: hemos dejado separación superior en el título para que no lo tape.</p>
+<div class="lab" data-lab="referencia"><h3>Laboratorio 2. ¿Cuál es el bloque contenedor?</h3><p>El borde exterior verde representa un ancestro y el morado una tarjeta interior. Activa y desactiva relative en la tarjeta.</p><label>Posición de la tarjeta <select name="padre"><option>relative</option><option>static</option></select></label><label>top (px) <input name="top" type="range" min="0" max="45" value="10"/><output data-out="top">10</output></label><label>right (px) <input name="right" type="range" min="0" max="45" value="10"/><output data-out="right">10</output></label><pre><code data-code></code></pre><iframe data-frame title="Comparación de bloques contenedores" sandbox=""></iframe><p data-explanation class="nota"></p><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+<Practice><p>Reproduce la tarjeta y coloca la etiqueta en la esquina inferior izquierda. Reserva espacio para evitar que tape el texto.</p><details><summary>Solución</summary><pre><code>{`.tarjeta { position: relative; padding-bottom: 50px; }
+.etiqueta { position: absolute; top: auto; right: auto; bottom: 10px; left: 10px; }`}</code></pre></details></Practice>
+</div></details>
+
+<details class="apartado" id="pos-8"><summary><h2>8. Position: fixed</h2></summary><div class="contenido">
+<p>Fixed saca el elemento del flujo normal y normalmente lo posiciona respecto a la ventana del navegador (viewport). Aunque nos desplacemos por el documento, conserva su ubicación respecto a esa ventana.</p>
+<pre><code>{`.volver { position: fixed; right: 12px; bottom: 12px; z-index: 2; }`}</code></pre>
+<iframe class="scroll-preview" title="Enlace fijo: desplázate dentro de este ejemplo" sandbox="" srcdoc={preview('<div id="inicio">Inicio del documento</div>'+htmlScroll+'<a class="volver" href="#inicio">Volver arriba ↑</a>','.volver{position:fixed;right:12px;bottom:12px;background:#6D3FA9;color:white;padding:10px;}body{padding-bottom:55px;}')}></iframe>
+<p>Desplázate dentro de la demostración, no por el manual. El enlace permanece abajo a la derecha de su propia ventana. Un ancestro con ciertas propiedades, como transform, puede cambiar la referencia de fixed.</p>
+<p class="nota">Un elemento fijo puede cubrir otros contenidos. Reserva espacio, comprueba el foco del teclado y prueba la página en pantallas pequeñas.</p>
+</div></details>
+
+<details class="apartado" id="pos-9"><summary><h2>9. Position: sticky</h2></summary><div class="contenido">
+<p>Sticky conserva su hueco en el flujo normal. Al desplazarnos, ajusta su posición cuando alcanza el umbral indicado, por ejemplo top: 0. Su movimiento está limitado por su bloque contenedor y toma como referencia el área de desplazamiento del ancestro correspondiente.</p>
+<pre><code>{`.cabecera { position: sticky; top: 0; background: #F2EBFA; z-index: 1; }`}</code></pre>
+<iframe class="scroll-preview" title="Cabecera sticky: desplázate dentro del ejemplo" sandbox="" srcdoc={preview('<p>Texto previo a la cabecera</p>'+htmlScroll,'.cabecera{position:sticky;top:0;background:#F2EBFA;padding:10px;border:1px solid #6D3FA9;z-index:1;}')}></iframe>
+<p>La cabecera empieza en su lugar normal. Cuando alcanza el borde superior, se mantiene allí durante el desplazamiento permitido.</p>
+<p>Si sticky no funciona como esperas, comprueba que existe un umbral distinto de auto en el eje correspondiente, que hay recorrido suficiente y que ningún ancestro con overflow crea un área de desplazamiento distinta de la que esperabas.</p>
+<div class="lab" data-lab="scroll"><h3>Laboratorio 3. Static, fixed y sticky durante el desplazamiento</h3><label>position <select name="modo"><option>static</option><option>fixed</option><option selected>sticky</option></select></label><label>top (px) <input name="top" type="range" min="0" max="45" value="0"/><output data-out="top">0</output></label><pre><code data-code></code></pre><iframe class="scroll-preview" data-frame title="Comparación de cabeceras durante el desplazamiento" sandbox=""></iframe><p data-explanation class="nota"></p><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+</div></details>
+
+<details class="apartado" id="pos-10"><summary><h2>10. Comparación de los cinco valores</h2></summary><div class="contenido"><div class="tabla-scroll"><table><thead><tr><th>Position</th><th>¿Conserva hueco?</th><th>Referencia habitual</th><th>Uso</th></tr></thead><tbody>{[['static','Sí','Flujo normal','Contenido habitual'],['relative','Sí','Posición normal propia','Ajustes y referencia de hijos'],['absolute','No','Bloque contenedor','Distintivos y superposiciones locales'],['fixed','No','Viewport','Controles persistentes'],['sticky','Sí','Área de desplazamiento y límites del contenedor','Cabeceras adherentes']].map(f=><tr>{f.map(v=><td>{v}</td>)}</tr>)}</tbody></table></div><p>Pregunta primero si necesitas conservar el hueco original; después identifica respecto a qué referencia quieres colocar la caja.</p></div></details>
+
+<details class="apartado" id="pos-11"><summary><h2>11. Superposición de elementos: z-index</h2></summary><div class="contenido">
+<p>Cuando dos cajas coinciden en una zona de la pantalla, el navegador determina el orden en que se dibujan. Z-index participa en ese orden. En cajas posicionadas dentro de un mismo contexto, un valor positivo mayor suele situarse delante de uno menor.</p>
+<pre><code>{htmlCapas}</code></pre><pre><code>{cssCapas}</code></pre><iframe title="Dos cajas superpuestas con z-index" sandbox="" srcdoc={preview(htmlCapas,cssCapas)}></iframe>
+<p>La caja A se dibuja delante de B aunque aparece antes en HTML. Z-index también se aplica a elementos flex y grid en determinadas condiciones que estudiaremos después.</p>
+<div class="lab" data-lab="capas"><h3>Laboratorio 4. Cambiar el orden de apilamiento</h3><label>z-index de A <input name="a" type="range" min="0" max="10" value="2"/><output data-out="a">2</output></label><label>z-index de B <input name="b" type="range" min="0" max="10" value="1"/><output data-out="b">1</output></label><pre><code data-code></code></pre><iframe data-frame title="Laboratorio de z-index" sandbox=""></iframe><p data-explanation class="nota"></p><div class="acciones"><button type="button" data-reset>Restaurar</button><button type="button" data-copy>Copiar CSS</button></div><p data-status role="status"></p></div>
+</div></details>
+
+<details class="apartado" id="pos-12"><summary><h2>12. Contextos de apilamiento</h2></summary><div class="contenido">
+<p>Un contexto de apilamiento es un grupo de cajas que se ordena internamente y se dibuja como una unidad frente a otros contextos. Un hijo no puede superar a un contexto hermano simplemente aumentando su propio z-index.</p>
+<pre><code>{`<div class="grupo-a"><div class="hijo">Hijo: 999</div></div>
+<div class="grupo-b">Grupo B: 2</div>`}</code></pre>
+<pre><code>{`.grupo-a { position: relative; z-index: 1; }
+.hijo { position: absolute; z-index: 999; }
+.grupo-b { position: relative; z-index: 2; }`}</code></pre>
+<iframe title="El hijo no escapa de su contexto de apilamiento" sandbox="" srcdoc={preview('<div class="grupo-a">Grupo A: 1<div class="hijo">Hijo: 999</div></div><div class="grupo-b">Grupo B: 2</div>','.grupo-a{position:relative;z-index:1;background:#F2EBFA;border:1px solid #6D3FA9;width:180px;height:90px;padding:8px}.hijo{position:absolute;z-index:999;top:30px;left:30px;width:135px;height:85px;padding:8px;background:#E9F6EF;border:2px solid #24856A}.grupo-b{position:relative;z-index:2;top:-30px;left:85px;width:140px;height:90px;padding:8px;background:#FCEAF3;border:2px solid #93345F}')}></iframe>
+<p>El grupo B tapa parte del hijo porque el grupo A completo está por detrás. Entre otros mecanismos, crean contextos position relative o absolute con z-index distinto de auto, fixed, sticky, opacity menor que 1 y transform distinto de none.</p><p class="nota">No memorices todos los casos ahora. Recuerda que z-index no es una competición global de números.</p>
+</div></details>
+
+<details class="apartado" id="pos-13"><summary><h2>13. Aplicaciones prácticas</h2></summary><div class="contenido">
+<h3>Distintivo de novedad</h3><p>Coloca un distintivo dentro de una tarjeta con un padre relative y un hijo absolute.</p><pre><code>{cssTarjeta}</code></pre>
+<h3>Menú adherente</h3><pre><code>{`nav { position: sticky; top: 0; z-index: 2; background: white; }`}</code></pre><p>Conserva el hueco del menú y deja que el contenido siga su flujo normal.</p>
+<h3>Botón de ayuda o enlace para volver arriba</h3><pre><code>{`.ayuda { position: fixed; bottom: 15px; right: 15px; }`}</code></pre><p>Si el control realiza una acción, utiliza button; si navega a una dirección o ancla, utiliza a. CSS no sustituye la semántica HTML.</p>
+<h3>Superposición decorativa</h3><p>Una pequeña etiqueta sobre una imagen puede usar absolute. El texto esencial debe seguir siendo legible y no quedar tapado.</p>
+<iframe title="Etiqueta sobre una imagen decorativa" sandbox="" srcdoc={preview('<article class="imagen"><div class="paisaje" aria-hidden="true"></div><span class="etiqueta">Nuevo</span><h3>Curso de diseño web</h3></article>','.imagen{position:relative;max-width:300px;border:1px solid #6D3FA9;padding:10px}.paisaje{height:100px;background:#F2EBFA;border:1px solid #C9B8DE}.etiqueta{position:absolute;top:18px;right:18px;background:#17684F;color:white;padding:5px 8px}')}</iframe>
+</div></details>
+
+<details class="apartado" id="pos-14"><summary><h2>14. Errores habituales</h2></summary><div class="contenido">
+<h3>Top no funciona</h3><p>Comprueba si position sigue siendo static. No añadas desplazamientos sin identificar el tipo de posicionamiento.</p>
+<h3>La etiqueta aparece fuera de su tarjeta</h3><p>Inspecciona los ancestros. Establece position: relative en la tarjeta si debe ser el bloque contenedor.</p>
+<h3>Las cajas se superponen</h3><p>Absolute y fixed no reservan hueco. Evita maquetar toda la página con coordenadas fijas. Utiliza el flujo normal y, posteriormente, Flexbox y Grid.</p>
+<h3>Sticky no se adhiere</h3><p>Revisa top, la altura del contenedor y el overflow de los ancestros.</p>
+<h3>Z-index enorme sin resultado</h3><p>Comprueba el contexto de apilamiento del padre en lugar de aumentar el número sin límite.</p>
+<h3>Contenido tapado al navegar a un ancla</h3><p>Una cabecera sticky puede cubrir el título de destino. Puedes reservar distancia con scroll-margin-top en los destinos de navegación.</p><pre><code>{`section[id] { scroll-margin-top: 80px; }`}</code></pre>
+<Practice><p>Utiliza las herramientas del navegador para desactivar temporalmente position, top o z-index de un ejemplo. Identifica qué propiedad explica el cambio.</p></Practice>
+</div></details>
+
+<details class="apartado" id="pos-15"><summary><h2>15. Resumen de propiedades</h2></summary><div class="contenido"><table><thead><tr><th>Declaración</th><th>Función</th></tr></thead><tbody>{[['position: static','Flujo normal'],['position: relative','Desplazamiento con hueco conservado'],['position: absolute','Ubicación fuera del flujo respecto a un bloque contenedor'],['position: fixed','Ubicación normalmente respecto al viewport'],['position: sticky','Adherencia durante el desplazamiento'],['top / right / bottom / left','Desplazamientos según el modo de posición'],['inset','Abreviatura de los cuatro desplazamientos'],['z-index','Orden de apilamiento'],['scroll-margin-top','Separación superior al desplazar un elemento a la vista']].map(([a,b])=><tr><td><code>{a}</code></td><td>{b}</td></tr>)}</tbody></table><p class="nota">Relative conserva el espacio; absolute y fixed lo eliminan del flujo. Sticky conserva su espacio y depende de los límites de desplazamiento. Z-index se interpreta dentro de contextos.</p></div></details>
+
+<details class="apartado" id="pos-16"><summary><h2>16. Práctica final: página de una escuela web</h2></summary><div class="contenido">
+<p>Construye una página con menú adherente, distintivos dentro de tarjetas y un enlace fijo para volver al inicio. No uses Flexbox ni Grid todavía.</p>
+<h3>1. Crea index.html y estilos.css</h3><pre><code>{finalHTML}</code></pre>
+<h3>2. Diseña la estructura general</h3><p>Aplica box-sizing: border-box, Arial, fondo claro y una anchura máxima de 850px al contenido principal. Centra main con márgenes automáticos.</p>
+<h3>3. Haz que el menú se adhiera</h3><p>Utiliza sticky, top: 0, fondo morado claro y z-index: 2. Conserva el flujo de los demás elementos.</p>
+<h3>4. Personaliza las tarjetas</h3><p>Utiliza position: relative, borde morado, relleno de 20px y margen vertical. Aplica absolute a las etiquetas y colócalas a 10px del borde superior y derecho. Reserva espacio por encima de los títulos.</p>
+<h3>5. Añade el enlace fijo</h3><p>Colócalo a 12px del borde inferior y derecho de la ventana. Utiliza z-index: 3 y reserva espacio al final de la página. El enlace debe funcionar con teclado.</p>
+<h3>6. Comprueba el resultado</h3><p>Desplázate dentro de la vista previa; pulsa los enlaces y observa las tarjetas. Reduce también el ancho de tu propia ventana al reproducir el ejercicio.</p>
+<iframe class="final-preview" title="Resultado de la práctica final de posicionamiento" sandbox="" srcdoc={finalHTML.replace('<link rel="stylesheet" href="estilos.css">',`<style>${finalCSS}</style>`)}></iframe>
+<details><summary>Consultar solución CSS completa</summary><pre><code>{finalCSS}</code></pre></details>
+<Practice><p>Elimina relative de .curso y observa el cambio. Recupera la declaración. Cambia sticky por fixed en nav y comprueba que pierde su hueco. Finalmente, vuelve a sticky y prueba el sitio con una pantalla estrecha.</p><details><summary>Conclusiones</summary><p>Sin relative, las etiquetas pueden tomar otro bloque contenedor y dejar de estar asociadas visualmente a cada tarjeta. Fixed no conserva el espacio del menú; sticky sí. El posicionamiento debe resolver necesidades concretas y no impedir leer el contenido.</p></details></Practice>
+</div></details>
+
+<details class="apartado" id="pos-17"><summary><h2>17. Autoevaluación interactiva</h2></summary><div class="contenido"><p>Responde las veinte preguntas y consulta la corrección razonada. Ninguna respuesta está marcada inicialmente.</p><form id="quiz-posicionamiento"><label for="progreso-pos">Preguntas respondidas</label><progress id="progreso-pos" max={preguntas.length} value="0"></progress><p data-progress>0 de 20</p>{preguntas.map(([q,opciones,correcta,explicacion],i)=><fieldset data-question data-correct={correcta} data-explanation={explicacion}><legend>{i+1}. {q}</legend>{opciones.map((op,j)=><label class="quiz-op"><input type="radio" name={`pos-q-${i}`} value={j}/><span>{String.fromCharCode(65+j)}. {op}</span></label>)}<p data-feedback hidden></p></fieldset>)}<div class="acciones"><button type="submit">Corregir</button><button type="reset">Volver a empezar</button></div><p data-result role="status"></p></form></div></details>
+<TopicNav previous={{href:'/formularios/',label:'Tema 8: Formularios'}} next={{href:'/flotantes/',label:'Tema 10: Elementos flotantes'}} />
+</div>
+</Base>
+<script is:inline>
+(() => {
+ const root=document.querySelector('.tema-posicionamiento'); if(!root || root.dataset.ready)return; root.dataset.ready='true';
+ const sections=[...root.querySelectorAll('details.apartado')];
+ root.querySelector('[data-open-all]').addEventListener('click',()=>sections.forEach(d=>d.open=true));
+ root.querySelector('[data-close-all]').addEventListener('click',()=>sections.forEach(d=>d.open=false));
+ function openAnchor(hash=location.hash){const target=sections.find(d=>'#'+d.id===hash);if(target){target.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}}
+ root.querySelectorAll('.indice a').forEach(a=>a.addEventListener('click',()=>openAnchor(a.hash)));
+ window.addEventListener('hashchange',()=>openAnchor());openAnchor();
+ const boxes='<div class="escenario"><div class="caja">Caja 1</div><div class="caja especial">Caja 2</div><div class="caja">Caja 3</div></div>';
+ const boxesCSS='.escenario{position:relative;border:2px dashed #6D3FA9;padding:12px;min-height:210px}.caja{width:120px;padding:8px;margin:6px 0;background:#E9F6EF;border:1px solid #24856A}.especial{background:#FCEAF3;border-color:#93345F}';
+ const builders={
+ flujo:v=>({html:boxes,base:boxesCSS,css:`.especial {\n    position: ${v.modo};\n    top: ${v.top}px;\n    left: ${v.left}px;\n}`,explanation:v.modo==='static'?'Los desplazamientos no se aplican.':v.modo==='relative'?'Caja 2 se desplaza visualmente, pero Caja 3 mantiene su lugar.':'Caja 2 sale del flujo y Caja 3 ocupa el espacio disponible.'}),
+ referencia:v=>({html:'<div class="exterior">Ancestro exterior<article class="tarjeta"><h3>Tarjeta interior</h3><span class="etiqueta">Nuevo</span><p>Contenido</p></article></div>',base:'.exterior{border:2px dashed #24856A;padding:30px 15px;min-height:200px}.tarjeta{border:2px solid #6D3FA9;margin:10px 20px;padding:20px}.tarjeta h3{margin-top:35px}.etiqueta{background:#17684F;color:white;padding:4px 8px}',css:`.exterior { position: relative; }\n.tarjeta { position: ${v.padre}; }\n.etiqueta {\n    position: absolute;\n    top: ${v.top}px;\n    right: ${v.right}px;\n}`,explanation:v.padre==='relative'?'La tarjeta interior es el bloque contenedor.':'La tarjeta static no establece la referencia; el ancestro exterior relativo la proporciona.'}),
+ scroll:v=>({html:'<p>Texto antes de la cabecera.</p><header class="cabecera">Cabecera del ejemplo</header><main>'+Array.from({length:12},(_,i)=>`<p>Bloque ${i+1}. Desplázate dentro de esta ventana.</p>`).join('')+'</main>',base:'.cabecera{background:#F2EBFA;border:1px solid #6D3FA9;padding:8px}main{padding-top:65px}',css:`.cabecera {\n    position: ${v.modo};\n    top: ${v.top}px;\n    ${v.modo==='fixed'?'left: 12px;\n    right: 12px;\n    ':''}z-index: 1;\n}`,explanation:v.modo==='static'?'La cabecera se desplaza con el contenido.':v.modo==='fixed'?'La cabecera queda fijada a la ventana de demostración desde el principio.':'La cabecera se adhiere al alcanzar el umbral superior.'}),
+ capas:v=>({html:'<div class="escenario"><div class="capa primera">A</div><div class="capa segunda">B</div></div>',base:'.escenario{position:relative;height:170px}.capa{position:absolute;width:135px;height:100px;padding:15px;border:2px solid #6D3FA9}.primera{top:10px;left:10px;background:#F2EBFA}.segunda{top:45px;left:70px;background:#FCEAF3}',css:`.primera { z-index: ${v.a}; }\n.segunda { z-index: ${v.b}; }`,explanation:Number(v.a)>Number(v.b)?'A queda delante.':Number(v.a)<Number(v.b)?'B queda delante.':'Empate: en este ejemplo B se pinta después por su orden en el documento.'})
+ };
+ root.querySelectorAll('[data-lab]').forEach(lab=>{
+ const controls=[...lab.querySelectorAll('input,select')],defaults=controls.map(c=>c.value),frame=lab.querySelector('[data-frame]'),code=lab.querySelector('[data-code]'),status=lab.querySelector('[data-status]');
+ function update(){const v=Object.fromEntries(controls.map(c=>[c.name,c.value]));const {html,base,css,explanation}=builders[lab.dataset.lab](v);lab.querySelectorAll('[data-out]').forEach(o=>o.textContent=v[o.dataset.out]);code.textContent=css;lab.querySelector('[data-explanation]').textContent=explanation;frame.srcdoc=`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:12px;font:16px/1.5 Arial,sans-serif;color:#272332;background:white}${base}\n${css}</style></head><body>${html}</body></html>`;status.textContent='';}
+ controls.forEach(c=>c.addEventListener('input',update));lab.querySelector('[data-reset]').addEventListener('click',()=>{controls.forEach((c,i)=>c.value=defaults[i]);update();status.textContent='Valores iniciales restaurados.'});lab.querySelector('[data-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.textContent);status.textContent='CSS copiado.'}catch{status.textContent='Selecciona y copia el código manualmente.'}});update();
+ });
+ const quiz=root.querySelector('#quiz-posicionamiento'),fields=[...quiz.querySelectorAll('[data-question]')],result=quiz.querySelector('[data-result]');
+ function progress(){const n=fields.filter(f=>f.querySelector('input:checked')).length;quiz.querySelector('progress').value=n;quiz.querySelector('[data-progress]').textContent=`${n} de ${fields.length}`;}
+ function clear(){fields.forEach(f=>{f.querySelector('[data-feedback]').hidden=true;f.querySelectorAll('label').forEach(l=>l.classList.remove('acierto','fallo'))});result.textContent='';}
+ quiz.addEventListener('change',()=>{clear();progress()});quiz.addEventListener('reset',()=>{clear();setTimeout(progress,0)});quiz.addEventListener('submit',e=>{e.preventDefault();clear();const missing=fields.find(f=>!f.querySelector('input:checked'));if(missing){result.textContent='Responde todas las preguntas.';missing.querySelector('input').focus();return;}let score=0;fields.forEach(f=>{const correct=Number(f.dataset.correct),chosen=f.querySelector('input:checked'),ok=Number(chosen.value)===correct;if(ok)score++;f.querySelectorAll('input').forEach(i=>{if(Number(i.value)===correct)i.closest('label').classList.add('acierto');else if(i.checked)i.closest('label').classList.add('fallo')});const feedback=f.querySelector('[data-feedback]');feedback.textContent=`${ok?'Correcto':'Incorrecto'}. Respuesta ${String.fromCharCode(65+correct)}. ${f.dataset.explanation}`;feedback.hidden=false;});result.textContent=`Resultado: ${score} de ${fields.length} (${Math.round(score/fields.length*100)} %).`;});progress();
+})();
+</script>
+<style>
+.tema-posicionamiento{--morado:#6d3fa9;--verde:#17684f;--rosa:#93345f;--linea:#dfd5eb;min-width:0;color:#272332}
+.indice{margin:1.5rem 0;padding:1rem 1.5rem;border-left:4px solid var(--morado);background:#f2ebfa}
+.indice h2{margin-top:0;font-size:1.15rem}.indice ol{columns:2;column-gap:2rem}.indice li{break-inside:avoid;margin:.35rem 0}.indice a{color:var(--morado);text-underline-offset:3px}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.acciones button{font:inherit;font-size:.9rem;border:1px solid var(--morado);border-radius:4px;padding:.6rem .85rem;background:white;color:var(--morado);cursor:pointer}.acciones button:hover{background:#f2ebfa}.ayuda{font-size:.9rem;color:#625a6c}
+.apartado{margin:.65rem 0;border:1px solid var(--linea);background:white;scroll-margin-top:6rem}.apartado>summary{padding:1rem 1.2rem;cursor:pointer;color:var(--morado);background:#fcfafd}.apartado>summary h2{display:inline;font-size:1.15rem;margin:0;color:inherit}.apartado[open]>summary{background:#f2ebfa;border-bottom:1px solid var(--linea)}.contenido{padding:1rem 1.25rem;min-width:0}.contenido h3{margin-top:1.5rem}.contenido pre{max-width:100%;overflow:auto}.contenido table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}.contenido th,.contenido td{padding:.6rem;border:1px solid var(--linea);text-align:left}.contenido th{background:#f2ebfa;color:var(--morado)}
+.contenido iframe{display:block;box-sizing:border-box;width:100%;height:220px;border:1px solid #bbdccc;margin:1rem 0;background:white}.contenido iframe.final-preview{height:440px}.contenido details{padding:.75rem;margin:1rem 0;border:1px solid #bbdccc;background:#f5faf7}.contenido details summary{cursor:pointer;color:var(--verde);font-weight:600}
+.lab{padding:1rem;border:1px solid #c9b8de;border-top:4px solid var(--morado);background:#fcfafd;margin:1.5rem 0}.lab h3{margin-top:0;color:var(--morado)}.lab>label{display:block;margin:.8rem 0}.lab input[type=range]{display:block;width:100%;accent-color:var(--morado)}.lab select{font:inherit;max-width:100%;padding:.5rem}.lab [data-status]{font-size:.85rem;color:var(--verde)}
+.nota{padding:1rem;border-left:4px solid #24856a;background:#e9f6ef;color:var(--verde);margin:1rem 0}.error-ejemplo{border-bottom:1px solid var(--linea);padding-bottom:1rem}.mal{color:var(--rosa);font-weight:600}.bien{color:var(--verde);font-weight:600}
+#quiz-posicionamiento fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--linea)}#quiz-posicionamiento legend{font-weight:600;padding:0 .3rem}.quiz-op{display:flex;align-items:flex-start;gap:.6rem;padding:.65rem;margin:.3rem 0;cursor:pointer}.quiz-op input{flex-shrink:0;margin-top:.3rem;accent-color:var(--morado)}.quiz-op.acierto{background:#e9f6ef;color:var(--verde)}.quiz-op.fallo{background:#fceaf3;color:var(--rosa)}[data-feedback]:not([hidden]){padding:.75rem;background:#f2ebfa;border-left:3px solid var(--morado)}[data-feedback][hidden]{display:none}#quiz-posicionamiento progress{width:100%;accent-color:var(--morado)}[data-result]:not(:empty){padding:1rem;background:#f2ebfa;font-weight:bold;color:var(--morado)}
+.tema-posicionamiento :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--morado);outline-offset:3px}
+@media(max-width:650px){.indice ol{columns:1}.apartado{scroll-margin-top:2rem}.apartado>summary{padding:.85rem}.contenido{padding:.8rem}.contenido iframe.final-preview{height:400px}.lab{padding:.8rem}}
+.contenido iframe.scroll-preview{height:280px}.contenido iframe[data-frame]{height:270px}.contenido iframe[data-frame].scroll-preview{height:280px}.diagrama{margin:1rem auto;max-width:420px}.diagrama svg{width:100%;height:auto}.diagrama figcaption{font-size:.85rem;color:#625a6c}.tabla-scroll{overflow-x:auto}.lab output{font-weight:600;color:var(--morado)}
+</style>

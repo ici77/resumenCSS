@@ -1,0 +1,4 @@
+---
+const { questions } = Astro.props;
+---
+<section class="check"><h2>Comprueba que lo has entendido</h2>{questions.map(({q,a}) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>

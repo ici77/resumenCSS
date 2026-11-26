@@ -1,0 +1,6182 @@
+
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+// ==========================================
+// ÍNDICE DEL TEMA
+// ==========================================
+
+const apartados = [
+  ['colores', 'Color del texto y del fondo'],
+  ['formatos', 'Formas de representar colores'],
+  ['transparencia', 'Transparencia y opacidad'],
+  ['fondos', 'Imágenes de fondo'],
+  ['familias', 'Familias tipográficas'],
+  ['tamano', 'Tamaño de letra'],
+  ['grosor-estilo', 'Grosor y estilo de letra'],
+  ['alineacion', 'Alineación del texto'],
+  ['decoracion', 'Decoración y transformación'],
+  ['espaciado', 'Espaciado del texto'],
+  ['sombras', 'Sombras de texto'],
+  ['legibilidad', 'Legibilidad y accesibilidad'],
+  ['laboratorios', 'Laboratorios interactivos'],
+  ['resumen', 'Resumen de propiedades'],
+  ['practica-final', 'Práctica final'],
+  ['autoevaluacion', 'Autoevaluación']
+];
+
+// ==========================================
+// GENERADOR DE DEMOSTRACIONES AISLADAS
+// ==========================================
+
+const preview = (html, css = '') => `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 12px;
+      color: #272332;
+      background-color: white;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    ${css}
+  </style>
+</head>
+<body>
+  ${html}
+</body>
+</html>`;
+
+// Imagen local generada para las demostraciones de fondo.
+// No necesita conexión ni archivos adicionales.
+
+const imagenSVG = `<svg xmlns="http://www.w3.org/2000/svg"
+  width="180" height="120" viewBox="0 0 180 120">
+  <rect width="180" height="120" fill="#F2EBFA"/>
+  <circle cx="140" cy="27" r="13" fill="#D94F91"/>
+  <path d="M0 120 L0 85 L48 35 L100 105 L140 62 L180 105 L180 120Z"
+    fill="#6D3FA9"/>
+  <path d="M0 120 L65 82 L120 120Z" fill="#24856A"/>
+</svg>`;
+
+const imagenDemo =
+  `data:image/svg+xml,${encodeURIComponent(imagenSVG)}`;
+
+const cssFondoDemo = `
+  .caja {
+    width: 100%;
+    height: 150px;
+    background-color: #F2EBFA;
+    background-image: url("${imagenDemo}");
+    border: 1px solid #6D3FA9;
+    box-sizing: border-box;
+  }
+`;
+
+// ==========================================
+// DEMOSTRACIONES DE FORMATOS DE COLOR
+// ==========================================
+
+const formatosColor = [
+  {
+    nombre: 'Nombre del color',
+    codigo: 'purple',
+    descripcion: 'CSS reconoce nombres de colores en inglés.',
+    ejemplos: ['red', 'blue', 'green', 'purple', 'orange']
+  },
+  {
+    nombre: 'Hexadecimal (HEX)',
+    codigo: '#6D3FA9',
+    descripcion: 'Representa los componentes rojo, verde y azul mediante dígitos hexadecimales.',
+    ejemplos: ['#FF0000', '#0000FF', '#008000', '#6D3FA9']
+  },
+  {
+    nombre: 'RGB',
+    codigo: 'rgb(109, 63, 169)',
+    descripcion: 'Indica la cantidad de rojo, verde y azul que se combina para obtener el color.',
+    ejemplos: [
+      'rgb(255, 0, 0)',
+      'rgb(0, 255, 0)',
+      'rgb(0, 0, 255)'
+    ]
+  },
+  {
+    nombre: 'HSL',
+    codigo: 'hsl(266, 46%, 45%)',
+    descripcion: 'Define el color mediante tono, saturación y luminosidad.',
+    ejemplos: [
+      'hsl(0, 100%, 50%)',
+      'hsl(120, 100%, 50%)',
+      'hsl(240, 100%, 50%)'
+    ]
+  }
+];
+
+// ==========================================
+// PROPIEDADES TIPOGRÁFICAS
+// ==========================================
+
+const familiasTipograficas = [
+  {
+    familia: 'serif',
+    css: 'Georgia, serif',
+    descripcion: 'Letras con pequeños remates en sus extremos.'
+  },
+  {
+    familia: 'sans-serif',
+    css: 'Arial, sans-serif',
+    descripcion: 'Letras sin remates, habituales en interfaces y páginas web.'
+  },
+  {
+    familia: 'monospace',
+    css: '"Courier New", monospace',
+    descripcion: 'Todos los caracteres ocupan el mismo ancho. Se utiliza habitualmente para mostrar código.'
+  },
+  {
+    familia: 'cursive',
+    css: 'cursive',
+    descripcion: 'Familia genérica que imita estilos de escritura manual.'
+  },
+  {
+    familia: 'fantasy',
+    css: 'fantasy',
+    descripcion: 'Familia genérica de carácter decorativo.'
+  }
+];
+
+const valoresPeso = [
+  ['300', 'Ligero'],
+  ['400', 'Normal'],
+  ['500', 'Medio'],
+  ['600', 'Seminegrita'],
+  ['700', 'Negrita'],
+  ['900', 'Muy grueso']
+];
+
+const valoresAlineacion = [
+  ['left', 'Izquierda', 'Alinea el texto al borde izquierdo.'],
+  ['center', 'Centro', 'Centra las líneas de texto.'],
+  ['right', 'Derecha', 'Alinea el texto al borde derecho.'],
+  ['justify', 'Justificado', 'Ajusta los espacios para alinear las líneas a ambos lados.']
+];
+
+const valoresDecoracion = [
+  ['none', 'Sin decoración'],
+  ['underline', 'Subrayado'],
+  ['overline', 'Línea superior'],
+  ['line-through', 'Tachado']
+];
+
+const valoresTransformacion = [
+  ['none', 'Mantiene el texto original'],
+  ['uppercase', 'Convierte el texto a mayúsculas'],
+  ['lowercase', 'Convierte el texto a minúsculas'],
+  ['capitalize', 'Convierte a mayúscula la letra inicial de cada palabra']
+];
+
+// ==========================================
+// PRÁCTICA FINAL
+// ==========================================
+
+const htmlPractica = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Escuela de desarrollo web</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Escuela de desarrollo web</h1>
+        <p>Aprende a crear tus propias páginas web.</p>
+    </header>
+
+    <main>
+
+        <h2>Sobre el curso</h2>
+
+        <p>
+            En este curso aprenderás a crear documentos
+            HTML y a personalizar su aspecto mediante CSS.
+        </p>
+
+        <h2>Contenidos</h2>
+
+        <ul>
+            <li>Estructura de documentos HTML.</li>
+            <li>Hojas de estilos CSS.</li>
+            <li>Diseño de páginas web.</li>
+        </ul>
+
+        <p class="aviso">
+            Recuerda realizar todas las actividades.
+        </p>
+
+        <p>
+            Consulta los contenidos del
+            <a href="#">manual del curso</a>.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>Formación en desarrollo web</p>
+    </footer>
+
+</body>
+</html>`;
+
+const cssPractica = `/* Estilos generales */
+
+body {
+    background-color: #FCFAFD;
+    color: #272332;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Cabecera */
+
+header {
+    background-color: #6D3FA9;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    font-size: 32px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Contenido principal */
+
+h2 {
+    color: #6D3FA9;
+    font-size: 24px;
+}
+
+p {
+    font-size: 18px;
+}
+
+li {
+    color: #17684F;
+}
+
+/* Aviso destacado */
+
+.aviso {
+    background-color: #FCEAF3;
+    color: #93345F;
+    font-weight: bold;
+    font-style: italic;
+}
+
+/* Enlaces */
+
+a {
+    color: #6D3FA9;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #17684F;
+}
+
+/* Pie de página */
+
+footer {
+    background-color: #E9F6EF;
+    color: #17684F;
+    text-align: center;
+}`;
+
+// ==========================================
+// AUTOEVALUACIÓN
+// ==========================================
+
+const preguntas = [
+  {
+    q: '¿Qué propiedad modifica el color del texto?',
+    opciones: [
+      'background-color',
+      'font-color',
+      'color',
+      'text-color'
+    ],
+    correcta: 2,
+    explicacion: 'La propiedad color establece el color del texto.'
+  },
+  {
+    q: '¿Qué propiedad establece el color de fondo?',
+    opciones: [
+      'background-color',
+      'color',
+      'font-background',
+      'text-color'
+    ],
+    correcta: 0,
+    explicacion: 'background-color establece el color de fondo de un elemento.'
+  },
+  {
+    q: '¿Cuál es un color hexadecimal válido?',
+    opciones: [
+      'HEX(255)',
+      'color(255)',
+      '255-0-0',
+      '#FF0000'
+    ],
+    correcta: 3,
+    explicacion: '#FF0000 representa el color rojo mediante una notación hexadecimal.'
+  },
+  {
+    q: '¿Qué representan las siglas RGB?',
+    opciones: [
+      'Red, Gray, Black',
+      'Red, Green, Blue',
+      'Rose, Green, Brown',
+      'Red, Gold, Blue'
+    ],
+    correcta: 1,
+    explicacion: 'RGB representa los componentes rojo, verde y azul.'
+  },
+  {
+    q: '¿Qué significa un canal alfa con valor 0?',
+    opciones: [
+      'Totalmente transparente',
+      'Totalmente opaco',
+      'Color negro',
+      'Color blanco'
+    ],
+    correcta: 0,
+    explicacion: 'Un alfa de 0 indica transparencia completa y un alfa de 1 indica opacidad completa.'
+  },
+  {
+    q: '¿Qué propiedad permite utilizar una imagen de fondo?',
+    opciones: [
+      'image-background',
+      'background-color',
+      'background-image',
+      'img'
+    ],
+    correcta: 2,
+    explicacion: 'background-image permite establecer una imagen como fondo de un elemento.'
+  },
+  {
+    q: '¿Cómo evitamos que una imagen de fondo se repita?',
+    opciones: [
+      'background-image: none',
+      'background-size: none',
+      'background-position: center',
+      'background-repeat: no-repeat'
+    ],
+    correcta: 3,
+    explicacion: 'El valor no-repeat evita la repetición de la imagen de fondo.'
+  },
+  {
+    q: '¿Qué hace background-size: cover?',
+    opciones: [
+      'Muestra siempre toda la imagen',
+      'Cubre toda la zona de fondo, aunque recorte parte de la imagen',
+      'Elimina el fondo',
+      'Repite la imagen'
+    ],
+    correcta: 1,
+    explicacion: 'cover conserva las proporciones y amplía la imagen hasta cubrir toda el área disponible.'
+  },
+  {
+    q: '¿Qué propiedad permite establecer el tipo de letra?',
+    opciones: [
+      'font-family',
+      'font-size',
+      'font-style',
+      'font-weight'
+    ],
+    correcta: 0,
+    explicacion: 'font-family establece la fuente o familia tipográfica.'
+  },
+  {
+    q: '¿Qué familia tipográfica se utiliza habitualmente para mostrar código?',
+    opciones: [
+      'fantasy',
+      'cursive',
+      'monospace',
+      'serif'
+    ],
+    correcta: 2,
+    explicacion: 'En las fuentes monospace todos los caracteres tienen el mismo ancho.'
+  },
+  {
+    q: '¿Qué propiedad establece el tamaño del texto?',
+    opciones: [
+      'text-width',
+      'font-weight',
+      'text-height',
+      'font-size'
+    ],
+    correcta: 3,
+    explicacion: 'font-size establece el tamaño de letra.'
+  },
+  {
+    q: '¿Qué declaración permite mostrar texto en negrita?',
+    opciones: [
+      'font-style: bold',
+      'font-weight: bold',
+      'text-decoration: bold',
+      'font-family: bold'
+    ],
+    correcta: 1,
+    explicacion: 'font-weight controla el grosor de la letra.'
+  },
+  {
+    q: '¿Cómo podemos mostrar un texto en cursiva?',
+    opciones: [
+      'font-size: italic',
+      'font-weight: italic',
+      'font-style: italic',
+      'text-align: italic'
+    ],
+    correcta: 2,
+    explicacion: 'font-style permite solicitar una variante cursiva de la fuente.'
+  },
+  {
+    q: '¿Qué declaración centra el contenido textual?',
+    opciones: [
+      'text-align: center',
+      'font-align: center',
+      'text-position: center',
+      'align: center'
+    ],
+    correcta: 0,
+    explicacion: 'text-align controla la alineación horizontal del contenido en línea dentro de su contenedor.'
+  },
+  {
+    q: '¿Qué valor permite tachar un texto?',
+    opciones: [
+      'underline',
+      'overline',
+      'uppercase',
+      'line-through'
+    ],
+    correcta: 3,
+    explicacion: 'text-decoration: line-through añade una línea que atraviesa el texto.'
+  },
+  {
+    q: '¿Qué declaración muestra un texto en mayúsculas?',
+    opciones: [
+      'font-style: uppercase',
+      'text-transform: uppercase',
+      'text-decoration: uppercase',
+      'font-weight: uppercase'
+    ],
+    correcta: 1,
+    explicacion: 'text-transform permite modificar la presentación de las mayúsculas y minúsculas.'
+  },
+  {
+    q: '¿Qué propiedad controla la altura de las líneas?',
+    opciones: [
+      'letter-spacing',
+      'word-spacing',
+      'line-height',
+      'text-indent'
+    ],
+    correcta: 2,
+    explicacion: 'line-height controla la altura de las cajas de línea y afecta a la separación vertical del texto.'
+  },
+  {
+    q: '¿Qué propiedad modifica la separación entre letras?',
+    opciones: [
+      'letter-spacing',
+      'word-spacing',
+      'line-height',
+      'font-spacing'
+    ],
+    correcta: 0,
+    explicacion: 'letter-spacing modifica el espaciado entre caracteres.'
+  },
+  {
+    q: '¿Qué propiedad permite añadir una sombra al texto?',
+    opciones: [
+      'font-shadow',
+      'box-shadow',
+      'shadow-text',
+      'text-shadow'
+    ],
+    correcta: 3,
+    explicacion: 'text-shadow permite aplicar una o varias sombras al texto.'
+  },
+  {
+    q: '¿Qué contraste mínimo exige WCAG AA para el texto de tamaño normal, salvo excepciones?',
+    opciones: [
+      '1:1',
+      '4.5:1',
+      '2:1',
+      'No existe un mínimo'
+    ],
+    correcta: 1,
+    explicacion: 'El contraste mínimo habitual para texto normal en el nivel AA es de 4.5:1.'
+  }
+];
+---
+
+<Base title="Tema 4 · Colores, fondos y texto">
+
+  <p class="tag">Tema 4</p>
+
+  <h1>Colores, fondos y texto</h1>
+
+  <p class="lead">
+    Una vez que sabemos seleccionar los elementos HTML,
+    podemos comenzar a modificar su aspecto.
+    En este tema aprenderás a trabajar con colores,
+    imágenes de fondo, tipos de letra y propiedades
+    del texto para crear páginas web claras,
+    atractivas y fáciles de leer.
+  </p>
+
+  <Objetivos items={[
+    'Comprender cómo influye una paleta en la identidad, la jerarquía y la accesibilidad de una web.',
+    'Diferenciar el color del texto y el color del fondo.',
+    'Representar colores utilizando diferentes formatos.',
+    'Comprender la transparencia y la opacidad.',
+    'Utilizar y personalizar imágenes de fondo.',
+    'Elegir familias y tamaños de letra adecuados.',
+    'Aplicar propiedades de alineación, decoración y espaciado.',
+    'Crear combinaciones de colores legibles.',
+    'Personalizar una página HTML mediante una hoja de estilos externa.'
+  ]} />
+
+  <nav class="indice-tema" aria-label="Contenido del tema">
+
+    <h2>En este tema</h2>
+
+    <ol>
+      {apartados.map(([id, texto]) => (
+        <li>
+          <a href={`#${id}`}>{texto}</a>
+        </li>
+      ))}
+    </ol>
+
+  </nav>
+
+  <!-- =========================================
+       1. COLOR DEL TEXTO Y DEL FONDO
+       ========================================= -->
+
+  <section id="colores">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>1. Color del texto y color del fondo</h2></summary>
+
+    <h3>Por qué importa elegir bien los colores</h3>
+
+    <p>
+      Elegir colores no es solo una cuestión de decoración. Una paleta es un
+      conjunto de colores elegido para usarlo de forma coherente en una web.
+      Sus combinaciones afectan a cómo se identifica la página, a dónde dirigimos
+      la atención y a lo fácil que resulta leer y utilizar su contenido.
+    </p>
+
+    <InfoGraphic
+      src="/images/colores.jpeg"
+      alt="Ilustración sobre el papel del color en la identidad visual, la coherencia y la accesibilidad de una web"
+      caption="El color comunica, organiza y contribuye a la accesibilidad"
+    />
+
+    <ul>
+      <li><strong>Identidad y coherencia:</strong> repetir una paleta en títulos, enlaces y botones ayuda a que las distintas páginas se reconozcan como parte del mismo sitio.</li>
+      <li><strong>Jerarquía visual:</strong> reservar un color de acento para acciones importantes ayuda a destacarlas sin que todo compita por la atención.</li>
+      <li><strong>Sensación y contexto:</strong> los colores pueden sugerir distintas sensaciones, pero sus asociaciones no son universales: dependen de la cultura, las personas y el contexto.</li>
+      <li><strong>Legibilidad y accesibilidad:</strong> comprueba el contraste entre cada texto y su fondo, y no uses únicamente el color para comunicar errores, estados o instrucciones.</li>
+    </ul>
+
+    <p>
+      La imagen resume estas ideas, pero sus ejemplos de contraste son ilustrativos
+      y sus etiquetas pueden resultar confusas. No decidas si una combinación es
+      accesible solo por su aspecto: mídela con una herramienta. Para texto normal,
+      WCAG AA requiere habitualmente al menos <strong>4.5:1</strong>; consulta las
+      excepciones y el texto grande en <a href="#legibilidad">Legibilidad y accesibilidad</a>.
+    </p>
+
+    <h3>Crear una paleta con Coolors</h3>
+
+    <p>
+      <a href="https://coolors.co/" target="_blank" rel="noopener noreferrer">Coolors</a>
+      es una herramienta externa para generar y explorar paletas. Puedes usarla para
+      inspirarte, obtener códigos hexadecimales y comprobar combinaciones; algunas
+      funciones pueden requerir una cuenta o una suscripción.
+    </p>
+
+    <Practice>
+      <ol>
+        <li>Abre Coolors y entra en el generador de paletas. Prueba a generar combinaciones con la barra espaciadora.</li>
+        <li>Elige colores para el fondo, el texto y un acento para enlaces o botones. Anota sus códigos hexadecimales.</li>
+        <li>Comprueba el contraste de cada combinación de texto y fondo, también en botones y enlaces, con el <a href="#laboratorios">laboratorio de contraste</a> de este tema.</li>
+        <li>Si no alcanza el contraste necesario, ajusta los colores y vuelve a comprobarlos. Añade texto o iconos cuando el color indique un estado.</li>
+      </ol>
+      <p>Una paleta visualmente atractiva no garantiza por sí sola que todas sus combinaciones sean legibles.</p>
+    </Practice>
+
+    <p>
+      Dos de las propiedades CSS más utilizadas son
+      <code>color</code> y <code>background-color</code>.
+    </p>
+
+    <p>
+      Aunque ambas trabajan con colores,
+      cumplen funciones diferentes.
+    </p>
+
+    <h3>1.1. La propiedad color</h3>
+
+    <p>
+      La propiedad <code>color</code> permite establecer
+      el color del texto de un elemento.
+    </p>
+
+    <pre><code>{`p {
+    color: purple;
+}`}</code></pre>
+
+    <p>
+      Esta regla selecciona todos los párrafos
+      y establece su texto de color morado.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+
+    <pre><code>{`<h2>Mi página web</h2>
+
+<p>Estoy aprendiendo CSS.</p>
+
+<p>Este es otro párrafo.</p>`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Ejemplo de la propiedad color"
+        sandbox=""
+        srcdoc={preview(
+          '<h2>Mi página web</h2><p>Estoy aprendiendo CSS.</p><p>Este es otro párrafo.</p>',
+          'p { color: purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      El encabezado mantiene su color original.
+      Solo los párrafos coinciden directamente
+      con el selector de la regla.
+    </p>
+
+    <h3>1.2. La propiedad background-color</h3>
+
+    <p>
+      Permite establecer el color de fondo de un elemento.
+    </p>
+
+    <pre><code>{`p {
+    background-color: yellow;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Ejemplo de color de fondo"
+        sandbox=""
+        srcdoc={preview(
+          '<p>Este párrafo tiene fondo amarillo.</p>',
+          'p { background-color: yellow; }'
+        )}
+        class="preview-corta"
+      ></iframe>
+
+    </div>
+
+    <p>
+      El texto conserva su color y lo que cambia
+      es el fondo del elemento.
+    </p>
+
+    <h3>1.3. Combinar color y fondo</h3>
+
+    <pre><code>{`.aviso {
+    color: blue;
+    background-color: yellow;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Combinación de color y fondo"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="aviso">Actividad obligatoria.</p>',
+          '.aviso { color: blue; background-color: yellow; }'
+        )}
+        class="preview-corta"
+      ></iframe>
+
+    </div>
+
+    <h3>1.4. Diferencia visual entre ambas propiedades</h3>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>color: purple;</figcaption>
+
+        <div class="muestra-color-texto">
+          Aprendiendo CSS
+        </div>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>background-color: lavender;</figcaption>
+
+        <div class="muestra-color-fondo">
+          Aprendiendo CSS
+        </div>
+
+      </figure>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Recuerda</strong>
+
+      <p>
+        <code>color</code> modifica el color del texto.
+        <code>background-color</code> modifica el fondo.
+      </p>
+
+      <p>
+        No existe una propiedad CSS llamada
+        <code>font-color</code>.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>
+        Escribe una regla CSS para que todos los
+        encabezados h2 tengan texto blanco y fondo verde.
+      </p>
+
+      <details>
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`h2 {
+    color: white;
+    background-color: green;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       2. FORMATOS DE COLOR
+       ========================================= -->
+
+  <section id="formatos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>2. Formas de representar colores en CSS</h2></summary>
+
+    <p>
+      CSS permite escribir un mismo color utilizando
+      diferentes sistemas de representación.
+    </p>
+
+    <p>
+      No necesitamos memorizar todos los códigos.
+      Lo importante es comprender cómo funcionan
+      y saber reconocerlos.
+    </p>
+
+    <h3>2.1. Colores mediante nombres</h3>
+
+    <p>
+      La forma más sencilla consiste en utilizar
+      nombres de colores reconocidos por CSS.
+    </p>
+
+    <p>
+      Estos nombres se escriben en inglés.
+      No podemos utilizar directamente nombres
+      de colores en español.
+    </p>
+
+    <div class="paleta-colores">
+
+      {[
+        ['red', 'Rojo'],
+        ['blue', 'Azul'],
+        ['green', 'Verde'],
+        ['yellow', 'Amarillo'],
+        ['purple', 'Morado'],
+        ['orange', 'Naranja'],
+        ['pink', 'Rosa'],
+        ['gray', 'Gris'],
+        ['black', 'Negro'],
+        ['white', 'Blanco']
+      ].map(([color, nombre]) => (
+        <figure class="muestra-paleta">
+
+          <div
+            class="color-chip"
+            style={`background-color: ${color}`}
+          ></div>
+
+          <figcaption>
+            <strong>{nombre}</strong>
+            <code>{color}</code>
+          </figcaption>
+
+        </figure>
+      ))}
+
+    </div>
+
+    <pre><code>{`h1 {
+    color: red;
+}
+
+body {
+    background-color: white;
+}`}</code></pre>
+
+    <p>
+      Utilizar nombres es cómodo para aprender CSS,
+      aunque resulta limitado cuando queremos
+      conseguir un tono muy concreto.
+    </p>
+
+    <h3>2.2. Colores hexadecimales: HEX</h3>
+
+    <p>
+      Un color hexadecimal comienza con el símbolo
+      almohadilla <code>#</code>.
+    </p>
+
+    <p>
+      En su forma habitual está compuesto por
+      seis caracteres organizados en tres parejas.
+    </p>
+
+    <div class="hex-anatomia">
+
+      <span class="hex-signo">#</span>
+
+      <div>
+        <span class="hex-red">FF</span>
+        <small>Rojo</small>
+      </div>
+
+      <div>
+        <span class="hex-green">00</span>
+        <small>Verde</small>
+      </div>
+
+      <div>
+        <span class="hex-blue">00</span>
+        <small>Azul</small>
+      </div>
+
+    </div>
+
+    <p>
+      Cada pareja representa la intensidad de uno
+      de los tres componentes del color:
+      rojo, verde y azul.
+    </p>
+
+    <p>
+      Los valores utilizan el sistema hexadecimal,
+      que contiene los números del 0 al 9 y
+      las letras de la A a la F.
+    </p>
+
+    <ul>
+      <li><code>00</code>: intensidad mínima.</li>
+      <li><code>FF</code>: intensidad máxima.</li>
+    </ul>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Color</th>
+          <th>Código HEX</th>
+          <th>Muestra</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {[
+          ['Rojo', '#FF0000'],
+          ['Verde puro', '#00FF00'],
+          ['Azul', '#0000FF'],
+          ['Negro', '#000000'],
+          ['Blanco', '#FFFFFF'],
+          ['Amarillo', '#FFFF00'],
+          ['Morado', '#6D3FA9']
+        ].map(([nombre, valor]) => (
+          <tr>
+            <td>{nombre}</td>
+            <td><code>{valor}</code></td>
+            <td>
+              <span
+                class="mini-color"
+                style={`background-color: ${valor}`}
+                aria-label={nombre}
+              ></span>
+            </td>
+          </tr>
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h4>Notación hexadecimal abreviada</h4>
+
+    <p>
+      Cuando cada pareja está formada por dos
+      caracteres iguales, podemos abreviar el color
+      utilizando tres caracteres.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Forma completa</th>
+          <th>Forma abreviada</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>#FFFFFF</code></td>
+          <td><code>#FFF</code></td>
+        </tr>
+        <tr>
+          <td><code>#000000</code></td>
+          <td><code>#000</code></td>
+        </tr>
+        <tr>
+          <td><code>#FF0000</code></td>
+          <td><code>#F00</code></td>
+        </tr>
+        <tr>
+          <td><code>#336699</code></td>
+          <td><code>#369</code></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p>
+      Las letras mayúsculas y minúsculas son
+      equivalentes en los códigos hexadecimales.
+    </p>
+
+    <h3>2.3. Colores RGB</h3>
+
+    <p>
+      RGB son las siglas de Red, Green y Blue:
+      rojo, verde y azul.
+    </p>
+
+    <p>
+      Este sistema permite crear colores combinando
+      diferentes intensidades de esos tres componentes.
+    </p>
+
+    <pre><code>{`rgb(rojo, verde, azul)`}</code></pre>
+
+    <p>
+      Cuando utilizamos valores numéricos,
+      cada componente se expresa habitualmente
+      mediante un número entre 0 y 255.
+    </p>
+
+    <div class="resultado">
+
+      <div class="rgb-diagrama">
+
+        <div class="rgb-canal">
+
+          <span style="background:#ff0000"></span>
+          <strong>R</strong>
+          <small>Rojo</small>
+
+        </div>
+
+        <div class="rgb-canal">
+
+          <span style="background:#00ff00"></span>
+          <strong>G</strong>
+          <small>Verde</small>
+
+        </div>
+
+        <div class="rgb-canal">
+
+          <span style="background:#0000ff"></span>
+          <strong>B</strong>
+          <small>Azul</small>
+
+        </div>
+
+      </div>
+
+      <p>
+        Combinamos las intensidades de los tres
+        componentes para obtener el color final.
+      </p>
+
+    </div>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Color</th>
+          <th>RGB</th>
+          <th>HEX equivalente</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Rojo</td>
+          <td><code>rgb(255, 0, 0)</code></td>
+          <td><code>#FF0000</code></td>
+        </tr>
+        <tr>
+          <td>Verde puro</td>
+          <td><code>rgb(0, 255, 0)</code></td>
+          <td><code>#00FF00</code></td>
+        </tr>
+        <tr>
+          <td>Azul</td>
+          <td><code>rgb(0, 0, 255)</code></td>
+          <td><code>#0000FF</code></td>
+        </tr>
+        <tr>
+          <td>Negro</td>
+          <td><code>rgb(0, 0, 0)</code></td>
+          <td><code>#000000</code></td>
+        </tr>
+        <tr>
+          <td>Blanco</td>
+          <td><code>rgb(255, 255, 255)</code></td>
+          <td><code>#FFFFFF</code></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p>
+      También existe una sintaxis moderna que
+      utiliza espacios en lugar de comas.
+    </p>
+
+    <pre><code>{`color: rgb(109, 63, 169);
+
+/* Sintaxis moderna */
+color: rgb(109 63 169);`}</code></pre>
+
+    <p>Las dos declaraciones representan el mismo color.</p>
+
+    <!-- LABORATORIO RGB -->
+
+    <div class="lab laboratorio" id="laboratorio-rgb">
+
+      <h3>Experimenta: crea tu propio color RGB</h3>
+
+      <p>
+        Modifica la cantidad de rojo, verde y azul.
+        Observa cómo cambia el resultado.
+      </p>
+
+      <div class="controles">
+
+        {[
+          ['red', 'Rojo', 109],
+          ['green', 'Verde', 63],
+          ['blue', 'Azul', 169]
+        ].map(([canal, etiqueta, valor]) => (
+
+          <label>
+
+            {etiqueta}
+
+            <input
+              type="range"
+              min="0"
+              max="255"
+              value={valor}
+              data-rgb={canal}
+            />
+
+            <output data-rgb-value={canal}>
+              {valor}
+            </output>
+
+          </label>
+
+        ))}
+
+      </div>
+
+      <div
+        class="rgb-resultado"
+        data-rgb-preview
+        style="background-color:rgb(109,63,169)"
+        aria-label="Color RGB generado"
+      ></div>
+
+      <p class="nombre-archivo">CSS generado</p>
+
+      <pre><code data-rgb-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-rgb-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-rgb-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-rgb-status role="status"></p>
+
+    </div>
+
+    <h3>2.4. Colores HSL</h3>
+
+    <p>
+      HSL es otro sistema que permite representar
+      colores de una forma diferente a RGB.
+    </p>
+
+    <p>
+      Sus siglas corresponden a Hue, Saturation
+      y Lightness: tono, saturación y luminosidad.
+    </p>
+
+    <pre><code>{`hsl(tono, saturación, luminosidad)`}</code></pre>
+
+    <h4>Tono — Hue</h4>
+
+    <p>
+      Indica qué color elegimos dentro del
+      círculo cromático.
+    </p>
+
+    <p>
+      Se expresa habitualmente mediante un ángulo
+      entre 0 y 360 grados.
+    </p>
+
+    <div class="tono-barra"></div>
+
+    <div class="tono-etiquetas">
+
+      <span>0°</span>
+      <span>60°</span>
+      <span>120°</span>
+      <span>180°</span>
+      <span>240°</span>
+      <span>300°</span>
+      <span>360°</span>
+
+    </div>
+
+    <h4>Saturación — Saturation</h4>
+
+    <p>
+      Indica la intensidad cromática del color.
+      Se expresa mediante un porcentaje.
+    </p>
+
+    <p>
+      Una saturación del 0% produce un tono de gris,
+      mientras que una saturación del 100%
+      representa la máxima saturación del modelo HSL.
+    </p>
+
+    <div class="paleta-colores">
+
+      {[0, 25, 50, 75, 100].map(valor => (
+
+        <figure class="muestra-paleta">
+
+          <div
+            class="color-chip"
+            style={`background-color:hsl(270, ${valor}%, 50%)`}
+          ></div>
+
+          <figcaption>
+            {valor}% saturación
+          </figcaption>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <h4>Luminosidad — Lightness</h4>
+
+    <p>
+      Indica si el color se aproxima al negro
+      o al blanco.
+    </p>
+
+    <ul>
+      <li>0%: negro.</li>
+      <li>50%: punto medio de luminosidad HSL.</li>
+      <li>100%: blanco.</li>
+    </ul>
+
+    <div class="paleta-colores">
+
+      {[0, 25, 50, 75, 100].map(valor => (
+
+        <figure class="muestra-paleta">
+
+          <div
+            class="color-chip"
+            style={`background-color:hsl(270, 70%, ${valor}%)`}
+          ></div>
+
+          <figcaption>
+            {valor}% luminosidad
+          </figcaption>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <pre><code>{`h2 {
+    color: hsl(270, 60%, 40%);
+}`}</code></pre>
+
+    <p>
+      HSL resulta especialmente útil cuando queremos
+      crear diferentes tonos de una misma familia
+      cromática.
+    </p>
+
+    <h3>2.5. Comparación de los formatos</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Formato</th>
+          <th>Ejemplo</th>
+          <th>Cuándo utilizarlo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Nombre</td>
+          <td><code>red</code></td>
+          <td>Ejercicios sencillos.</td>
+        </tr>
+        <tr>
+          <td>HEX</td>
+          <td><code>#FF0000</code></td>
+          <td>Paletas de diseño y colores concretos.</td>
+        </tr>
+        <tr>
+          <td>RGB</td>
+          <td><code>rgb(255, 0, 0)</code></td>
+          <td>Control de los componentes del color.</td>
+        </tr>
+        <tr>
+          <td>HSL</td>
+          <td><code>hsl(0, 100%, 50%)</code></td>
+          <td>Variaciones de tono, saturación y luminosidad.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <aside class="nota-esencial">
+
+      <strong>No necesitas memorizar los códigos</strong>
+
+      <p>
+        Los editores de código suelen incorporar
+        selectores visuales de color que permiten
+        elegir un tono y obtener su código CSS.
+      </p>
+
+      <p>
+        Para empezar puedes utilizar nombres
+        de colores y códigos hexadecimales.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       3. TRANSPARENCIA
+       ========================================= -->
+
+  <section id="transparencia">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>3. Transparencia y opacidad</h2></summary>
+
+    <p>
+      En ocasiones queremos que un color no sea
+      completamente opaco y permita ver parcialmente
+      lo que hay detrás.
+    </p>
+
+    <h3>3.1. RGBA y canal alfa</h3>
+
+    <p>
+      Además de los componentes rojo, verde y azul,
+      podemos añadir un cuarto valor llamado alfa.
+    </p>
+
+    <pre><code>{`rgba(rojo, verde, azul, alfa)`}</code></pre>
+
+    <p>
+      El valor alfa se encuentra entre 0 y 1.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Alfa</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>Totalmente transparente.</td>
+        </tr>
+        <tr>
+          <td>0.25</td>
+          <td>25% de opacidad.</td>
+        </tr>
+        <tr>
+          <td>0.5</td>
+          <td>50% de opacidad.</td>
+        </tr>
+        <tr>
+          <td>0.75</td>
+          <td>75% de opacidad.</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Totalmente opaco.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <div class="transparencia-muestras">
+
+      {[0, 0.25, 0.5, 0.75, 1].map(alfa => (
+
+        <figure>
+
+          <div class="cuadricula-fondo">
+
+            <div
+              class="capa-transparente"
+              style={`background-color: rgba(109, 63, 169, ${alfa})`}
+            ></div>
+
+          </div>
+
+          <figcaption>
+            Alfa: {alfa}
+          </figcaption>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <pre><code>{`.aviso {
+    background-color: rgba(109, 63, 169, 0.3);
+}`}</code></pre>
+
+    <p>
+      La sintaxis moderna de RGB permite escribir
+      el canal alfa después de una barra.
+    </p>
+
+    <pre><code>{`background-color: rgb(109 63 169 / 30%);`}</code></pre>
+
+    <p>
+      HSL también admite un canal alfa.
+    </p>
+
+    <pre><code>{`background-color: hsl(270 60% 40% / 50%);`}</code></pre>
+
+    <h3>3.2. La propiedad opacity</h3>
+
+    <p>
+      La propiedad <code>opacity</code> permite
+      controlar la opacidad del elemento completo.
+    </p>
+
+    <pre><code>{`.caja {
+    opacity: 0.5;
+}`}</code></pre>
+
+    <p>
+      Esto afecta al resultado visual de todo el
+      elemento, incluido su texto y su contenido.
+    </p>
+
+    <h3>3.3. Diferencia entre alfa y opacity</h3>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>Fondo con canal alfa</figcaption>
+
+        <pre><code>{`background-color:
+    rgba(109, 63, 169, 0.3);`}</code></pre>
+
+        <div class="demo-alfa">
+          El texto mantiene su opacidad.
+        </div>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>Opacity</figcaption>
+
+        <pre><code>{`background-color: purple;
+opacity: 0.3;`}</code></pre>
+
+        <div class="demo-opacity">
+          También se atenúa el texto.
+        </div>
+
+      </figure>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>¿Cuál debes utilizar?</strong>
+
+      <p>
+        Si únicamente quieres que el fondo sea
+        transparente, utiliza un color con canal alfa.
+      </p>
+
+      <p>
+        Si quieres reducir la opacidad de todo
+        el elemento, utiliza opacity.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>
+        Crea una clase llamada aviso con texto negro
+        y fondo amarillo al 40% de opacidad,
+        sin hacer transparente el texto.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`.aviso {
+    color: black;
+    background-color: rgba(255, 255, 0, 0.4);
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       4. IMÁGENES DE FONDO
+       ========================================= -->
+
+  <section id="fondos">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>4. Imágenes de fondo</h2></summary>
+
+    <p>
+      Además de utilizar un color, podemos utilizar
+      una imagen como fondo de un elemento HTML.
+    </p>
+
+    <h3>4.1. La propiedad background-image</h3>
+
+    <p>
+      Para establecer una imagen de fondo utilizamos
+      <code>background-image</code> y la función
+      <code>url()</code>.
+    </p>
+
+    <pre><code>{`body {
+    background-image: url("fondo.jpg");
+}`}</code></pre>
+
+    <p>
+      Entre los paréntesis indicamos la ubicación
+      del archivo de imagen.
+    </p>
+
+    <h4>¿Desde dónde se calcula la ruta?</h4>
+
+    <p>
+      Cuando utilizamos una hoja de estilos externa,
+      la ruta relativa de background-image se calcula
+      desde la ubicación del archivo CSS que contiene
+      esa declaración, no desde el documento HTML.
+    </p>
+
+    <pre><code>{`mi-proyecto/
+├── index.html
+├── css/
+│   └── estilos.css
+└── images/
+    └── fondo.jpg`}</code></pre>
+
+    <p>
+      Para cargar fondo.jpg desde estilos.css
+      debemos subir un nivel y entrar en images.
+    </p>
+
+    <pre><code>{`body {
+    background-image: url("../images/fondo.jpg");
+}`}</code></pre>
+
+    <h3>4.2. Diferencia entre una imagen HTML y un fondo CSS</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Imagen HTML</th>
+          <th>Imagen de fondo CSS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>&lt;img&gt;</code></td>
+          <td><code>background-image</code></td>
+        </tr>
+        <tr>
+          <td>Forma parte del contenido.</td>
+          <td>Forma parte de la presentación.</td>
+        </tr>
+        <tr>
+          <td>Puede tener texto alternativo mediante alt.</td>
+          <td>No dispone directamente de un atributo alt.</td>
+        </tr>
+        <tr>
+          <td>Aporta dimensiones al elemento de imagen.</td>
+          <td>No determina por sí sola el tamaño del elemento.</td>
+        </tr>
+        <tr>
+          <td>Fotografías, productos, diagramas e información.</td>
+          <td>Texturas, patrones y elementos decorativos.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <aside class="nota-esencial">
+
+      <strong>Contenido o decoración</strong>
+
+      <p>
+        Si la imagen aporta información necesaria
+        para comprender la página, utiliza normalmente
+        una imagen HTML con un texto alternativo adecuado.
+      </p>
+
+      <p>
+        Utiliza background-image principalmente
+        para imágenes decorativas.
+      </p>
+
+    </aside>
+
+    <h3>4.3. La propiedad background-repeat</h3>
+
+    <p>
+      Si una imagen de fondo es más pequeña que
+      el espacio disponible, el navegador puede
+      repetirla para cubrir ese espacio.
+    </p>
+
+    <p>
+      La propiedad background-repeat permite
+      controlar esa repetición.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor</th>
+          <th>Comportamiento</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>repeat</code></td>
+          <td>Repite horizontal y verticalmente.</td>
+        </tr>
+        <tr>
+          <td><code>repeat-x</code></td>
+          <td>Repite horizontalmente.</td>
+        </tr>
+        <tr>
+          <td><code>repeat-y</code></td>
+          <td>Repite verticalmente.</td>
+        </tr>
+        <tr>
+          <td><code>no-repeat</code></td>
+          <td>No repite la imagen.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <div class="comparacion">
+
+      {['repeat', 'repeat-x', 'repeat-y', 'no-repeat'].map(valor => (
+
+        <figure class="muestra">
+
+          <figcaption>
+            <code>{`background-repeat: ${valor};`}</code>
+          </figcaption>
+
+          <div
+            class="demo-fondo"
+            style={`
+              background-image: url("${imagenDemo}");
+              background-repeat: ${valor};
+              background-size: 90px 60px;
+            `}
+          ></div>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <h3>4.4. La propiedad background-size</h3>
+
+    <p>
+      Permite controlar el tamaño con el que
+      se muestra la imagen de fondo.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor</th>
+          <th>Comportamiento</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>auto</code></td>
+          <td>Utiliza las dimensiones naturales cuando están disponibles.</td>
+        </tr>
+        <tr>
+          <td><code>cover</code></td>
+          <td>Cubre toda la zona de fondo, conservando las proporciones.</td>
+        </tr>
+        <tr>
+          <td><code>contain</code></td>
+          <td>Permite mostrar la imagen completa conservando las proporciones.</td>
+        </tr>
+        <tr>
+          <td><code>100% 100%</code></td>
+          <td>Adapta la imagen a ambas dimensiones y puede deformarla.</td>
+        </tr>
+        <tr>
+          <td><code>200px auto</code></td>
+          <td>Establece una anchura concreta y calcula la altura.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <div class="comparacion">
+
+      {[
+        ['auto', 'Tamaño original'],
+        ['cover', 'Cubre todo el espacio'],
+        ['contain', 'Muestra la imagen completa'],
+        ['100% 100%', 'Adapta ambas dimensiones']
+      ].map(([valor, descripcion]) => (
+
+        <figure class="muestra">
+
+          <figcaption>
+            <code>{`background-size: ${valor};`}</code>
+          </figcaption>
+
+          <div
+            class="demo-fondo"
+            style={`
+              background-image: url("${imagenDemo}");
+              background-repeat: no-repeat;
+              background-position: center;
+              background-size: ${valor};
+            `}
+          ></div>
+
+          <p class="pie-muestra">
+            {descripcion}
+          </p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>Diferencia entre cover y contain</strong>
+
+      <p>
+        Cover prioriza cubrir todo el espacio.
+        Puede recortar parte de la imagen.
+      </p>
+
+      <p>
+        Contain prioriza mostrar la imagen completa.
+        Puede dejar zonas del fondo sin cubrir.
+      </p>
+
+    </aside>
+
+    <h3>4.5. La propiedad background-position</h3>
+
+    <p>
+      Permite decidir dónde se coloca
+      una imagen de fondo dentro de un elemento.
+    </p>
+
+    <pre><code>{`header {
+    background-image: url("portada.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+}`}</code></pre>
+
+    <div class="comparacion">
+
+      {[
+        ['top left', 'Arriba a la izquierda'],
+        ['top right', 'Arriba a la derecha'],
+        ['center', 'Centro'],
+        ['bottom center', 'Abajo en el centro']
+      ].map(([valor, descripcion]) => (
+
+        <figure class="muestra">
+
+          <figcaption>
+            <code>{`background-position: ${valor};`}</code>
+          </figcaption>
+
+          <div
+            class="demo-fondo"
+            style={`
+              background-image: url("${imagenDemo}");
+              background-repeat: no-repeat;
+              background-size: 100px auto;
+              background-position: ${valor};
+            `}
+          ></div>
+
+          <p class="pie-muestra">{descripcion}</p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <h3>4.6. Combinar propiedades de fondo</h3>
+
+    <p>
+      Estas propiedades se pueden utilizar conjuntamente
+      para conseguir el resultado deseado.
+    </p>
+
+    <pre><code>{`header {
+    background-color: lavender;
+    background-image: url("../images/portada.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}`}</code></pre>
+
+    <p>
+      El color de fondo puede servir como alternativa
+      si la imagen no se carga o no cubre toda
+      la zona disponible.
+    </p>
+
+    <details>
+
+      <summary>Ampliación: la propiedad abreviada background</summary>
+
+      <p>
+        CSS permite reunir varias propiedades
+        de fondo utilizando background.
+      </p>
+
+      <pre><code>{`header {
+    background: lavender
+                url("../images/portada.jpg")
+                center / cover
+                no-repeat;
+}`}</code></pre>
+
+      <p>
+        La barra separa la posición del tamaño.
+      </p>
+
+      <p>
+        Para empezar es preferible escribir las
+        propiedades por separado, de manera que
+        puedas reconocer qué función cumple cada una.
+      </p>
+
+      <p>
+        Ten en cuenta que una propiedad abreviada
+        también puede restablecer las subpropiedades
+        que no se hayan especificado.
+      </p>
+
+    </details>
+
+    <Practice>
+
+      <p>
+        Escribe las reglas necesarias para utilizar
+        una imagen llamada paisaje.jpg como fondo
+        de una cabecera.
+      </p>
+
+      <ol>
+        <li>La imagen no debe repetirse.</li>
+        <li>Debe cubrir todo el espacio disponible.</li>
+        <li>Debe aparecer centrada.</li>
+        <li>El color de fondo alternativo será lavender.</li>
+      </ol>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`header {
+    background-color: lavender;
+    background-image: url("paisaje.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}`}</code></pre>
+
+        <p>
+          En este ejemplo suponemos que la imagen
+          se encuentra junto al archivo CSS.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    <h3>4.7. Fondos con gradientes</h3>
+
+    <p>
+      Un gradiente es una transición gradual entre dos o más colores.
+      A diferencia de una fotografía, el navegador lo genera a partir de
+      CSS: no necesitas guardar ni enlazar un archivo de imagen.
+      Se utiliza con <code>background-image</code> porque CSS lo trata
+      como una imagen de fondo.
+    </p>
+
+    <p>
+      Con <code>linear-gradient()</code>, los colores cambian a lo largo
+      de una línea. En este ejemplo, <code>to right</code> indica que la
+      transición va de izquierda a derecha; primero aparece el azul
+      y después el morado.
+    </p>
+
+    <p class="nombre-archivo">HTML</p>
+    <pre><code>{`<div class="cabecera">
+    <h2>Aprendiendo CSS</h2>
+    <p>Un fondo con dos colores.</p>
+</div>`}</code></pre>
+
+    <p class="nombre-archivo">CSS</p>
+    <pre><code>{`.cabecera {
+    background-color: #172554;
+    background-image: linear-gradient(to right, #172554, #4c1d95);
+    color: white;
+    padding: 2rem;
+}`}</code></pre>
+
+    <div class="resultado">
+      <span class="resultado-label">Resultado</span>
+      <iframe
+        title="Ejemplo de fondo con gradiente lineal"
+        sandbox=""
+        loading="lazy"
+        srcdoc={preview(
+          '<div class="cabecera"><h2>Aprendiendo CSS</h2><p>Un fondo con dos colores.</p></div>',
+          '.cabecera { background-color: #172554; background-image: linear-gradient(to right, #172554, #4c1d95); color: white; padding: 2rem; }'
+        )}
+      ></iframe>
+    </div>
+
+    <p>
+      Puedes cambiar la dirección por <code>to bottom</code> o por un
+      ángulo como <code>90deg</code>, y añadir más colores separados por
+      comas. También puedes indicar dónde se sitúan mediante porcentajes:
+      <code>linear-gradient(to right, #172554 0%, #4c1d95 100%)</code>.
+      El <code>background-color</code> anterior es un color alternativo
+      que queda detrás del gradiente.
+    </p>
+
+    <p>
+      Otro tipo es <code>radial-gradient()</code>, que cambia los colores
+      desde una zona central hacia el exterior, por ejemplo:
+      <code>radial-gradient(circle, #4c1d95, #172554)</code>.
+    </p>
+
+    <h4>Diseñar un gradiente con CSS Gradient</h4>
+
+    <p>
+      <a href="https://cssgradient.io/" target="_blank" rel="noopener noreferrer">CSS Gradient</a>
+      es una herramienta externa que permite crear y previsualizar gradientes
+      y obtener el código CSS. La página está en inglés; puedes experimentar
+      con los colores y la dirección mientras observas cómo cambia el código.
+    </p>
+
+    <Practice>
+      <ol>
+        <li>Abre CSS Gradient y elige dos colores y una dirección para un gradiente lineal.</li>
+        <li>Copia la declaración generada y aplícala al fondo de una caja en tu hoja de estilos.</li>
+        <li>Escribe un título sobre el fondo y prueba a cambiar la dirección o añadir un tercer color.</li>
+        <li>Comprueba el contraste del texto sobre las distintas zonas del gradiente, especialmente la menos favorable, con el <a href="#laboratorios">laboratorio de contraste</a> del tema.</li>
+      </ol>
+      <p>Si el texto no se lee bien en alguna zona, ajusta los colores o coloca el texto sobre un fondo uniforme con contraste suficiente.</p>
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       5. FAMILIAS TIPOGRÁFICAS
+       ========================================= -->
+
+  <section id="familias">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>5. Familias tipográficas</h2></summary>
+
+    <p>
+      La tipografía es uno de los elementos más
+      importantes de una página web.
+    </p>
+
+    <p>
+      Elegir un tipo de letra adecuado facilita
+      la lectura y ayuda a transmitir una
+      identidad visual coherente.
+    </p>
+
+    <InfoGraphic
+      src="/images/tipografia.jpeg"
+      alt="Guía visual de tipografía web: jerarquía, unidades relativas, interlineado, contraste y diseño adaptable"
+      caption="Tipografía web: jerarquía, legibilidad y accesibilidad"
+    />
+
+    <figure class="video-explicativo">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/liGpFP7KOE4"
+        title="Estilos para textos en CSS, por Kiko Palomares"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+      <figcaption>
+        Vídeo: Estilos para textos en CSS, por Kiko Palomares.
+        <a href="https://www.youtube.com/watch?v=liGpFP7KOE4" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>.
+      </figcaption>
+    </figure>
+
+    <h3>5.1. La propiedad font-family</h3>
+
+    <p>
+      La propiedad font-family permite indicar
+      qué fuente queremos utilizar.
+    </p>
+
+    <pre><code>{`body {
+    font-family: Arial, sans-serif;
+}`}</code></pre>
+
+    <p>
+      En este ejemplo solicitamos al navegador
+      que utilice Arial como primera opción.
+    </p>
+
+    <h3>5.2. Familias tipográficas genéricas</h3>
+
+    <p>
+      CSS dispone de familias genéricas que agrupan
+      fuentes con características similares.
+    </p>
+
+    <div class="familias-muestras">
+
+      {familiasTipograficas.map(item => (
+
+        <figure class="familia-muestra">
+
+          <figcaption>
+
+            <strong>{item.familia}</strong>
+
+            <code>{`font-family: ${item.css};`}</code>
+
+          </figcaption>
+
+          <div
+            class="familia-texto"
+            style={`font-family: ${item.css}`}
+          >
+            Aprendiendo CSS — Aa Bb Cc 123
+          </div>
+
+          <p>{item.descripcion}</p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <p>
+      La apariencia concreta de una familia genérica
+      puede variar entre navegadores y dispositivos.
+    </p>
+
+    <h3>5.3. Fuentes alternativas</h3>
+
+    <p>
+      No todos los ordenadores tienen instaladas
+      las mismas fuentes.
+    </p>
+
+    <p>
+      Por eso podemos indicar varias opciones
+      separadas mediante comas.
+    </p>
+
+    <pre><code>{`body {
+    font-family: Arial, Helvetica, sans-serif;
+}`}</code></pre>
+
+    <div class="cadena-fuentes">
+
+      <div>
+        <strong>Arial</strong>
+        <small>Primera opción</small>
+      </div>
+
+      <span aria-hidden="true">→</span>
+
+      <div>
+        <strong>Helvetica</strong>
+        <small>Alternativa</small>
+      </div>
+
+      <span aria-hidden="true">→</span>
+
+      <div>
+        <strong>sans-serif</strong>
+        <small>Familia genérica</small>
+      </div>
+
+    </div>
+
+    <p>
+      Si Arial no está disponible, el navegador
+      intentará utilizar Helvetica.
+    </p>
+
+    <p>
+      Si tampoco puede utilizarla, seleccionará
+      una fuente de la familia genérica sans-serif.
+    </p>
+
+    <h3>5.4. Nombres de fuentes con varias palabras</h3>
+
+    <p>
+      Cuando una fuente tiene un nombre formado
+      por varias palabras, es recomendable
+      escribirlo entre comillas.
+    </p>
+
+    <pre><code>{`p {
+    font-family: "Times New Roman", serif;
+}
+
+code {
+    font-family: "Courier New", monospace;
+}`}</code></pre>
+
+    <h3>5.5. Aplicar diferentes fuentes</h3>
+
+    <pre><code>{`body {
+    font-family: Arial, sans-serif;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Combinación de familias tipográficas"
+        sandbox=""
+        srcdoc={preview(
+          '<h2>Mi página web</h2><p>El encabezado utiliza Georgia y el contenido utiliza Arial.</p>',
+          'body { font-family: Arial, sans-serif; } h2 { font-family: Georgia, serif; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      font-family es una propiedad que normalmente
+      se hereda.
+    </p>
+
+    <p>
+      Por eso podemos establecer una fuente general
+      en body y aplicar otra fuente únicamente a
+      determinados elementos.
+    </p>
+
+    <details>
+
+      <summary>Ampliación: utilizar fuentes externas</summary>
+
+      <p>
+        También es posible incorporar fuentes
+        que no están instaladas en el ordenador
+        del usuario.
+      </p>
+
+      <p>
+        Para ello podemos utilizar archivos de fuente
+        locales mediante la regla @font-face.
+      </p>
+
+      <pre><code>{`@font-face {
+    font-family: "MiFuente";
+    src: url("../fonts/mifuente.woff2")
+         format("woff2");
+    font-display: swap;
+}
+
+body {
+    font-family: "MiFuente", sans-serif;
+}`}</code></pre>
+
+      <p>
+        Para que este ejemplo funcione, el archivo
+        mifuente.woff2 debe existir en la ruta indicada
+        y debemos disponer de los permisos de uso
+        correspondientes.
+      </p>
+
+    </details>
+
+    <Practice>
+
+      <p>
+        Establece Arial como fuente general,
+        Georgia para todos los encabezados h1 y h2
+        y Courier New para los elementos code.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`body {
+    font-family: Arial, sans-serif;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+}
+
+code {
+    font-family: "Courier New", monospace;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       6. TAMAÑO DEL TEXTO
+       ========================================= -->
+
+  <section id="tamano">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>6. Tamaño de letra</h2></summary>
+
+    <h3>6.1. La propiedad font-size</h3>
+
+    <p>
+      La propiedad font-size permite establecer
+      el tamaño de la letra de un elemento.
+    </p>
+
+    <pre><code>{`h1 {
+    font-size: 32px;
+}
+
+p {
+    font-size: 18px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      {[12, 16, 20, 24, 32, 40].map(valor => (
+
+        <div class="tamano-muestra">
+
+          <code>{valor}px</code>
+
+          <p style={`font-size: ${valor}px`}>
+            Aprendiendo CSS
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <h3>6.2. La unidad px</h3>
+
+    <p>
+      px representa el píxel CSS, una unidad
+      de referencia utilizada para establecer
+      dimensiones y tamaños.
+    </p>
+
+    <pre><code>{`p {
+    font-size: 18px;
+}`}</code></pre>
+
+    <p>
+      Es una unidad sencilla para comenzar
+      a trabajar con CSS.
+    </p>
+
+    <p>
+      Un píxel CSS no tiene que corresponder
+      necesariamente a un único píxel físico
+      de la pantalla.
+    </p>
+
+    <h3>6.3. La unidad rem</h3>
+
+    <p>
+      rem es una unidad relativa al tamaño
+      de letra del elemento raíz del documento,
+      normalmente html.
+    </p>
+
+    <pre><code>{`html {
+    font-size: 16px;
+}
+
+p {
+    font-size: 1rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+}`}</code></pre>
+
+    <p>
+      Si el tamaño de referencia es 16px,
+      las equivalencias serían las siguientes:
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor rem</th>
+          <th>Equivalencia con una raíz de 16px</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>0.75rem</td>
+          <td>12px</td>
+        </tr>
+        <tr>
+          <td>1rem</td>
+          <td>16px</td>
+        </tr>
+        <tr>
+          <td>1.25rem</td>
+          <td>20px</td>
+        </tr>
+        <tr>
+          <td>1.5rem</td>
+          <td>24px</td>
+        </tr>
+        <tr>
+          <td>2rem</td>
+          <td>32px</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p>
+      Los 16px son una referencia frecuente,
+      pero pueden variar según la configuración
+      del navegador y los estilos aplicados.
+    </p>
+
+    <p>
+      En proyectos reales, dejar que el tamaño raíz
+      respete las preferencias del usuario puede
+      favorecer la accesibilidad.
+    </p>
+
+    <h3>6.4. La unidad em</h3>
+
+    <p>
+      Cuando utilizamos em en font-size,
+      el tamaño se calcula a partir del tamaño
+      de letra heredado del elemento padre.
+    </p>
+
+    <pre><code>{`<div>
+    <p>Un párrafo dentro de un div</p>
+</div>`}</code></pre>
+
+    <pre><code>{`div {
+    font-size: 20px;
+}
+
+p {
+    font-size: 1.5em;
+}`}</code></pre>
+
+    <p>
+      El párrafo tendrá un tamaño de 30px,
+      porque 1.5 multiplicado por 20 es 30.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        title="Ejemplo de tamaño de fuente mediante em"
+        sandbox=""
+        srcdoc={preview(
+          '<div>Texto del div: 20px<p>Párrafo: 30px</p></div>',
+          'div { font-size:20px; } p { font-size:1.5em; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>6.5. Comparación de unidades</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Unidad</th>
+          <th>Referencia en font-size</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>px</code></td>
+          <td>Píxeles CSS.</td>
+        </tr>
+        <tr>
+          <td><code>rem</code></td>
+          <td>Tamaño de letra del elemento raíz.</td>
+        </tr>
+        <tr>
+          <td><code>em</code></td>
+          <td>Tamaño de letra heredado del elemento padre.</td>
+        </tr>
+        <tr>
+          <td><code>%</code></td>
+          <td>Porcentaje del tamaño de letra heredado.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <aside class="nota-esencial">
+
+      <strong>Para empezar</strong>
+
+      <p>
+        Puedes utilizar px en los primeros ejercicios.
+        Cuando quieras mantener una escala tipográfica
+        relativa a las preferencias del usuario,
+        empieza a utilizar rem.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>
+        Si el tamaño de letra del elemento raíz
+        es 16px, ¿qué tamaño tendrán los elementos
+        con font-size de 2rem y 1.5rem?
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <p>
+          2rem equivale a 32px.
+          1.5rem equivale a 24px.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       7. GROSOR Y ESTILO
+       ========================================= -->
+
+  <section id="grosor-estilo">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>7. Grosor y estilo de letra</h2></summary>
+
+    <h3>7.1. La propiedad font-weight</h3>
+
+    <p>
+      La propiedad font-weight permite modificar
+      el grosor de los caracteres.
+    </p>
+
+    <pre><code>{`p {
+    font-weight: bold;
+}`}</code></pre>
+
+    <p>
+      Los valores más habituales son normal y bold.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>normal</code></td>
+          <td>Grosor normal, equivalente a 400.</td>
+        </tr>
+        <tr>
+          <td><code>bold</code></td>
+          <td>Negrita, equivalente a 700.</td>
+        </tr>
+        <tr>
+          <td><code>lighter</code></td>
+          <td>Solicita un peso relativo más ligero.</td>
+        </tr>
+        <tr>
+          <td><code>bolder</code></td>
+          <td>Solicita un peso relativo más grueso.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <h4>Valores numéricos</h4>
+
+    <p>
+      También podemos utilizar valores numéricos.
+      Son habituales los valores comprendidos
+      entre 100 y 900, aunque CSS moderno permite
+      valores entre 1 y 1000.
+    </p>
+
+    <div class="resultado">
+
+      {valoresPeso.map(([valor, nombre]) => (
+
+        <div class="peso-muestra">
+
+          <code>{valor}</code>
+
+          <p style={`font-weight: ${valor}`}>
+            {nombre} — Aprendiendo CSS
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <p>
+      La diferencia visual depende de los pesos
+      que tenga disponibles la fuente utilizada.
+    </p>
+
+    <p>
+      Una fuente puede disponer únicamente de
+      una variante normal y otra en negrita.
+      Por eso varios valores numéricos pueden
+      producir una apariencia similar.
+    </p>
+
+    <h3>7.2. La propiedad font-style</h3>
+
+    <p>
+      Permite seleccionar el estilo normal,
+      cursivo u oblicuo de una fuente.
+    </p>
+
+    <div class="resultado">
+
+      {[
+        ['normal', 'Texto normal'],
+        ['italic', 'Texto en cursiva'],
+        ['oblique', 'Texto oblicuo']
+      ].map(([valor, texto]) => (
+
+        <div class="peso-muestra">
+
+          <code>{`font-style: ${valor};`}</code>
+
+          <p style={`font-style: ${valor}; font-size: 22px;`}>
+            {texto}
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <pre><code>{`.nota {
+    font-style: italic;
+}`}</code></pre>
+
+    <p>
+      italic solicita una variante cursiva de
+      la fuente. oblique solicita una variante
+      inclinada u oblicua.
+    </p>
+
+    <p>
+      La diferencia visible puede ser pequeña
+      dependiendo de la fuente disponible.
+    </p>
+
+    <h3>7.3. Combinar grosor y estilo</h3>
+
+    <pre><code>{`.importante {
+    font-weight: bold;
+    font-style: italic;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Texto en negrita y cursiva"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="importante">Recuerda entregar las actividades.</p>',
+          '.importante { font-weight: bold; font-style: italic; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <aside class="nota-esencial">
+
+      <strong>HTML semántico y apariencia visual</strong>
+
+      <p>
+        Si un texto tiene una importancia especial,
+        podemos utilizar la etiqueta HTML strong.
+      </p>
+
+      <p>
+        Si únicamente queremos que se vea en negrita
+        por motivos de diseño, podemos utilizar
+        font-weight en CSS.
+      </p>
+
+      <p>
+        De forma similar, em expresa énfasis semántico,
+        mientras que font-style controla la apariencia
+        tipográfica.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       8. ALINEACIÓN
+       ========================================= -->
+
+  <section id="alineacion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>8. Alineación del texto</h2></summary>
+
+    <h3>8.1. La propiedad text-align</h3>
+
+    <p>
+      Permite controlar la alineación horizontal
+      del texto y de otros contenidos en línea
+      dentro de un elemento contenedor.
+    </p>
+
+    <pre><code>{`h1 {
+    text-align: center;
+}`}</code></pre>
+
+    <div class="alineacion-muestras">
+
+      {valoresAlineacion.map(([valor, nombre, descripcion]) => (
+
+        <figure class="muestra">
+
+          <figcaption>
+
+            <strong>{nombre}</strong>
+
+            <code>{`text-align: ${valor};`}</code>
+
+          </figcaption>
+
+          <p
+            class="texto-alineacion"
+            style={`text-align: ${valor}`}
+          >
+            CSS permite modificar la presentación
+            de las páginas web. Una buena alineación
+            facilita la lectura y ayuda a organizar
+            visualmente la información.
+          </p>
+
+          <p class="pie-muestra">
+            {descripcion}
+          </p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <h3>8.2. Centrar el texto no es centrar la caja</h3>
+
+    <p>
+      text-align: center centra el contenido
+      en línea dentro de un elemento.
+    </p>
+
+    <p>
+      No desplaza necesariamente el propio elemento
+      al centro de la página.
+    </p>
+
+    <div class="resultado">
+
+      <iframe
+        title="Diferencia entre centrar texto y centrar un elemento"
+        sandbox=""
+        srcdoc={preview(
+          '<p class="caja">Texto centrado</p>',
+          '.caja { width: 65%; text-align: center; background-color: lavender; border: 2px solid purple; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <p>
+      Observa que el texto está centrado dentro
+      del párrafo, pero el párrafo conserva
+      su posición a la izquierda.
+    </p>
+
+    <p>
+      Aprenderemos a controlar la posición y
+      las dimensiones de las cajas en los temas siguientes.
+    </p>
+
+    <aside class="nota-esencial">
+
+      <strong>Consejo de legibilidad</strong>
+
+      <p>
+        En español, los textos largos suelen resultar
+        más fáciles de leer cuando están alineados
+        a la izquierda.
+      </p>
+
+      <p>
+        La alineación justificada puede crear espacios
+        irregulares entre palabras, especialmente en
+        columnas estrechas.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       9. DECORACIÓN Y TRANSFORMACIÓN
+       ========================================= -->
+
+  <section id="decoracion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>9. Decoración y transformación del texto</h2></summary>
+
+    <h3>9.1. La propiedad text-decoration</h3>
+
+    <p>
+      Permite añadir o modificar líneas decorativas
+      asociadas al texto.
+    </p>
+
+    <div class="resultado">
+
+      {valoresDecoracion.map(([valor, nombre]) => (
+
+        <div class="peso-muestra">
+
+          <code>{`text-decoration: ${valor};`}</code>
+
+          <p style={`text-decoration: ${valor}; font-size: 22px;`}>
+            {nombre}
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <pre><code>{`.tachado {
+    text-decoration: line-through;
+}
+
+.subrayado {
+    text-decoration: underline;
+}`}</code></pre>
+
+    <h3>9.2. Eliminar el subrayado de un enlace</h3>
+
+    <p>
+      Los navegadores suelen mostrar los enlaces
+      con un subrayado.
+    </p>
+
+    <p>
+      Podemos eliminarlo mediante la siguiente regla:
+    </p>
+
+    <pre><code>{`a {
+    text-decoration: none;
+}`}</code></pre>
+
+    <div class="resultado demo-links">
+
+      <p>
+        <a href="#decoracion">
+          Enlace con subrayado
+        </a>
+      </p>
+
+      <p>
+        <a class="sin-subrayado" href="#decoracion">
+          Enlace sin subrayado
+        </a>
+      </p>
+
+    </div>
+
+    <aside class="error">
+
+      <strong>Atención a la accesibilidad</strong>
+
+      <p>
+        Si eliminamos el subrayado, debemos asegurarnos
+        de que los enlaces puedan identificarse claramente.
+      </p>
+
+      <p>
+        Dentro de un párrafo, conservar el subrayado
+        suele ser una opción sencilla y accesible.
+        No conviene depender únicamente del color
+        para distinguir un enlace del resto del texto.
+      </p>
+
+    </aside>
+
+    <h3>9.3. Personalizar la decoración</h3>
+
+    <p>
+      También podemos controlar características
+      como el color y el estilo del subrayado.
+    </p>
+
+    <pre><code>{`a {
+    text-decoration-line: underline;
+    text-decoration-color: purple;
+    text-decoration-style: dotted;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        class="preview-corta"
+        title="Subrayado personalizado"
+        sandbox=""
+        srcdoc={preview(
+          '<a href="#">Consultar información</a>',
+          'a { text-decoration-line: underline; text-decoration-color: purple; text-decoration-style: dotted; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>9.4. La propiedad text-transform</h3>
+
+    <p>
+      Permite modificar la presentación de
+      las letras mayúsculas y minúsculas.
+    </p>
+
+    <div class="resultado">
+
+      {valoresTransformacion.map(([valor, descripcion]) => (
+
+        <div class="transformacion-muestra">
+
+          <code>{`text-transform: ${valor};`}</code>
+
+          <p style={`text-transform: ${valor}`}>
+            Aprendiendo hojas de estilos CSS
+          </p>
+
+          <small>{descripcion}</small>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <p>
+      El texto original del documento HTML no cambia.
+      Lo que cambia es su representación visual.
+    </p>
+
+    <p>
+      capitalize no convierte el resto de las
+      letras de cada palabra en minúsculas.
+    </p>
+
+    <pre><code>{`h1 {
+    text-transform: uppercase;
+}`}</code></pre>
+
+    <Practice>
+
+      <p>
+        Crea una regla para que todos los encabezados
+        h2 aparezcan en mayúsculas, subrayados y
+        de color morado.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`h2 {
+    text-transform: uppercase;
+    text-decoration: underline;
+    color: purple;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       10. ESPACIADO
+       ========================================= -->
+
+  <section id="espaciado">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>10. Espaciado del texto</h2></summary>
+
+    <p>
+      Para conseguir que un texto sea cómodo de leer
+      no basta con elegir un tamaño y un color adecuados.
+    </p>
+
+    <p>
+      También debemos controlar la separación
+      entre líneas, letras y palabras.
+    </p>
+
+    <h3>10.1. La propiedad line-height</h3>
+
+    <p>
+      line-height controla la altura de las cajas
+      de línea de un texto.
+    </p>
+
+    <p>
+      Al aumentar este valor, normalmente aumenta
+      el espacio vertical entre las líneas.
+    </p>
+
+    <pre><code>{`p {
+    font-size: 18px;
+    line-height: 1.6;
+}`}</code></pre>
+
+    <p>
+      Cuando utilizamos un número sin unidad,
+      la altura de línea se calcula multiplicando
+      ese número por el tamaño de letra del elemento.
+    </p>
+
+    <p>
+      En el ejemplo anterior, 18 multiplicado
+      por 1.6 da una altura de línea de 28.8px.
+    </p>
+
+    <div class="comparacion">
+
+      {[
+        ['1', 'Texto con poco espacio'],
+        ['1.6', 'Texto con mayor separación']
+      ].map(([valor, descripcion]) => (
+
+        <figure class="muestra">
+
+          <figcaption>
+            <code>{`line-height: ${valor};`}</code>
+          </figcaption>
+
+          <p
+            class="parrafo-muestra"
+            style={`line-height:${valor}; font-size:16px;`}
+          >
+            Las hojas de estilos permiten modificar
+            la apariencia del contenido HTML.
+            Una separación adecuada entre líneas
+            facilita la lectura de los párrafos
+            y ayuda a comprender la información.
+          </p>
+
+          <p class="pie-muestra">
+            {descripcion}
+          </p>
+
+        </figure>
+
+      ))}
+
+    </div>
+
+    <p>
+      Para textos largos, valores alrededor de
+      1.5 o 1.6 suelen ser un buen punto de partida,
+      dependiendo de la fuente y el diseño.
+    </p>
+
+    <h3>10.2. La propiedad letter-spacing</h3>
+
+    <p>
+      Permite modificar la separación adicional
+      entre los caracteres.
+    </p>
+
+    <pre><code>{`h1 {
+    letter-spacing: 2px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      {['-1px', 'normal', '1px', '3px', '5px'].map(valor => (
+
+        <div class="peso-muestra">
+
+          <code>{`letter-spacing: ${valor};`}</code>
+
+          <p
+            style={`letter-spacing:${valor}; font-size:22px;`}
+          >
+            DESARROLLO WEB
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <p>
+      Los valores positivos aumentan la separación.
+      Los negativos pueden reducirla.
+    </p>
+
+    <p>
+      Una separación excesiva puede dificultar
+      la lectura de textos largos.
+    </p>
+
+    <h3>10.3. La propiedad word-spacing</h3>
+
+    <p>
+      Permite modificar la separación adicional
+      entre las palabras.
+    </p>
+
+    <pre><code>{`p {
+    word-spacing: 5px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      {['normal', '5px', '12px'].map(valor => (
+
+        <div class="peso-muestra">
+
+          <code>{`word-spacing: ${valor};`}</code>
+
+          <p style={`word-spacing: ${valor}`}>
+            Estoy aprendiendo a crear páginas web.
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <h3>10.4. La propiedad text-indent</h3>
+
+    <p>
+      Permite aplicar una sangría al inicio
+      de la primera línea de un bloque de texto.
+    </p>
+
+    <pre><code>{`p {
+    text-indent: 30px;
+}`}</code></pre>
+
+    <div class="resultado">
+
+      <iframe
+        title="Ejemplo de sangría de primera línea"
+        sandbox=""
+        srcdoc={preview(
+          `<p>Este párrafo comienza con una sangría de 30 píxeles. Las siguientes líneas mantienen su posición normal dentro del elemento.</p>`,
+          'p { text-indent: 30px; line-height: 1.6; }'
+        )}
+      ></iframe>
+
+    </div>
+
+    <h3>10.5. No confundas las propiedades</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Qué modifica</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>font-size</code></td>
+          <td>Tamaño de letra.</td>
+          <td><code>18px</code></td>
+        </tr>
+        <tr>
+          <td><code>line-height</code></td>
+          <td>Altura de las líneas.</td>
+          <td><code>1.6</code></td>
+        </tr>
+        <tr>
+          <td><code>letter-spacing</code></td>
+          <td>Separación entre caracteres.</td>
+          <td><code>2px</code></td>
+        </tr>
+        <tr>
+          <td><code>word-spacing</code></td>
+          <td>Separación entre palabras.</td>
+          <td><code>5px</code></td>
+        </tr>
+        <tr>
+          <td><code>text-indent</code></td>
+          <td>Sangría de primera línea.</td>
+          <td><code>30px</code></td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <Practice>
+
+      <p>
+        Escribe una regla CSS para que los párrafos
+        tengan un tamaño de 18px, una altura
+        de línea de 1.6 y una sangría de 20px.
+      </p>
+
+      <details>
+
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`p {
+    font-size: 18px;
+    line-height: 1.6;
+    text-indent: 20px;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       11. SOMBRAS
+       ========================================= -->
+
+  <section id="sombras">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>11. Sombras de texto</h2></summary>
+
+    <p class="nivel-ampliacion">Contenido complementario</p>
+
+    <p>
+      La propiedad text-shadow permite añadir
+      una sombra al texto.
+    </p>
+
+    <pre><code>{`h1 {
+    text-shadow: 2px 3px 4px gray;
+}`}</code></pre>
+
+    <p>
+      En este ejemplo utilizamos cuatro valores.
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Valor</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>2px</td>
+          <td>Desplazamiento horizontal.</td>
+        </tr>
+        <tr>
+          <td>3px</td>
+          <td>Desplazamiento vertical.</td>
+        </tr>
+        <tr>
+          <td>4px</td>
+          <td>Radio de desenfoque.</td>
+        </tr>
+        <tr>
+          <td>gray</td>
+          <td>Color de la sombra.</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <div class="resultado">
+
+      {[
+        'none',
+        '2px 2px gray',
+        '2px 3px 4px gray',
+        '0 0 8px #D94F91'
+      ].map(valor => (
+
+        <div class="peso-muestra">
+
+          <code>{`text-shadow: ${valor};`}</code>
+
+          <p
+            style={`
+              font-size: 30px;
+              font-weight: bold;
+              color: #272332;
+              text-shadow: ${valor};
+            `}
+          >
+            Aprendiendo CSS
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+    <p>
+      Utiliza las sombras con moderación.
+      Una sombra excesiva puede reducir
+      la nitidez y dificultar la lectura.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       12. LEGIBILIDAD Y ACCESIBILIDAD
+       ========================================= -->
+
+  <section id="legibilidad">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>12. Legibilidad y accesibilidad</h2></summary>
+
+    <p>
+      Una página web no debe diseñarse únicamente
+      pensando en su apariencia.
+    </p>
+
+    <p>
+      También debe permitir que las personas
+      puedan leer y comprender su contenido.
+    </p>
+
+    <h3>12.1. Contraste entre texto y fondo</h3>
+
+    <p>
+      El contraste expresa la diferencia de luminancia
+      relativa entre dos colores.
+    </p>
+
+    <p>
+      Un contraste insuficiente puede dificultar
+      la lectura, especialmente a personas con
+      determinadas dificultades visuales.
+    </p>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>Contraste adecuado</figcaption>
+
+        <div
+          class="contraste-ejemplo"
+          style="background:#F2EBFA;color:#272332"
+        >
+          Este texto se lee con facilidad.
+        </div>
+
+        <p class="pie-muestra">
+          Texto oscuro sobre fondo claro.
+        </p>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>Contraste insuficiente</figcaption>
+
+        <div
+          class="contraste-ejemplo"
+          style="background:#FFFFFF;color:#F4BBD8"
+        >
+          Este texto cuesta más leerlo.
+        </div>
+
+        <p class="pie-muestra">
+          Texto muy claro sobre fondo blanco.
+        </p>
+
+      </figure>
+
+    </div>
+
+    <h3>12.2. Recomendaciones de contraste WCAG</h3>
+
+    <p>
+      Las pautas de accesibilidad para el contenido
+      web, conocidas como WCAG, establecen criterios
+      para mejorar el acceso a las páginas web.
+    </p>
+
+    <p>
+      En el nivel AA, el criterio de contraste mínimo
+      establece, con determinadas excepciones:
+    </p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Tipo de texto</th>
+          <th>Contraste mínimo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Texto normal</td>
+          <td>4.5:1</td>
+        </tr>
+        <tr>
+          <td>Texto grande</td>
+          <td>3:1</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+    <p>
+      Se considera texto grande, a estos efectos,
+      el texto de al menos 18 puntos
+      (24 píxeles CSS), o de al menos 14 puntos
+      (aproximadamente 18.67 píxeles CSS)
+      cuando está en negrita.
+    </p>
+
+    <p>
+      Un contraste suficiente es importante,
+      pero por sí solo no garantiza que toda
+      la página sea accesible.
+    </p>
+
+    <h3>12.3. No transmitir información solo mediante colores</h3>
+
+    <p>
+      Imagina un formulario que muestra los campos
+      correctos en verde y los incorrectos en rojo.
+    </p>
+
+    <p>
+      Algunas personas podrían tener dificultades
+      para distinguir esos colores.
+    </p>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+
+        <figcaption>Información incompleta</figcaption>
+
+        <div class="ejemplo-estado estado-error">
+          Correo electrónico
+        </div>
+
+        <p class="pie-muestra">
+          El color es la única pista del error.
+        </p>
+
+      </figure>
+
+      <figure class="muestra">
+
+        <figcaption>Información más clara</figcaption>
+
+        <div class="ejemplo-estado estado-error">
+
+          <strong>Error</strong>
+
+          <p>
+            Introduce una dirección de correo válida.
+          </p>
+
+        </div>
+
+        <p class="pie-muestra">
+          El color se acompaña de un mensaje explicativo.
+        </p>
+
+      </figure>
+
+    </div>
+
+    <h3>12.4. Buenas prácticas para textos web</h3>
+
+    <ul>
+      <li>Utiliza colores con suficiente contraste.</li>
+      <li>Elige tamaños de letra cómodos de leer.</li>
+      <li>Utiliza una altura de línea adecuada.</li>
+      <li>Evita párrafos completos en mayúsculas.</li>
+      <li>No abuses de las fuentes decorativas.</li>
+      <li>Utiliza negrita para destacar información concreta.</li>
+      <li>Evita depender únicamente del color.</li>
+      <li>Respeta las preferencias de ampliación del usuario.</li>
+      <li>Mantén una jerarquía clara de títulos y subtítulos.</li>
+    </ul>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       13. LABORATORIOS
+       ========================================= -->
+
+  <section id="laboratorios">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>13. Laboratorios interactivos</h2></summary>
+
+    <p>
+      Utiliza estos laboratorios para experimentar
+      con las propiedades CSS que acabas de estudiar.
+    </p>
+
+    <!-- LABORATORIO DE COLORES -->
+
+    <div class="lab laboratorio" id="laboratorio-colores">
+
+      <h3>Laboratorio 1. Colores y contraste</h3>
+
+      <p>
+        Modifica el color del texto y del fondo.
+        Comprueba si la combinación elegida
+        alcanza el contraste mínimo para texto normal.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          Color del texto
+
+          <input
+            type="color"
+            value="#272332"
+            data-fg
+          />
+
+        </label>
+
+        <label>
+
+          Color de fondo
+
+          <input
+            type="color"
+            value="#fceaf3"
+            data-bg
+          />
+
+        </label>
+
+      </div>
+
+      <div
+        class="color-output"
+        data-color-output
+      >
+
+        <h4>Mi página web</h4>
+
+        <p>
+          Una buena combinación de colores facilita
+          la lectura y mejora la presentación.
+        </p>
+
+      </div>
+
+      <div class="contraste-medicion">
+
+        <span>Relación de contraste</span>
+
+        <strong data-contrast-value>—</strong>
+
+        <p data-contrast-status aria-live="polite"></p>
+
+      </div>
+
+      <p class="nombre-archivo">CSS generado</p>
+
+      <pre><code data-color-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-color-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-color-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-color-status role="status"></p>
+
+    </div>
+
+    <!-- LABORATORIO DE FONDOS -->
+
+    <div class="lab laboratorio" id="laboratorio-fondos">
+
+      <h3>Laboratorio 2. Imágenes de fondo</h3>
+
+      <p>
+        Experimenta con las propiedades de repetición,
+        tamaño y posición utilizando una misma imagen.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          background-repeat
+
+          <select data-repeat>
+
+            <option value="no-repeat">no-repeat</option>
+            <option value="repeat">repeat</option>
+            <option value="repeat-x">repeat-x</option>
+            <option value="repeat-y">repeat-y</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          background-size
+
+          <select data-size>
+
+            <option value="auto">auto</option>
+            <option value="cover">cover</option>
+            <option value="contain">contain</option>
+            <option value="100% 100%">100% 100%</option>
+            <option value="90px auto">90px auto</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          background-position
+
+          <select data-position>
+
+            <option value="center">center</option>
+            <option value="top left">top left</option>
+            <option value="top right">top right</option>
+            <option value="bottom left">bottom left</option>
+            <option value="bottom right">bottom right</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          Color de fondo
+
+          <input
+            type="color"
+            value="#fceaf3"
+            data-background
+          />
+
+        </label>
+
+      </div>
+
+      <div
+        class="fondo-output"
+        data-background-output
+        style={`background-image: url("${imagenDemo}")`}
+        role="img"
+        aria-label="Imagen decorativa utilizada para experimentar con fondos"
+      ></div>
+
+      <p class="nombre-archivo">CSS equivalente</p>
+
+      <pre><code data-background-code></code></pre>
+
+      <p class="ayuda">
+        El laboratorio utiliza una imagen incorporada
+        en el manual. Para aplicar el código generado
+        a tu proyecto, sustituye imagen.jpg por la
+        ruta de tu propia imagen.
+      </p>
+
+      <div class="buttons">
+
+        <button type="button" data-background-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-background-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-background-status role="status"></p>
+
+    </div>
+
+    <!-- LABORATORIO DE TIPOGRAFÍA -->
+
+    <div class="lab laboratorio" id="laboratorio-tipografia">
+
+      <h3>Laboratorio 3. Tipografía y formato</h3>
+
+      <p>
+        Modifica diferentes propiedades de la letra
+        y observa el resultado.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          font-family
+
+          <select data-font-family>
+
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Courier New', monospace">
+              Courier New
+            </option>
+            <option value="Verdana, sans-serif">Verdana</option>
+            <option value="'Times New Roman', serif">
+              Times New Roman
+            </option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          font-size
+
+          <input
+            type="range"
+            min="12"
+            max="42"
+            value="22"
+            data-font-size
+          />
+
+          <output data-font-size-value>22px</output>
+
+        </label>
+
+        <label>
+
+          font-weight
+
+          <select data-font-weight>
+
+            <option value="400">Normal — 400</option>
+            <option value="300">Ligero — 300</option>
+            <option value="600">Seminegrita — 600</option>
+            <option value="700">Negrita — 700</option>
+            <option value="900">Muy grueso — 900</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          font-style
+
+          <select data-font-style>
+
+            <option value="normal">normal</option>
+            <option value="italic">italic</option>
+            <option value="oblique">oblique</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          text-decoration
+
+          <select data-text-decoration>
+
+            <option value="none">none</option>
+            <option value="underline">underline</option>
+            <option value="overline">overline</option>
+            <option value="line-through">line-through</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          text-transform
+
+          <select data-text-transform>
+
+            <option value="none">none</option>
+            <option value="uppercase">uppercase</option>
+            <option value="lowercase">lowercase</option>
+            <option value="capitalize">capitalize</option>
+
+          </select>
+
+        </label>
+
+      </div>
+
+      <div class="resultado tipografia-output">
+
+        <p data-font-output>
+          Aprendiendo a crear páginas web con CSS.
+        </p>
+
+      </div>
+
+      <p class="nombre-archivo">CSS generado</p>
+
+      <pre><code data-font-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-font-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-font-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-font-status role="status"></p>
+
+    </div>
+
+    <!-- LABORATORIO DE ESPACIADO -->
+
+    <div class="lab laboratorio" id="laboratorio-espaciado">
+
+      <h3>Laboratorio 4. Alineación y espaciado</h3>
+
+      <p>
+        Experimenta con diferentes alturas de línea
+        y separaciones para comprobar cómo afectan
+        a la lectura de un párrafo.
+      </p>
+
+      <div class="controles">
+
+        <label>
+
+          text-align
+
+          <select data-align>
+
+            <option value="left">left</option>
+            <option value="center">center</option>
+            <option value="right">right</option>
+            <option value="justify">justify</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          line-height
+
+          <input
+            type="range"
+            min="1"
+            max="2.5"
+            step="0.1"
+            value="1.6"
+            data-line-height
+          />
+
+          <output data-line-value>1.6</output>
+
+        </label>
+
+        <label>
+
+          letter-spacing
+
+          <input
+            type="range"
+            min="-1"
+            max="5"
+            step="0.5"
+            value="0"
+            data-letter-spacing
+          />
+
+          <output data-letter-value>0px</output>
+
+        </label>
+
+        <label>
+
+          word-spacing
+
+          <input
+            type="range"
+            min="0"
+            max="15"
+            value="0"
+            data-word-spacing
+          />
+
+          <output data-word-value>0px</output>
+
+        </label>
+
+        <label>
+
+          text-indent
+
+          <input
+            type="range"
+            min="0"
+            max="60"
+            step="5"
+            value="0"
+            data-indent
+          />
+
+          <output data-indent-value>0px</output>
+
+        </label>
+
+      </div>
+
+      <div class="resultado">
+
+        <p class="parrafo-laboratorio" data-spacing-output>
+
+          CSS permite controlar la presentación de
+          los documentos HTML. Una buena elección
+          de la tipografía, el tamaño, la alineación
+          y la separación entre líneas facilita
+          la lectura y permite organizar la información
+          de una manera más clara.
+
+        </p>
+
+      </div>
+
+      <p class="nombre-archivo">CSS generado</p>
+
+      <pre><code data-spacing-code></code></pre>
+
+      <div class="buttons">
+
+        <button type="button" data-spacing-reset>
+          Restaurar
+        </button>
+
+        <button type="button" data-spacing-copy>
+          Copiar CSS
+        </button>
+
+      </div>
+
+      <p data-spacing-status role="status"></p>
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       14. RESUMEN
+       ========================================= -->
+
+  <section id="resumen">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>14. Resumen de propiedades CSS</h2></summary>
+
+    <p>
+      Utiliza las siguientes tablas como material
+      de consulta cuando estés realizando
+      tus propios ejercicios.
+    </p>
+
+    <p>
+      No necesitas memorizar todas las propiedades.
+      Lo importante es saber cuál utilizar
+      en cada situación.
+    </p>
+
+    <InfoGraphic
+      src="/images/resumen1.png"
+      alt="Resumen visual de propiedades CSS para colores, fondos y texto, con ejemplos y errores habituales"
+      caption="Guía de consulta: propiedades esenciales de CSS"
+    />
+
+    <h3>14.1. Colores y fondos</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Función</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {[
+          ['color', 'Color del texto', 'purple'],
+          ['background-color', 'Color de fondo', 'lavender'],
+          ['background-image', 'Imagen de fondo', 'url("fondo.jpg")'],
+          ['background-repeat', 'Repetición del fondo', 'no-repeat'],
+          ['background-size', 'Tamaño de la imagen', 'cover'],
+          ['background-position', 'Posición de la imagen', 'center'],
+          ['opacity', 'Opacidad del elemento completo', '0.5']
+        ].map(([propiedad, funcion, ejemplo]) => (
+
+          <tr>
+
+            <td><code>{propiedad}</code></td>
+
+            <td>{funcion}</td>
+
+            <td><code>{ejemplo}</code></td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h3>14.2. Tipografía</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Función</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {[
+          ['font-family', 'Tipo de letra', 'Arial, sans-serif'],
+          ['font-size', 'Tamaño de letra', '18px'],
+          ['font-weight', 'Grosor de letra', 'bold'],
+          ['font-style', 'Estilo de letra', 'italic']
+        ].map(([propiedad, funcion, ejemplo]) => (
+
+          <tr>
+
+            <td><code>{propiedad}</code></td>
+
+            <td>{funcion}</td>
+
+            <td><code>{ejemplo}</code></td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h3>14.3. Formato y espaciado del texto</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Función</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {[
+          ['text-align', 'Alineación del texto', 'center'],
+          ['text-decoration', 'Decoración del texto', 'underline'],
+          ['text-transform', 'Mayúsculas y minúsculas', 'uppercase'],
+          ['line-height', 'Altura de línea', '1.6'],
+          ['letter-spacing', 'Separación entre caracteres', '2px'],
+          ['word-spacing', 'Separación entre palabras', '5px'],
+          ['text-indent', 'Sangría de primera línea', '30px'],
+          ['text-shadow', 'Sombra del texto', '2px 2px 4px gray']
+        ].map(([propiedad, funcion, ejemplo]) => (
+
+          <tr>
+
+            <td><code>{propiedad}</code></td>
+
+            <td>{funcion}</td>
+
+            <td><code>{ejemplo}</code></td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <h3>14.4. Errores habituales</h3>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Incorrecto</th>
+          <th>Correcto</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {[
+          ['font-color: red;', 'color: red;'],
+          ['font-size: 18;', 'font-size: 18px;'],
+          ['font-style: bold;', 'font-weight: bold;'],
+          ['font-weight: italic;', 'font-style: italic;'],
+          ['text-align: middle;', 'text-align: center;'],
+          ['text-decoration: uppercase;', 'text-transform: uppercase;'],
+          ['background-image: foto.jpg;', 'background-image: url("foto.jpg");'],
+          ['background-repeat: none;', 'background-repeat: no-repeat;']
+        ].map(([incorrecto, correcto]) => (
+
+          <tr>
+
+            <td class="celda-error">
+              <code>{incorrecto}</code>
+            </td>
+
+            <td class="celda-correcta">
+              <code>{correcto}</code>
+            </td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+    <InfoGraphic
+      src="/images/Infografía esencial de CSS en español.png"
+      alt="Infografía de consulta sobre propiedades esenciales de CSS, colores, textos, fondos, caja y bordes"
+      caption="Guía visual de propiedades esenciales de CSS"
+    />
+    <InfoGraphic
+      src="/images/Guía visual para dar estilo al texto.png"
+      alt="Guía visual sobre familia tipográfica, jerarquía y legibilidad del texto"
+      caption="Cómo decidir el estilo y la legibilidad del texto"
+    />
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       15. PRÁCTICA FINAL
+       ========================================= -->
+
+  <section id="practica-final">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>15. Práctica final: personaliza una página web</h2></summary>
+
+    <p>
+      Vamos a aplicar los conocimientos adquiridos
+      utilizando un documento HTML y una hoja
+      de estilos externa.
+    </p>
+
+    <p>
+      En esta práctica también utilizarás
+      los selectores estudiados en el Tema 2.
+    </p>
+
+    <h3>Paso 1. Crear los archivos</h3>
+
+    <pre><code>{`escuela-web/
+├── index.html
+└── estilos.css`}</code></pre>
+
+    <h3>Paso 2. Preparar el HTML</h3>
+
+    <p>
+      Copia el siguiente documento.
+      Ya contiene la estructura HTML necesaria
+      y el enlace a la hoja de estilos.
+    </p>
+
+    <p class="nombre-archivo">index.html</p>
+
+    <pre><code>{htmlPractica}</code></pre>
+
+    <h3>Paso 3. Aplicar los estilos generales</h3>
+
+    <ul>
+      <li>El fondo será #FCFAFD.</li>
+      <li>El texto será #272332.</li>
+      <li>La fuente será Arial.</li>
+      <li>El tamaño general de letra será 16px.</li>
+      <li>La altura de línea será 1.6.</li>
+    </ul>
+
+    <h3>Paso 4. Personalizar la cabecera</h3>
+
+    <ul>
+      <li>Fondo morado #6D3FA9.</li>
+      <li>Texto blanco.</li>
+      <li>Contenido centrado.</li>
+      <li>Título principal de 32px.</li>
+      <li>Título principal en mayúsculas.</li>
+      <li>Separación entre letras de 1px.</li>
+    </ul>
+
+    <h3>Paso 5. Personalizar el contenido principal</h3>
+
+    <ul>
+      <li>Los encabezados h2 serán morados.</li>
+      <li>Los encabezados h2 tendrán un tamaño de 24px.</li>
+      <li>Los párrafos tendrán un tamaño de 18px.</li>
+      <li>Los elementos de lista serán verdes.</li>
+    </ul>
+
+    <h3>Paso 6. Crear un aviso destacado</h3>
+
+    <p>
+      Utiliza el selector de clase aviso para
+      aplicar los siguientes estilos:
+    </p>
+
+    <ul>
+      <li>Fondo rosa claro #FCEAF3.</li>
+      <li>Texto rosa oscuro #93345F.</li>
+      <li>Texto en negrita.</li>
+      <li>Texto en cursiva.</li>
+    </ul>
+
+    <h3>Paso 7. Personalizar los enlaces</h3>
+
+    <ul>
+      <li>Color morado.</li>
+      <li>Texto en negrita.</li>
+      <li>Subrayado.</li>
+      <li>Color verde al situar el puntero encima.</li>
+    </ul>
+
+    <h3>Paso 8. Personalizar el pie de página</h3>
+
+    <ul>
+      <li>Fondo verde claro #E9F6EF.</li>
+      <li>Texto verde oscuro #17684F.</li>
+      <li>Alineación centrada.</li>
+    </ul>
+
+    <h3>Resultado visual esperado</h3>
+
+    <div class="resultado practica-resultado">
+
+      <iframe
+        title="Resultado esperado de la práctica final"
+        sandbox=""
+        loading="lazy"
+        srcdoc={htmlPractica.replace(
+          '<link rel="stylesheet" href="estilos.css">',
+          `<style>${cssPractica}</style>`
+        )}
+      ></iframe>
+
+    </div>
+
+    <details>
+
+      <summary>Consultar solución completa</summary>
+
+      <p class="nombre-archivo">estilos.css</p>
+
+      <pre><code>{cssPractica}</code></pre>
+
+    </details>
+
+    <Practice>
+
+      <p>
+        Cuando hayas terminado el ejercicio,
+        intenta personalizarlo con una identidad
+        visual diferente.
+      </p>
+
+      <ol>
+        <li>Cambia los colores de la cabecera.</li>
+        <li>Utiliza otra familia tipográfica.</li>
+        <li>Modifica el tamaño de los encabezados.</li>
+        <li>Cambia el color del aviso.</li>
+        <li>Experimenta con line-height.</li>
+        <li>Comprueba el contraste de los colores elegidos.</li>
+      </ol>
+
+      <p>
+        Realiza los cambios únicamente en el
+        archivo estilos.css.
+      </p>
+
+    </Practice>
+
+    <aside class="nota-esencial">
+
+      <strong>Qué hemos conseguido</strong>
+
+      <p>
+        Hemos personalizado una página HTML
+        sin modificar su estructura.
+      </p>
+
+      <p>
+        Todavía no hemos trabajado de forma específica
+        con las dimensiones, los márgenes ni los
+        rellenos de los elementos.
+      </p>
+
+      <p>
+        Esos conceptos serán el objetivo
+        del siguiente tema.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       16. AUTOEVALUACIÓN
+       ========================================= -->
+
+  <section id="autoevaluacion" class="quiz">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>16. Comprueba lo que has aprendido</h2></summary>
+
+    <p>
+      Responde las veinte preguntas siguientes.
+      Cuando hayas terminado, podrás comprobar
+      tus respuestas y consultar las explicaciones.
+    </p>
+
+    <form id="form-tema3">
+
+      <div class="quiz-progreso">
+
+        <label for="tema3-progress">
+          Preguntas respondidas
+        </label>
+
+        <progress
+          id="tema3-progress"
+          value="0"
+          max={preguntas.length}
+        ></progress>
+
+        <span data-progress-text>
+          0 de {preguntas.length}
+        </span>
+
+      </div>
+
+      {preguntas.map((pregunta, i) => (
+
+        <fieldset
+          data-question
+          data-correct={pregunta.correcta}
+          data-explanation={pregunta.explicacion}
+        >
+
+          <legend>
+            {i + 1}. {pregunta.q}
+          </legend>
+
+          {pregunta.opciones.map((opcion, j) => (
+
+            <label class="quiz-opcion">
+
+              <input
+                type="radio"
+                name={`tema3-pregunta-${i}`}
+                value={j}
+              />
+
+              <span>
+                {String.fromCharCode(65 + j)}. {opcion}
+              </span>
+
+            </label>
+
+          ))}
+
+          <p
+            class="quiz-explicacion"
+            data-feedback
+            hidden
+          ></p>
+
+        </fieldset>
+
+      ))}
+
+      <div class="buttons">
+
+        <button type="submit">
+          Corregir autoevaluación
+        </button>
+
+        <button type="reset">
+          Volver a empezar
+        </button>
+
+      </div>
+
+      <div
+        data-quiz-result
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+    </details>
+  </section>
+
+  <TopicNav
+    previous={{
+      href: '/cascada/',
+      label: 'Tema 3: Cascada, herencia y especificidad'
+    }}
+    next={{
+      href: '/modelo-caja/',
+      label: 'Tema 5: Modelo de caja'
+    }}
+  />
+
+</Base>
+
+<!-- =========================================
+     JAVASCRIPT
+     ========================================= -->
+
+<script is:inline>
+
+  (() => {
+
+    // Función común para copiar los ejemplos.
+
+    async function copyCode(code, status) {
+
+      try {
+
+        await navigator.clipboard.writeText(
+          code.textContent
+        );
+
+        status.textContent = 'Código CSS copiado.';
+
+      } catch {
+
+        status.textContent =
+          'Selecciona el código y cópialo manualmente.';
+
+      }
+
+    }
+
+    // ========================================
+    // LABORATORIO RGB
+    // ========================================
+
+    const rgbLab = document.querySelector(
+      '#laboratorio-rgb'
+    );
+
+    if (rgbLab) {
+
+      const controls = Array.from(
+        rgbLab.querySelectorAll('[data-rgb]')
+      );
+
+      const output = rgbLab.querySelector(
+        '[data-rgb-preview]'
+      );
+
+      const code = rgbLab.querySelector(
+        '[data-rgb-code]'
+      );
+
+      const status = rgbLab.querySelector(
+        '[data-rgb-status]'
+      );
+
+      function updateRGB() {
+
+        const values = controls.map(control =>
+          Number(control.value)
+        );
+
+        controls.forEach(control => {
+
+          const label = rgbLab.querySelector(
+            `[data-rgb-value="${control.dataset.rgb}"]`
+          );
+
+          label.textContent = control.value;
+
+        });
+
+        const rgb = `rgb(${values.join(', ')})`;
+
+        const hex = '#' + values.map(value =>
+          value.toString(16).padStart(2, '0')
+        ).join('').toUpperCase();
+
+        output.style.backgroundColor = rgb;
+
+        output.setAttribute(
+          'aria-label',
+          `Color generado: ${rgb}`
+        );
+
+        code.textContent =
+          `.caja {\n` +
+          `    background-color: ${rgb};\n` +
+          `}\n\n` +
+          `/* Equivalente HEX: ${hex} */`;
+
+        status.textContent = '';
+
+      }
+
+      controls.forEach(control => {
+
+        control.addEventListener('input', updateRGB);
+
+      });
+
+      rgbLab.querySelector(
+        '[data-rgb-reset]'
+      ).addEventListener('click', () => {
+
+        controls[0].value = '109';
+        controls[1].value = '63';
+        controls[2].value = '169';
+
+        updateRGB();
+
+      });
+
+      rgbLab.querySelector(
+        '[data-rgb-copy]'
+      ).addEventListener('click', () => {
+
+        copyCode(code, status);
+
+      });
+
+      updateRGB();
+
+    }
+
+    // ========================================
+    // LABORATORIO DE COLORES Y CONTRASTE
+    // ========================================
+
+    const colorLab = document.querySelector(
+      '#laboratorio-colores'
+    );
+
+    if (colorLab) {
+
+      const fg = colorLab.querySelector('[data-fg]');
+      const bg = colorLab.querySelector('[data-bg]');
+
+      const output = colorLab.querySelector(
+        '[data-color-output]'
+      );
+
+      const code = colorLab.querySelector(
+        '[data-color-code]'
+      );
+
+      const contrastValue = colorLab.querySelector(
+        '[data-contrast-value]'
+      );
+
+      const contrastStatus = colorLab.querySelector(
+        '[data-contrast-status]'
+      );
+
+      const status = colorLab.querySelector(
+        '[data-color-status]'
+      );
+
+      function luminance(hex) {
+
+        const values = hex
+          .replace('#', '')
+          .match(/.{2}/g)
+          .map(value => parseInt(value, 16) / 255)
+          .map(value => {
+
+            return value <= 0.04045
+              ? value / 12.92
+              : Math.pow(
+                  (value + 0.055) / 1.055,
+                  2.4
+                );
+
+          });
+
+        return (
+          0.2126 * values[0] +
+          0.7152 * values[1] +
+          0.0722 * values[2]
+        );
+
+      }
+
+      function updateColor() {
+
+        output.style.color = fg.value;
+
+        output.style.backgroundColor = bg.value;
+
+        code.textContent =
+          `.caja {\n` +
+          `    color: ${fg.value};\n` +
+          `    background-color: ${bg.value};\n` +
+          `}`;
+
+        const lum1 = luminance(fg.value);
+        const lum2 = luminance(bg.value);
+
+        const ratio =
+          (Math.max(lum1, lum2) + 0.05) /
+          (Math.min(lum1, lum2) + 0.05);
+
+        contrastValue.textContent =
+          ratio.toFixed(2) + ':1';
+
+        contrastStatus.classList.remove(
+          'contraste-correcto',
+          'contraste-incorrecto'
+        );
+
+        if (ratio >= 4.5) {
+
+          contrastStatus.textContent =
+            'Alcanza el contraste mínimo AA para texto normal.';
+
+          contrastStatus.classList.add(
+            'contraste-correcto'
+          );
+
+        } else if (ratio >= 3) {
+
+          contrastStatus.textContent =
+            'Alcanza el mínimo AA para texto grande, pero no para texto normal.';
+
+          contrastStatus.classList.add(
+            'contraste-incorrecto'
+          );
+
+        } else {
+
+          contrastStatus.textContent =
+            'Contraste insuficiente para texto normal y texto grande según estos mínimos.';
+
+          contrastStatus.classList.add(
+            'contraste-incorrecto'
+          );
+
+        }
+
+        status.textContent = '';
+
+      }
+
+      [fg, bg].forEach(control => {
+
+        control.addEventListener('input', updateColor);
+
+      });
+
+      colorLab.querySelector(
+        '[data-color-reset]'
+      ).addEventListener('click', () => {
+
+        fg.value = '#272332';
+        bg.value = '#fceaf3';
+
+        updateColor();
+
+      });
+
+      colorLab.querySelector(
+        '[data-color-copy]'
+      ).addEventListener('click', () => {
+
+        copyCode(code, status);
+
+      });
+
+      updateColor();
+
+    }
+
+    // ========================================
+    // LABORATORIO DE FONDOS
+    // ========================================
+
+    const backgroundLab = document.querySelector(
+      '#laboratorio-fondos'
+    );
+
+    if (backgroundLab) {
+
+      const repeat = backgroundLab.querySelector(
+        '[data-repeat]'
+      );
+
+      const size = backgroundLab.querySelector(
+        '[data-size]'
+      );
+
+      const position = backgroundLab.querySelector(
+        '[data-position]'
+      );
+
+      const background = backgroundLab.querySelector(
+        '[data-background]'
+      );
+
+      const output = backgroundLab.querySelector(
+        '[data-background-output]'
+      );
+
+      const code = backgroundLab.querySelector(
+        '[data-background-code]'
+      );
+
+      const status = backgroundLab.querySelector(
+        '[data-background-status]'
+      );
+
+      function updateBackground() {
+
+        output.style.backgroundRepeat = repeat.value;
+
+        output.style.backgroundSize = size.value;
+
+        output.style.backgroundPosition = position.value;
+
+        output.style.backgroundColor = background.value;
+
+        code.textContent =
+          `.caja {\n` +
+          `    background-color: ${background.value};\n` +
+          `    background-image: url("imagen.jpg");\n` +
+          `    background-repeat: ${repeat.value};\n` +
+          `    background-size: ${size.value};\n` +
+          `    background-position: ${position.value};\n` +
+          `}`;
+
+        status.textContent = '';
+
+      }
+
+      [repeat, size, position, background].forEach(control => {
+
+        control.addEventListener(
+          'input',
+          updateBackground
+        );
+
+      });
+
+      backgroundLab.querySelector(
+        '[data-background-reset]'
+      ).addEventListener('click', () => {
+
+        repeat.value = 'no-repeat';
+        size.value = 'auto';
+        position.value = 'center';
+        background.value = '#fceaf3';
+
+        updateBackground();
+
+      });
+
+      backgroundLab.querySelector(
+        '[data-background-copy]'
+      ).addEventListener('click', () => {
+
+        copyCode(code, status);
+
+      });
+
+      updateBackground();
+
+    }
+
+    // ========================================
+    // LABORATORIO DE TIPOGRAFÍA
+    // ========================================
+
+    const fontLab = document.querySelector(
+      '#laboratorio-tipografia'
+    );
+
+    if (fontLab) {
+
+      const family = fontLab.querySelector(
+        '[data-font-family]'
+      );
+
+      const size = fontLab.querySelector(
+        '[data-font-size]'
+      );
+
+      const weight = fontLab.querySelector(
+        '[data-font-weight]'
+      );
+
+      const style = fontLab.querySelector(
+        '[data-font-style]'
+      );
+
+      const decoration = fontLab.querySelector(
+        '[data-text-decoration]'
+      );
+
+      const transform = fontLab.querySelector(
+        '[data-text-transform]'
+      );
+
+      const output = fontLab.querySelector(
+        '[data-font-output]'
+      );
+
+      const code = fontLab.querySelector(
+        '[data-font-code]'
+      );
+
+      const status = fontLab.querySelector(
+        '[data-font-status]'
+      );
+
+      function updateFont() {
+
+        output.style.fontFamily = family.value;
+
+        output.style.fontSize = size.value + 'px';
+
+        output.style.fontWeight = weight.value;
+
+        output.style.fontStyle = style.value;
+
+        output.style.textDecoration = decoration.value;
+
+        output.style.textTransform = transform.value;
+
+        fontLab.querySelector(
+          '[data-font-size-value]'
+        ).textContent = size.value + 'px';
+
+        code.textContent =
+          `p {\n` +
+          `    font-family: ${family.value};\n` +
+          `    font-size: ${size.value}px;\n` +
+          `    font-weight: ${weight.value};\n` +
+          `    font-style: ${style.value};\n` +
+          `    text-decoration: ${decoration.value};\n` +
+          `    text-transform: ${transform.value};\n` +
+          `}`;
+
+        status.textContent = '';
+
+      }
+
+      [
+        family,
+        size,
+        weight,
+        style,
+        decoration,
+        transform
+      ].forEach(control => {
+
+        control.addEventListener('input', updateFont);
+
+      });
+
+      fontLab.querySelector(
+        '[data-font-reset]'
+      ).addEventListener('click', () => {
+
+        family.value = 'Arial, sans-serif';
+        size.value = '22';
+        weight.value = '400';
+        style.value = 'normal';
+        decoration.value = 'none';
+        transform.value = 'none';
+
+        updateFont();
+
+      });
+
+      fontLab.querySelector(
+        '[data-font-copy]'
+      ).addEventListener('click', () => {
+
+        copyCode(code, status);
+
+      });
+
+      updateFont();
+
+    }
+
+    // ========================================
+    // LABORATORIO DE ESPACIADO
+    // ========================================
+
+    const spacingLab = document.querySelector(
+      '#laboratorio-espaciado'
+    );
+
+    if (spacingLab) {
+
+      const align = spacingLab.querySelector(
+        '[data-align]'
+      );
+
+      const line = spacingLab.querySelector(
+        '[data-line-height]'
+      );
+
+      const letter = spacingLab.querySelector(
+        '[data-letter-spacing]'
+      );
+
+      const word = spacingLab.querySelector(
+        '[data-word-spacing]'
+      );
+
+      const indent = spacingLab.querySelector(
+        '[data-indent]'
+      );
+
+      const output = spacingLab.querySelector(
+        '[data-spacing-output]'
+      );
+
+      const code = spacingLab.querySelector(
+        '[data-spacing-code]'
+      );
+
+      const status = spacingLab.querySelector(
+        '[data-spacing-status]'
+      );
+
+      function updateSpacing() {
+
+        output.style.textAlign = align.value;
+
+        output.style.lineHeight = line.value;
+
+        output.style.letterSpacing = letter.value + 'px';
+
+        output.style.wordSpacing = word.value + 'px';
+
+        output.style.textIndent = indent.value + 'px';
+
+        spacingLab.querySelector(
+          '[data-line-value]'
+        ).textContent = line.value;
+
+        spacingLab.querySelector(
+          '[data-letter-value]'
+        ).textContent = letter.value + 'px';
+
+        spacingLab.querySelector(
+          '[data-word-value]'
+        ).textContent = word.value + 'px';
+
+        spacingLab.querySelector(
+          '[data-indent-value]'
+        ).textContent = indent.value + 'px';
+
+        code.textContent =
+          `p {\n` +
+          `    text-align: ${align.value};\n` +
+          `    line-height: ${line.value};\n` +
+          `    letter-spacing: ${letter.value}px;\n` +
+          `    word-spacing: ${word.value}px;\n` +
+          `    text-indent: ${indent.value}px;\n` +
+          `}`;
+
+        status.textContent = '';
+
+      }
+
+      [align, line, letter, word, indent].forEach(control => {
+
+        control.addEventListener('input', updateSpacing);
+
+      });
+
+      spacingLab.querySelector(
+        '[data-spacing-reset]'
+      ).addEventListener('click', () => {
+
+        align.value = 'left';
+        line.value = '1.6';
+        letter.value = '0';
+        word.value = '0';
+        indent.value = '0';
+
+        updateSpacing();
+
+      });
+
+      spacingLab.querySelector(
+        '[data-spacing-copy]'
+      ).addEventListener('click', () => {
+
+        copyCode(code, status);
+
+      });
+
+      updateSpacing();
+
+    }
+
+    // ========================================
+    // AUTOEVALUACIÓN
+    // ========================================
+
+    const quiz = document.getElementById('form-tema3');
+
+    if (quiz) {
+
+      const fields = Array.from(
+        quiz.querySelectorAll('[data-question]')
+      );
+
+      const progress = quiz.querySelector(
+        '#tema3-progress'
+      );
+
+      const progressText = quiz.querySelector(
+        '[data-progress-text]'
+      );
+
+      const result = quiz.querySelector(
+        '[data-quiz-result]'
+      );
+
+      function updateProgress() {
+
+        const answered = fields.filter(field =>
+          field.querySelector('input:checked')
+        ).length;
+
+        progress.value = answered;
+
+        progressText.textContent =
+          answered + ' de ' + fields.length;
+
+      }
+
+      function clearFeedback() {
+
+        fields.forEach(field => {
+
+          field.classList.remove('correct', 'wrong');
+
+          field.querySelectorAll(
+            '.quiz-opcion'
+          ).forEach(label => {
+
+            label.classList.remove(
+              'correct-answer',
+              'wrong-answer'
+            );
+
+          });
+
+          const feedback = field.querySelector(
+            '[data-feedback]'
+          );
+
+          feedback.hidden = true;
+
+          feedback.textContent = '';
+
+        });
+
+        result.textContent = '';
+
+      }
+
+      quiz.addEventListener('change', () => {
+
+        clearFeedback();
+
+        updateProgress();
+
+      });
+
+      quiz.addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        clearFeedback();
+
+        const unanswered = fields.find(field =>
+          !field.querySelector('input:checked')
+        );
+
+        if (unanswered) {
+
+          result.textContent =
+            'Responde todas las preguntas antes de corregir.';
+
+          unanswered.querySelector('input').focus();
+
+          return;
+
+        }
+
+        let score = 0;
+
+        fields.forEach(field => {
+
+          const correct = Number(field.dataset.correct);
+
+          const selected = field.querySelector(
+            'input:checked'
+          );
+
+          const isCorrect =
+            Number(selected.value) === correct;
+
+          if (isCorrect) {
+
+            score++;
+
+            field.classList.add('correct');
+
+          } else {
+
+            field.classList.add('wrong');
+
+          }
+
+          field.querySelectorAll(
+            'input[type="radio"]'
+          ).forEach(input => {
+
+            const label = input.closest('label');
+
+            if (Number(input.value) === correct) {
+
+              label.classList.add('correct-answer');
+
+            } else if (input.checked) {
+
+              label.classList.add('wrong-answer');
+
+            }
+
+          });
+
+          const feedback = field.querySelector(
+            '[data-feedback]'
+          );
+
+          feedback.textContent =
+            (isCorrect ? 'Correcto. ' : 'Incorrecto. ') +
+            'Respuesta ' +
+            String.fromCharCode(65 + correct) +
+            '. ' +
+            field.dataset.explanation;
+
+          feedback.hidden = false;
+
+        });
+
+        const percentage = Math.round(
+          score / fields.length * 100
+        );
+
+        result.textContent =
+          'Resultado: ' +
+          score +
+          ' de ' +
+          fields.length +
+          ' respuestas correctas (' +
+          percentage +
+          '%).';
+
+      });
+
+      quiz.addEventListener('reset', () => {
+
+        clearFeedback();
+
+        setTimeout(updateProgress, 0);
+
+      });
+
+      updateProgress();
+
+    }
+
+  })();
+
+</script>
+
+<!-- =========================================
+     ESTILOS DEL TEMA
+     ========================================= -->
+
+<style>
+  /* Identidad visual y navegación */
+
+  .indice-tema {
+    margin: 2rem 0 3rem;
+    padding: 1.25rem 1.5rem;
+    background: #fcfafd;
+    border-left: 4px solid #6d3fa9;
+    color: #272332;
+  }
+
+  .indice-tema h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: #6d3fa9;
+  }
+
+  .indice-tema li {
+    margin-bottom: .45rem;
+  }
+
+  .indice-tema a {
+    color: #6d3fa9;
+    text-underline-offset: 3px;
+  }
+
+  section[id] {
+    margin-top: 3.5rem;
+    scroll-margin-top: 6rem;
+  }
+
+  section[id] > h2 {
+    padding-bottom: .65rem;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  section[id] > h3 {
+    margin-top: 2rem;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Notas didácticas */
+
+  .nota-esencial {
+    background: #f2ebfa;
+    color: #272332;
+    border-left: 4px solid #6d3fa9;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .nota-esencial > strong {
+    color: #6d3fa9;
+  }
+
+  .nota-esencial p:last-child {
+    margin-bottom: 0;
+  }
+
+  .error {
+    background: #fceaf3;
+    color: #272332;
+    border-left: 4px solid #b83c79;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .error > strong {
+    color: #93345f;
+  }
+
+  .nivel-ampliacion {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #93345f;
+  }
+
+  /* Resultados */
+
+  .resultado {
+    border: 1px solid #bbdccc;
+    padding: 1rem;
+    margin: 1.25rem 0;
+    background: white;
+    color: #272332;
+  }
+
+  .resultado-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #17684f;
+    margin-bottom: .75rem;
+  }
+
+  .resultado iframe {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border: 0;
+    background: white;
+  }
+
+  .resultado iframe.preview-corta {
+    height: 85px;
+  }
+
+  .nombre-archivo {
+    display: inline-block;
+    font-family: monospace;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #6d3fa9;
+    background: #f2ebfa;
+    padding: .3rem .75rem;
+    margin-bottom: .25rem;
+  }
+
+  /* Comparaciones visuales */
+
+  .comparacion {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .comparacion > * {
+    min-width: 0;
+  }
+
+  .muestra {
+    border: 1px solid #dfd5eb;
+    background: white;
+    margin: 0;
+    color: #272332;
+  }
+
+  .muestra figcaption {
+    padding: .75rem 1rem;
+    background: #f2ebfa;
+    color: #6d3fa9;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .muestra figcaption code {
+    display: block;
+    background: transparent;
+  }
+
+  .muestra pre {
+    margin: .75rem;
+  }
+
+  .pie-muestra {
+    padding: .75rem 1rem;
+    font-size: .85rem;
+    color: #625a6c;
+    margin: 0;
+  }
+
+  .muestra-color-texto,
+  .muestra-color-fondo {
+    padding: 1.5rem 1rem;
+    font-size: 20px;
+  }
+
+  .muestra-color-texto {
+    color: purple;
+  }
+
+  .muestra-color-fondo {
+    background-color: lavender;
+  }
+
+  /* Paletas de colores */
+
+  .paleta-colores {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(105px, 1fr)
+    );
+    gap: .75rem;
+    margin: 1.5rem 0;
+  }
+
+  .muestra-paleta {
+    margin: 0;
+    border: 1px solid #dfd5eb;
+    background: white;
+    color: #272332;
+  }
+
+  .color-chip {
+    height: 75px;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  .muestra-paleta figcaption {
+    padding: .6rem;
+    font-size: .8rem;
+    text-align: center;
+  }
+
+  .muestra-paleta figcaption code,
+  .muestra-paleta figcaption strong {
+    display: block;
+  }
+
+  .mini-color {
+    display: inline-block;
+    width: 55px;
+    height: 26px;
+    border: 1px solid #b5a9c5;
+    vertical-align: middle;
+  }
+
+  /* Anatomía HEX */
+
+  .hex-anatomia {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: .5rem;
+    padding: 1.5rem;
+    background: #fcfafd;
+    border: 1px solid #dfd5eb;
+    margin: 1.5rem 0;
+  }
+
+  .hex-anatomia > div {
+    text-align: center;
+  }
+
+  .hex-anatomia span {
+    display: block;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 700;
+    font-family: monospace;
+  }
+
+  .hex-anatomia small {
+    display: block;
+    color: #272332;
+    font-size: .8rem;
+  }
+
+  .hex-signo {
+    color: #272332;
+  }
+
+  .hex-red {
+    color: #b91c1c;
+  }
+
+  .hex-green {
+    color: #17684f;
+  }
+
+  .hex-blue {
+    color: #1d4ed8;
+  }
+
+  /* RGB y HSL */
+
+  .rgb-diagrama {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .rgb-canal {
+    text-align: center;
+  }
+
+  .rgb-canal span {
+    display: block;
+    width: 70px;
+    height: 70px;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+  }
+
+  .rgb-canal strong,
+  .rgb-canal small {
+    display: block;
+    margin-top: .35rem;
+  }
+
+  .rgb-resultado {
+    height: 130px;
+    border: 1px solid #b5a9c5;
+    margin: 1.25rem 0;
+  }
+
+  .tono-barra {
+    height: 42px;
+    background: linear-gradient(
+      to right,
+      #ff0000,
+      #ffff00,
+      #00ff00,
+      #00ffff,
+      #0000ff,
+      #ff00ff,
+      #ff0000
+    );
+    border: 1px solid #b5a9c5;
+  }
+
+  .tono-etiquetas {
+    display: flex;
+    justify-content: space-between;
+    font-size: .75rem;
+    margin-top: .4rem;
+  }
+
+  /* Transparencia */
+
+  .transparencia-muestras {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(90px, 1fr)
+    );
+    gap: .75rem;
+    margin: 1.5rem 0;
+  }
+
+  .transparencia-muestras figure {
+    margin: 0;
+    text-align: center;
+    font-size: .85rem;
+  }
+
+  .cuadricula-fondo {
+    height: 85px;
+    background-color: white;
+    background-image:
+      linear-gradient(
+        45deg,
+        #ccc 25%,
+        transparent 25%,
+        transparent 75%,
+        #ccc 75%
+      ),
+      linear-gradient(
+        45deg,
+        #ccc 25%,
+        transparent 25%,
+        transparent 75%,
+        #ccc 75%
+      );
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    border: 1px solid #aaa;
+  }
+
+  .capa-transparente {
+    height: 100%;
+  }
+
+  .demo-alfa,
+  .demo-opacity {
+    margin: 1rem;
+    padding: 1rem;
+    color: black;
+  }
+
+  .demo-alfa {
+    background-color: rgba(109, 63, 169, .3);
+  }
+
+  .demo-opacity {
+    background-color: purple;
+    color: white;
+    opacity: .3;
+  }
+
+  /* Imágenes de fondo */
+
+  .demo-fondo {
+    height: 170px;
+    background-color: #fceaf3;
+  }
+
+  .fondo-output {
+    height: 240px;
+    border: 1px solid #b5a9c5;
+    margin: 1.25rem 0;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* Tipografías */
+
+  .familia-muestra {
+    margin: 1.25rem 0;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  .familia-muestra figcaption {
+    color: #6d3fa9;
+  }
+
+  .familia-muestra figcaption code {
+    display: block;
+    margin-top: .4rem;
+  }
+
+  .familia-texto {
+    font-size: 26px;
+    line-height: 1.5;
+    padding: 1rem 0;
+    color: #272332;
+    overflow-wrap: anywhere;
+  }
+
+  .familia-muestra p {
+    color: #625a6c;
+    font-size: .9rem;
+  }
+
+  .cadena-fuentes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid #dfd5eb;
+    background: #fcfafd;
+  }
+
+  .cadena-fuentes > div {
+    padding: .75rem 1rem;
+    background: #f2ebfa;
+    color: #6d3fa9;
+    border: 1px solid #bca4d9;
+    text-align: center;
+  }
+
+  .cadena-fuentes small {
+    display: block;
+    color: #625a6c;
+    margin-top: .35rem;
+  }
+
+  .tamano-muestra,
+  .peso-muestra,
+  .transformacion-muestra {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee8f4;
+  }
+
+  .tamano-muestra:last-child,
+  .peso-muestra:last-child,
+  .transformacion-muestra:last-child {
+    border-bottom: 0;
+  }
+
+  .tamano-muestra p,
+  .peso-muestra p,
+  .transformacion-muestra p {
+    margin: .6rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  .transformacion-muestra small {
+    display: block;
+    color: #625a6c;
+  }
+
+  /* Alineación y espaciado */
+
+  .alineacion-muestras {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .texto-alineacion,
+  .parrafo-muestra {
+    padding: 1rem;
+    margin: 0;
+  }
+
+  .demo-links a {
+    color: #6d3fa9;
+    text-decoration: underline;
+  }
+
+  .demo-links .sin-subrayado {
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  /* Accesibilidad */
+
+  .contraste-ejemplo {
+    padding: 1.5rem 1rem;
+    font-size: 19px;
+  }
+
+  .ejemplo-estado {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .estado-error {
+    border: 2px solid #a1244d;
+    background: #fceaf3;
+    color: #93345f;
+  }
+
+  /* Laboratorios */
+
+  .laboratorio {
+    margin: 2rem 0;
+    padding: 1.25rem;
+    border: 1px solid #c9b8de;
+    border-top: 4px solid #6d3fa9;
+    background: #fcfafd;
+    color: #272332;
+  }
+
+  .laboratorio > h3:first-child {
+    color: #6d3fa9;
+    margin-top: 0;
+  }
+
+  .controles {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 1.25rem;
+    margin: 1.25rem 0;
+  }
+
+  .controles label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .controles select {
+    width: 100%;
+    max-width: 100%;
+    padding: .6rem;
+    background: white;
+    color: #272332;
+    font: inherit;
+    border: 1px solid #b9a8d1;
+  }
+
+  .controles input[type="range"] {
+    width: 100%;
+    accent-color: #6d3fa9;
+  }
+
+  .controles input[type="color"] {
+    width: 75px;
+    height: 40px;
+    cursor: pointer;
+  }
+
+  .controles output {
+    color: #6d3fa9;
+    font-weight: 600;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1rem;
+  }
+
+  .laboratorio [role="status"] {
+    min-height: 1.25rem;
+    color: #17684f;
+    font-size: .85rem;
+  }
+
+  .color-output {
+    padding: 1.5rem;
+    border: 1px solid #b5a9c5;
+    margin: 1.25rem 0;
+  }
+
+  .color-output h4,
+  .color-output p {
+    color: inherit;
+  }
+
+  .color-output h4 {
+    font-size: 26px;
+    margin: 0 0 .75rem;
+  }
+
+  .color-output p {
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .contraste-medicion {
+    padding: 1rem;
+    border: 1px solid #dfd5eb;
+    background: white;
+  }
+
+  .contraste-medicion > span {
+    display: block;
+    font-size: .85rem;
+    color: #625a6c;
+  }
+
+  .contraste-medicion > strong {
+    display: block;
+    font-size: 1.8rem;
+    color: #272332;
+    margin-top: .4rem;
+  }
+
+  .contraste-correcto {
+    color: #17684f;
+    font-weight: 600;
+  }
+
+  .contraste-incorrecto {
+    color: #93345f;
+    font-weight: 600;
+  }
+
+  .tipografia-output {
+    min-height: 100px;
+    overflow-wrap: anywhere;
+  }
+
+  .parrafo-laboratorio {
+    font-size: 18px;
+    color: #272332;
+    overflow-wrap: anywhere;
+  }
+
+  .ayuda {
+    font-size: .85rem;
+    color: #625a6c;
+  }
+
+  /* Prácticas y soluciones */
+
+  details {
+    margin: 1rem 0;
+    padding: .75rem 1rem;
+    border: 1px solid #bbdccc;
+    background: #f5faf7;
+    color: #272332;
+  }
+
+  summary {
+    color: #17684f;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details[open] summary {
+    margin-bottom: 1rem;
+  }
+
+  .practica-resultado iframe {
+    height: 600px;
+  }
+
+  .celda-error {
+    background: #fceaf3;
+    color: #93345f;
+    overflow-wrap: anywhere;
+  }
+
+  .celda-correcta {
+    background: #e9f6ef;
+    color: #17684f;
+    overflow-wrap: anywhere;
+  }
+
+  /* Autoevaluación */
+
+  .quiz fieldset {
+    min-width: 0;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz legend {
+    font-weight: 600;
+    padding: 0 .4rem;
+  }
+
+  .quiz-opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: .65rem;
+    padding: .65rem;
+    margin: .35rem 0;
+    cursor: pointer;
+  }
+
+  .quiz-opcion input {
+    margin-top: .3rem;
+    accent-color: #6d3fa9;
+    flex-shrink: 0;
+  }
+
+  .quiz fieldset.correct {
+    border-color: #24856a;
+  }
+
+  .quiz fieldset.wrong {
+    border-color: #b83c79;
+  }
+
+  .quiz-opcion.correct-answer {
+    background: #e9f6ef;
+    color: #17684f;
+  }
+
+  .quiz-opcion.wrong-answer {
+    background: #fceaf3;
+    color: #93345f;
+  }
+
+  .quiz-explicacion {
+    font-size: .9rem;
+    background: #f2ebfa;
+    padding: .75rem;
+    color: #272332;
+    border-left: 3px solid #6d3fa9;
+  }
+
+  .quiz-progreso {
+    padding: 1rem;
+    background: #fcfafd;
+    border: 1px solid #dfd5eb;
+  }
+
+  .quiz-progreso label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+
+  .quiz-progreso progress {
+    width: 100%;
+    height: .7rem;
+    accent-color: #6d3fa9;
+  }
+
+  [data-progress-text] {
+    display: block;
+    margin-top: .4rem;
+    color: #6d3fa9;
+    font-size: .85rem;
+  }
+
+  [data-quiz-result]:not(:empty) {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    background: #f2ebfa;
+    color: #6d3fa9;
+    border-left: 4px solid #6d3fa9;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* Accesibilidad */
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #6d3fa9;
+    outline-offset: 3px;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 650px) {
+
+    .comparacion,
+    .alineacion-muestras,
+    .controles {
+      grid-template-columns: 1fr;
+    }
+
+    section[id] {
+      scroll-margin-top: 2rem;
+    }
+
+    .laboratorio,
+    .indice-tema,
+    .resultado {
+      padding: .85rem;
+    }
+
+    .paleta-colores {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(85px, 1fr)
+      );
+    }
+
+    .familia-texto {
+      font-size: 22px;
+    }
+
+    .practica-resultado iframe {
+      height: 820px;
+    }
+
+    .quiz fieldset {
+      padding: .75rem;
+    }
+
+    .cadena-fuentes {
+      flex-direction: column;
+    }
+
+    .cadena-fuentes > span {
+      transform: rotate(90deg);
+    }
+
+  }
+
+</style>

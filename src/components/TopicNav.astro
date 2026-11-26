@@ -1,0 +1,4 @@
+---
+const { previous, next } = Astro.props;
+---
+<nav class="topic-nav" aria-label="Navegación entre temas">{previous ? <a href={previous.href}>← {previous.label}</a> : <span/>}{next && <a href={next.href}>{next.label} →</a>}</nav>

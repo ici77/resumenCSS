@@ -1,0 +1,2924 @@
+
+---
+import Base from '../layouts/Base.astro';
+import Objetivos from '../components/Objetivos.astro';
+import Example from '../components/Example.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+import Practice from '../components/Practice.astro';
+import Check from '../components/Check.astro';
+import TopicNav from '../components/TopicNav.astro';
+
+const apartados = [
+  { id: 'que-es-css', label: '1. Qué es CSS' },
+  { id: 'posibilidades-css', label: '1.3. Qué puedes conseguir con CSS' },
+  { id: 'sintaxis', label: '2. Sintaxis de CSS' },
+  { id: 'formas', label: '3. Formas de aplicar CSS' },
+  { id: 'organizacion', label: '4. Organización de archivos' },
+  { id: 'import', label: '5. Importar hojas de estilos' },
+  { id: 'comentarios', label: '6. Comentarios y buenas prácticas' },
+  { id: 'laboratorio', label: '7. Laboratorio interactivo' },
+  { id: 'navegador', label: '8. Herramientas del navegador' },
+  { id: 'errores', label: '9. Errores habituales' },
+  { id: 'practicas', label: '10. Practica lo aprendido' },
+  { id: 'resumen', label: '11. Resumen y autoevaluación' },
+];
+
+const htmlInterno = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi primera página</title>
+
+    <style>
+        body {
+            background-color: lavender;
+        }
+
+        h1 {
+            color: purple;
+        }
+
+        p {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Aprendiendo CSS</h1>
+    <p>Esta es mi primera página con estilos.</p>
+</body>
+</html>`;
+
+const htmlExterno = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi primera página</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <h1>Aprendiendo CSS</h1>
+    <p>Esta es mi primera página con estilos.</p>
+</body>
+</html>`;
+
+const cssExterno = `body {
+    background-color: lavender;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: purple;
+}
+
+p {
+    color: green;
+}`;
+
+const htmlPractica = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi presentación</title>
+</head>
+<body>
+    <h1>Mi presentación</h1>
+    <h2>Sobre mí</h2>
+
+    <p>Estoy aprendiendo desarrollo web.</p>
+    <p>Mi objetivo es crear páginas web con HTML y CSS.</p>
+
+    <h2>Mis aficiones</h2>
+
+    <ul>
+        <li>Viajar</li>
+        <li>Leer</li>
+        <li>Aprender tecnología</li>
+    </ul>
+</body>
+</html>`;
+
+const cssPractica = `/* Estilos generales de la página */
+body {
+    background-color: #FCFAFD;
+    font-family: Arial, sans-serif;
+}
+
+/* Título principal */
+h1 {
+    color: #6D3FA9;
+    text-align: center;
+}
+
+/* Títulos de las secciones */
+h2 {
+    color: #24856A;
+}
+
+/* Párrafos */
+p {
+    color: #333333;
+    font-size: 18px;
+}
+
+/* Elementos de la lista */
+li {
+    color: #93345F;
+}`;
+---
+
+<Base title="Tema 1 · Primeros pasos con CSS">
+
+  <p class="tag">Tema 1</p>
+
+  <h1>Primeros pasos con CSS</h1>
+
+  <p class="lead">
+    HTML organiza el contenido de una página web.
+    CSS controla cómo se presenta ese contenido:
+    sus colores, tamaños, fondos, bordes y espacios.
+    En este tema aprenderás a crear y conectar tu primera
+    hoja de estilos.
+  </p>
+
+  <InfoGraphic
+    src="/images/cssIntro.jpeg"
+    alt="Portada del manual Aprendiendo CSS: HTML estructura el contenido, CSS define su estilo y el diseño responsive lo adapta a diferentes pantallas"
+    caption="Aprendiendo CSS: manual práctico de diseño web"
+  />
+
+  <Objetivos items={[
+    'Comprender qué es CSS y qué función cumple en una página web.',
+    'Distinguir entre contenido HTML y presentación visual.',
+    'Reconocer qué puede conseguirse con CSS en una página web.',
+    'Identificar las partes de una regla CSS.',
+    'Escribir declaraciones CSS correctamente.',
+    'Diferenciar CSS en línea, interno y externo.',
+    'Crear y enlazar una hoja de estilos externa.',
+    'Organizar los archivos de un proyecto web.',
+    'Detectar y corregir los errores más habituales.'
+  ]} />
+
+  <nav class="indice-tema" aria-label="Contenido del tema">
+    <h2>En este tema</h2>
+
+    <ol>
+      {apartados.map(({ id, label }) => (
+        <li>
+          <a href={`#${id}`}>{label}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <!-- =========================================
+       1. QUÉ ES CSS
+       ========================================= -->
+
+  <section id="que-es-css">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>1. ¿Qué es CSS?</h2></summary>
+
+    <p>
+      CSS son las siglas de
+      <strong>Cascading Style Sheets</strong>,
+      que en español significa
+      <strong>Hojas de Estilo en Cascada</strong>.
+    </p>
+
+    <p>
+      CSS es un lenguaje de estilos que permite controlar
+      la presentación visual de los documentos HTML.
+    </p>
+
+    <p>
+      Gracias a CSS podemos decidir, entre otras cosas:
+    </p>
+
+    <ul>
+      <li>El color del texto.</li>
+      <li>El tamaño y el tipo de letra.</li>
+      <li>El color de fondo de una página.</li>
+      <li>La anchura y la altura de los elementos.</li>
+      <li>Los bordes de una tabla o una imagen.</li>
+      <li>La separación entre los elementos.</li>
+      <li>La distribución del contenido en la pantalla.</li>
+    </ul>
+
+    <h3>1.1. Diferencia entre HTML y CSS</h3>
+
+    <p>
+      HTML y CSS trabajan juntos, pero tienen funciones
+      diferentes.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>HTML</th>
+          <th>CSS</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Define el contenido y su estructura.</td>
+          <td>Define su presentación visual.</td>
+        </tr>
+
+        <tr>
+          <td>Crea títulos y párrafos.</td>
+          <td>Modifica sus colores y tamaños.</td>
+        </tr>
+
+        <tr>
+          <td>Crea tablas y listas.</td>
+          <td>Personaliza sus bordes y fondos.</td>
+        </tr>
+
+        <tr>
+          <td>Introduce imágenes y enlaces.</td>
+          <td>Controla su aspecto y distribución.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1.2. Una misma página, dos apariencias</h3>
+
+    <p>
+      Observa cómo podemos transformar una página sin
+      modificar su contenido HTML.
+    </p>
+
+    <pre><code>{`<h1>Mi página web</h1>
+<p>Bienvenido a mi primera página.</p>
+
+<ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+</ul>`}</code></pre>
+
+    <div class="comparacion">
+
+      <figure class="muestra">
+        <figcaption>HTML sin CSS personalizado</figcaption>
+
+        <iframe
+          title="Página HTML con estilos predeterminados"
+          sandbox=""
+          loading="lazy"
+          srcdoc={`<!DOCTYPE html>
+            <html lang="es">
+            <head><meta charset="UTF-8"></head>
+            <body>
+              <h1>Mi página web</h1>
+              <p>Bienvenido a mi primera página.</p>
+              <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </body>
+            </html>`}
+        ></iframe>
+      </figure>
+
+      <figure class="muestra">
+        <figcaption>El mismo HTML con CSS</figcaption>
+
+        <iframe
+          title="Página HTML con estilos personalizados"
+          sandbox=""
+          loading="lazy"
+          srcdoc={`<!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <style>
+                body {
+                  background-color: #F2EBFA;
+                  font-family: Arial, sans-serif;
+                  padding: 12px;
+                }
+                h1 {
+                  color: #6D3FA9;
+                  font-size: 24px;
+                }
+                p {
+                  color: #333333;
+                }
+                li {
+                  color: #24856A;
+                  margin-bottom: 5px;
+                }
+              </style>
+            </head>
+            <body>
+              <h1>Mi página web</h1>
+              <p>Bienvenido a mi primera página.</p>
+              <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </body>
+            </html>`}
+        ></iframe>
+      </figure>
+
+    </div>
+
+    <p>
+      En ambos casos aparecen las mismas etiquetas HTML.
+      Lo único que cambia es su presentación.
+    </p>
+
+    <p>
+      Incluso cuando no escribimos CSS, el navegador
+      aplica sus propios estilos predeterminados.
+      Por eso un encabezado aparece más grande que un
+      párrafo y los enlaces suelen aparecer subrayados.
+    </p>
+
+    <aside class="nota-esencial">
+      <strong>Quédate con esta idea</strong>
+
+      <p>
+        HTML indica qué es cada elemento.
+        CSS indica cómo queremos que se vea.
+        Separar contenido y presentación facilita el
+        mantenimiento y la reutilización del código.
+      </p>
+    </aside>
+
+    </details>
+  </section>
+
+  <section id="posibilidades-css">
+    <details class="apartado-desplegable" open>
+    <summary><h2>1.3. ¿Qué puedes conseguir con CSS?</h2></summary>
+
+    <p>
+      CSS permite transformar el aspecto de una página y organizar su contenido
+      para que sea más claro y fácil de utilizar. No necesitas aprender todas
+      sus propiedades ahora: esta sección es un mapa de lo que irás descubriendo.
+    </p>
+
+    <InfoGraphic
+      src="/images/cssesencial.png"
+      alt="Guía visual de propiedades CSS para colores, texto, cajas, bordes, listas y tablas"
+      caption="CSS esencial: propiedades y valores para empezar"
+    />
+
+    <ul>
+      <li><strong>Dar personalidad y facilitar la lectura:</strong> elegir colores, fondos, tipos y tamaños de letra, cuidando el contraste entre el texto y su fondo.</li>
+      <li><strong>Crear componentes:</strong> dar forma a tarjetas, botones o avisos con bordes, esquinas redondeadas y espacio interior y exterior.</li>
+      <li><strong>Organizar la página:</strong> distribuir menús, tarjetas y columnas; más adelante conocerás Flexbox y Grid.</li>
+      <li><strong>Adaptar el diseño:</strong> ajustar la distribución y los tamaños a diferentes anchuras de pantalla sin crear un HTML distinto para cada dispositivo.</li>
+      <li><strong>Mostrar estados y movimiento:</strong> destacar, por ejemplo, un enlace al recibir el foco y crear transiciones o animaciones respetando las preferencias de movimiento reducido.</li>
+    </ul>
+
+    <h3>Un ejemplo: convertir contenido en una tarjeta</h3>
+    <p>
+      El HTML identifica el título y el párrafo. Las reglas CSS les dan color
+      y convierten su contenedor en una tarjeta con relleno y borde. Encontrarás
+      la explicación de los selectores y las declaraciones en los siguientes apartados.
+    </p>
+    <p class="nombre-archivo">HTML</p>
+    <pre><code>{`<article class="tarjeta">
+    <h2>Aprende CSS</h2>
+    <p>Da estilo a tu primera página.</p>
+</article>`}</code></pre>
+    <p class="nombre-archivo">CSS</p>
+    <pre><code>{`.tarjeta {
+    background-color: #F2EBFA;
+    color: #272332;
+    padding: 20px;
+    border: 2px solid #6D3FA9;
+    border-radius: 12px;
+}
+
+.tarjeta h2 {
+    color: #563187;
+}`}</code></pre>
+    <div class="resultado">
+      <span class="resultado-label">Resultado</span>
+      <iframe
+        title="Tarjeta de ejemplo con colores, relleno y borde CSS"
+        sandbox=""
+        loading="lazy"
+        srcdoc={`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body { font: 16px/1.5 Arial, sans-serif; } .tarjeta { background-color: #F2EBFA; color: #272332; padding: 20px; border: 2px solid #6D3FA9; border-radius: 12px; } .tarjeta h2 { color: #563187; }</style></head><body><article class="tarjeta"><h2>Aprende CSS</h2><p>Da estilo a tu primera página.</p></article></body></html>`}
+      ></iframe>
+    </div>
+    <p>
+      El fondo y el color mejoran la presentación; <code>padding</code> separa
+      el contenido del borde y <code>border-radius</code> redondea las esquinas.
+      La guía visual es una referencia, no una lista para memorizar: por ejemplo,
+      <code>box-sizing</code> controla cómo se calculan las dimensiones, y solo
+      con <code>border-box</code> incluyen normalmente el relleno y el borde.
+    </p>
+    <Practice>
+      <p>Imagina una página de recetas. ¿Qué cambiarías con CSS para distinguir los títulos, separar las recetas y hacerlas legibles en una pantalla pequeña?</p>
+      <details><summary>Una posible respuesta</summary><p>Podrías elegir tamaños y colores legibles para los títulos, añadir espacio alrededor de cada receta y adaptar la anchura o distribución al espacio disponible. El contenido y su significado seguirían definidos en HTML.</p></details>
+    </Practice>
+    <p>
+      CSS se ocupa principalmente de la presentación. HTML aporta estructura
+      y significado; las acciones y la lógica, como guardar datos o responder a
+      una aplicación, suelen requerir JavaScript y, en ocasiones, un servidor.
+    </p>
+    </details>
+  </section>
+
+  <!-- =========================================
+       2. SINTAXIS
+       ========================================= -->
+
+  <section id="sintaxis">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>2. Sintaxis de una hoja de estilos</h2></summary>
+
+    <p>
+      Una hoja de estilos contiene reglas CSS.
+      Cada regla indica a qué elementos queremos aplicar
+      unos determinados estilos.
+    </p>
+
+    <h3>2.1. Anatomía de una regla CSS</h3>
+
+    <div class="anatomia">
+
+      <pre><code><span class="token-selector">p</span> &#123;
+    <span class="token-propiedad">color</span>: <span class="token-valor">purple</span>;
+    <span class="token-propiedad">font-size</span>: <span class="token-valor">18px</span>;
+&#125;</code></pre>
+
+      <div class="leyenda-sintaxis">
+
+        <p>
+          <span class="marca selector"></span>
+          <strong>Selector:</strong> p
+        </p>
+
+        <p>
+          <span class="marca propiedad"></span>
+          <strong>Propiedades:</strong> color, font-size
+        </p>
+
+        <p>
+          <span class="marca valor"></span>
+          <strong>Valores:</strong> purple, 18px
+        </p>
+
+      </div>
+
+    </div>
+
+    <p>
+      En este ejemplo estamos indicando que todos los
+      párrafos deben tener el texto de color morado y
+      un tamaño de letra de 18 píxeles.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Parte</th>
+          <th>Ejemplo</th>
+          <th>Función</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Selector</td>
+          <td><code>p</code></td>
+          <td>Identifica los elementos HTML.</td>
+        </tr>
+
+        <tr>
+          <td>Propiedad</td>
+          <td><code>color</code></td>
+          <td>Indica qué característica se modifica.</td>
+        </tr>
+
+        <tr>
+          <td>Valor</td>
+          <td><code>purple</code></td>
+          <td>Indica cómo se modifica esa característica.</td>
+        </tr>
+
+        <tr>
+          <td>Dos puntos</td>
+          <td><code>:</code></td>
+          <td>Separan la propiedad de su valor.</td>
+        </tr>
+
+        <tr>
+          <td>Punto y coma</td>
+          <td><code>;</code></td>
+          <td>Separa las declaraciones.</td>
+        </tr>
+
+        <tr>
+          <td>Llaves</td>
+          <td><code>&#123; &#125;</code></td>
+          <td>Delimitan el bloque de declaraciones.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2.2. Qué es una declaración CSS</h3>
+
+    <p>
+      Una declaración está formada por una propiedad y
+      su valor, separados mediante dos puntos.
+    </p>
+
+    <pre><code>{`color: purple;`}</code></pre>
+
+    <p>
+      La propiedad es <code>color</code> y su valor es
+      <code>purple</code>.
+    </p>
+
+    <p>
+      Dentro de una regla podemos escribir varias
+      declaraciones, una debajo de otra.
+    </p>
+
+    <pre><code>{`h1 {
+    color: purple;
+    background-color: lavender;
+    font-size: 32px;
+    text-align: center;
+}`}</code></pre>
+
+    <p>
+      Esta regla contiene cuatro declaraciones.
+      Todas se aplican a los encabezados
+      <code>&lt;h1&gt;</code> seleccionados.
+    </p>
+
+    <aside class="nota-esencial">
+      <strong>No confundas estos conceptos</strong>
+
+      <p>
+        Una <strong>declaración</strong> es una propiedad
+        con su valor. Una <strong>regla de estilo</strong>
+        contiene el selector y su bloque de declaraciones.
+        Una <strong>hoja de estilos</strong> puede contener
+        muchas reglas.
+      </p>
+    </aside>
+
+    <h3>2.3. Varias reglas en una hoja de estilos</h3>
+
+    <p>
+      No es necesario crear un archivo CSS diferente
+      para cada etiqueta HTML. Una misma hoja puede
+      contener todas las reglas de una página.
+    </p>
+
+    <pre><code>{`body {
+    background-color: white;
+}
+
+h1 {
+    color: purple;
+}
+
+h2 {
+    color: green;
+}
+
+p {
+    font-size: 18px;
+}`}</code></pre>
+
+    <p>
+      Cada regla tiene su propio selector y su propio
+      bloque de declaraciones.
+    </p>
+
+    <h3>2.4. Veamos un resultado real</h3>
+
+    <Example
+      title="Un título con estilo"
+      html={'<h1>Mi primera página</h1>'}
+      css={`h1 {
+    color: #6D3FA9;
+    font-size: 32px;
+    background-color: #FCEAF3;
+    text-align: center;
+}`}
+    >
+      <div class="demo-titulo" role="heading" aria-level="3">
+        Mi primera página
+      </div>
+    </Example>
+
+    <p>
+      El selector <code>h1</code> busca los encabezados
+      de primer nivel. Las declaraciones modifican
+      su color, tamaño, fondo y alineación.
+    </p>
+
+    <Practice>
+      <p>Observa la regla anterior e intenta identificar:</p>
+
+      <ol>
+        <li>El selector.</li>
+        <li>Las cuatro propiedades.</li>
+        <li>El valor que establece el tamaño del texto.</li>
+        <li>La propiedad que controla el fondo.</li>
+      </ol>
+
+      <details>
+        <summary>Consultar solución</summary>
+
+        <ul>
+          <li>Selector: <code>h1</code>.</li>
+
+          <li>
+            Propiedades: <code>color</code>,
+            <code>font-size</code>,
+            <code>background-color</code> y
+            <code>text-align</code>.
+          </li>
+
+          <li>Tamaño del texto: <code>32px</code>.</li>
+
+          <li>Fondo: <code>background-color</code>.</li>
+        </ul>
+      </details>
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       3. FORMAS DE APLICAR CSS
+       ========================================= -->
+
+  <section id="formas">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>3. Formas de aplicar CSS a un documento HTML</h2></summary>
+
+    <InfoGraphic
+      src="/images/conexionCssyHtml.png"
+      alt="Infografía sobre la sintaxis CSS y las formas de conectar HTML con las hojas de estilos"
+      caption="Guía visual de consulta: fundamentos de HTML y CSS"
+    />
+
+    <p>
+      Existen tres formas principales de incorporar
+      estilos CSS a una página web:
+    </p>
+
+    <ol>
+      <li>CSS en línea.</li>
+      <li>CSS interno.</li>
+      <li>CSS externo.</li>
+    </ol>
+
+    <h3>3.1. CSS en línea (inline)</h3>
+
+    <p>
+      Consiste en escribir las declaraciones CSS
+      directamente dentro de una etiqueta HTML,
+      utilizando el atributo <code>style</code>.
+    </p>
+
+    <pre><code>{`<p style="color: purple;">
+    Este párrafo es morado.
+</p>`}</code></pre>
+
+    <div class="resultado">
+      <span class="resultado-label">Resultado</span>
+
+      <p style="color: purple;">
+        Este párrafo es morado.
+      </p>
+    </div>
+
+    <p>
+      Podemos escribir varias declaraciones dentro
+      del mismo atributo <code>style</code>,
+      separándolas mediante punto y coma.
+    </p>
+
+    <pre><code>{`<p style="color: green; font-size: 22px;">
+    Estoy aprendiendo CSS.
+</p>`}</code></pre>
+
+    <div class="resultado">
+      <span class="resultado-label">Resultado</span>
+
+      <p style="color: green; font-size: 22px;">
+        Estoy aprendiendo CSS.
+      </p>
+    </div>
+
+    <h4>¿Por qué no hay selector ni llaves?</h4>
+
+    <p>
+      Porque el estilo está escrito directamente
+      en el elemento HTML al que queremos aplicarlo.
+      No necesitamos un selector que busque ese elemento.
+    </p>
+
+    <h4>Ventajas e inconvenientes</h4>
+
+    <ul>
+      <li>Permite modificar un elemento rápidamente.</li>
+      <li>No necesita un archivo adicional.</li>
+      <li>Mezcla el contenido HTML con su presentación.</li>
+      <li>Obliga a repetir estilos en diferentes elementos.</li>
+      <li>Dificulta el mantenimiento de páginas grandes.</li>
+    </ul>
+
+    <p>
+      Es útil conocerlo, pero no es la forma recomendada
+      para organizar los estilos generales de una web.
+    </p>
+
+    <h3>3.2. CSS interno</h3>
+
+    <p>
+      Consiste en escribir las reglas CSS dentro de la
+      etiqueta <code>&lt;style&gt;</code> del propio
+      documento HTML.
+    </p>
+
+    <p>
+      Habitualmente colocamos esta etiqueta dentro de
+      <code>&lt;head&gt;</code>.
+    </p>
+
+    <h4>Documento HTML completo</h4>
+
+    <pre><code>{htmlInterno}</code></pre>
+
+    <div class="resultado">
+      <span class="resultado-label">Resultado</span>
+
+      <iframe
+        title="Ejemplo de CSS interno"
+        class="preview-frame"
+        sandbox=""
+        loading="lazy"
+        srcdoc={htmlInterno}
+      ></iframe>
+    </div>
+
+    <p>
+      A diferencia del CSS en línea, aquí sí necesitamos
+      selectores y llaves para indicar qué elementos
+      queremos modificar.
+    </p>
+
+    <h4>¿Cuándo podemos utilizar CSS interno?</h4>
+
+    <ul>
+      <li>En ejercicios pequeños.</li>
+      <li>En páginas independientes.</li>
+      <li>Para realizar pruebas rápidas.</li>
+      <li>Cuando queremos mantener HTML y CSS en un único archivo.</li>
+    </ul>
+
+    <p>
+      Su principal inconveniente es que los estilos
+      quedan asociados a ese documento. Si tenemos
+      varias páginas, tendríamos que repetir las reglas
+      o utilizar otra forma de compartirlas.
+    </p>
+
+    <h3>3.3. CSS externo</h3>
+
+    <p>
+      Consiste en escribir las reglas CSS en un
+      archivo independiente cuya extensión es
+      <code>.css</code>.
+    </p>
+
+    <p>
+      Después conectamos ese archivo con nuestro
+      documento HTML mediante la etiqueta
+      <code>&lt;link&gt;</code>.
+    </p>
+
+    <aside class="nota-esencial">
+      <strong>La opción recomendada</strong>
+
+      <p>
+        Para la mayoría de los proyectos utilizaremos
+        una hoja de estilos externa. De esta manera,
+        mantenemos el contenido HTML separado de su
+        presentación visual.
+      </p>
+    </aside>
+
+    <h4>Paso 1. Crear los archivos</h4>
+
+    <p>
+      Crea una carpeta llamada <code>mi-web</code>
+      y guarda dentro los siguientes archivos:
+    </p>
+
+    <pre><code>{`mi-web/
+├── index.html
+└── estilos.css`}</code></pre>
+
+    <h4>Paso 2. Escribir el documento HTML</h4>
+
+    <p class="nombre-archivo">index.html</p>
+
+    <pre><code>{htmlExterno}</code></pre>
+
+    <h4>Paso 3. Escribir la hoja de estilos</h4>
+
+    <p class="nombre-archivo">estilos.css</p>
+
+    <pre><code>{cssExterno}</code></pre>
+
+    <aside class="error">
+      <strong>Importante:</strong>
+
+      <p>
+        En un archivo CSS externo no escribimos
+        las etiquetas <code>&lt;style&gt;</code> ni
+        <code>&lt;/style&gt;</code>.
+        Escribimos directamente las reglas CSS.
+      </p>
+    </aside>
+
+    <h4>Paso 4. Abrir la página en el navegador</h4>
+
+    <p>
+      Guarda ambos archivos y abre
+      <code>index.html</code> en el navegador.
+      Si la ruta es correcta, se aplicarán los estilos.
+    </p>
+
+    <h4>3.4. Cómo funciona la etiqueta link</h4>
+
+    <pre><code>{`<link rel="stylesheet" href="estilos.css">`}</code></pre>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Parte</th>
+          <th>Significado</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>link</code></td>
+          <td>Relaciona el HTML con un recurso externo.</td>
+        </tr>
+
+        <tr>
+          <td><code>rel="stylesheet"</code></td>
+          <td>Indica que el recurso es una hoja de estilos.</td>
+        </tr>
+
+        <tr>
+          <td><code>href="estilos.css"</code></td>
+          <td>Indica dónde se encuentra el archivo CSS.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      La etiqueta <code>&lt;link&gt;</code> se coloca
+      dentro del <code>&lt;head&gt;</code> y no necesita
+      etiqueta de cierre.
+    </p>
+
+    <h3>3.5. Compartir CSS entre varias páginas</h3>
+
+    <p>
+      Una de las grandes ventajas de CSS externo es
+      que podemos utilizar una misma hoja de estilos
+      en diferentes documentos HTML.
+    </p>
+
+    <div class="diagrama-archivos">
+
+      <div class="grupo-html">
+        <div class="archivo-html">index.html</div>
+        <div class="archivo-html">contacto.html</div>
+        <div class="archivo-html">servicios.html</div>
+      </div>
+
+      <p class="conexion">
+        Todos enlazan la misma hoja de estilos
+        <span aria-hidden="true">↓</span>
+      </p>
+
+      <div class="archivo-css">estilos.css</div>
+
+    </div>
+
+    <p>
+      Si cambiamos un color en <code>estilos.css</code>,
+      el cambio se verá en todas las páginas que
+      utilicen esa hoja y cuyos elementos coincidan
+      con la regla modificada.
+    </p>
+
+    <p>
+      No necesitamos modificar individualmente
+      cada documento HTML.
+    </p>
+
+    <h3>3.6. Comparación de los tres métodos</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Método</th>
+          <th>Dónde se escribe</th>
+          <th>Alcance</th>
+          <th>Uso habitual</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>En línea</td>
+          <td>Atributo <code>style</code></td>
+          <td>Elemento concreto</td>
+          <td>Cambios puntuales</td>
+        </tr>
+
+        <tr>
+          <td>Interno</td>
+          <td>Etiqueta <code>&lt;style&gt;</code></td>
+          <td>Documento HTML</td>
+          <td>Pruebas y ejercicios</td>
+        </tr>
+
+        <tr>
+          <td>Externo</td>
+          <td>Archivo <code>.css</code></td>
+          <td>Documentos que lo enlazan</td>
+          <td>Proyectos web</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Es posible combinar los tres métodos en una misma
+      página. Cuando varias declaraciones intentan
+      modificar la misma propiedad de un elemento,
+      CSS utiliza unas reglas para decidir cuál se aplica.
+    </p>
+
+    <p>
+      Estudiaremos este comportamiento con más detalle
+      en el tema de cascada, herencia y especificidad.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       4. ORGANIZACIÓN Y RUTAS
+       ========================================= -->
+
+  <section id="organizacion">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>4. Organización de los archivos de un proyecto</h2></summary>
+
+    <p>
+      Cuando una página web empieza a tener varias
+      imágenes y hojas de estilos, es recomendable
+      organizar los archivos en carpetas.
+    </p>
+
+    <h3>4.1. Una estructura habitual</h3>
+
+    <pre><code>{`mi-proyecto/
+├── index.html
+├── contacto.html
+├── css/
+│   └── estilos.css
+└── images/
+    ├── portada.jpg
+    └── logotipo.png`}</code></pre>
+
+    <p>
+      En esta estructura, el archivo CSS ya no se
+      encuentra junto al documento HTML, sino dentro
+      de una carpeta llamada <code>css</code>.
+    </p>
+
+    <p>
+      Por tanto, debemos modificar la ruta del
+      atributo <code>href</code>.
+    </p>
+
+    <pre><code>{`<link rel="stylesheet" href="css/estilos.css">`}</code></pre>
+
+    <h3>4.2. Qué son las rutas relativas</h3>
+
+    <p>
+      Una ruta relativa indica la ubicación de un
+      archivo tomando como referencia otro archivo.
+    </p>
+
+    <p>
+      En el atributo <code>href</code> de la etiqueta
+      <code>&lt;link&gt;</code>, si no hemos definido
+      una URL base diferente, la referencia es la
+      ubicación del documento HTML.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Ruta</th>
+          <th>Interpretación</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><code>estilos.css</code></td>
+          <td>Archivo situado en la misma carpeta.</td>
+        </tr>
+
+        <tr>
+          <td><code>css/estilos.css</code></td>
+          <td>Entrar en la carpeta css.</td>
+        </tr>
+
+        <tr>
+          <td><code>../estilos.css</code></td>
+          <td>Subir un nivel de carpeta.</td>
+        </tr>
+
+        <tr>
+          <td><code>../css/estilos.css</code></td>
+          <td>Subir un nivel y entrar en css.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <Practice>
+
+      <p>Observa esta estructura:</p>
+
+      <pre><code>{`mi-web/
+├── index.html
+├── css/
+│   └── estilos.css
+└── paginas/
+    └── contacto.html`}</code></pre>
+
+      <p>
+        ¿Qué etiqueta <code>&lt;link&gt;</code>
+        debemos escribir en <code>contacto.html</code>
+        para cargar la hoja de estilos?
+      </p>
+
+      <details>
+        <summary>Consultar solución</summary>
+
+        <pre><code>{`<link rel="stylesheet" href="../css/estilos.css">`}</code></pre>
+
+        <p>
+          Primero utilizamos <code>../</code> para salir
+          de la carpeta <code>paginas</code>.
+          Después entramos en la carpeta <code>css</code>.
+        </p>
+      </details>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       5. IMPORT
+       ========================================= -->
+
+  <section id="import">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>5. Importar otras hojas de estilos</h2></summary>
+
+    <p>
+      A medida que un proyecto crece, podemos repartir
+      sus estilos en diferentes archivos CSS.
+    </p>
+
+    <p>
+      Por ejemplo, podemos guardar los colores en un
+      archivo, los estilos de los textos en otro y las
+      reglas generales en una hoja principal.
+    </p>
+
+    <pre><code>{`mi-web/
+├── index.html
+└── css/
+    ├── estilos.css
+    ├── colores.css
+    └── tipografia.css`}</code></pre>
+
+    <h3>5.1. Utilizar varias etiquetas link</h3>
+
+    <p>
+      Una página HTML puede enlazar varias hojas de
+      estilos independientes.
+    </p>
+
+    <pre><code>{`<link rel="stylesheet" href="css/colores.css">
+<link rel="stylesheet" href="css/tipografia.css">
+<link rel="stylesheet" href="css/estilos.css">`}</code></pre>
+
+    <h3>5.2. Utilizar la regla @import</h3>
+
+    <p>
+      Otra posibilidad es enlazar una hoja principal
+      desde HTML y cargar desde ella las demás hojas.
+    </p>
+
+    <p>
+      Para hacerlo utilizamos la regla
+      <code>@import</code>.
+    </p>
+
+    <p class="nombre-archivo">index.html</p>
+
+    <pre><code>{`<link rel="stylesheet" href="css/estilos.css">`}</code></pre>
+
+    <p class="nombre-archivo">estilos.css</p>
+
+    <pre><code>{`@import "colores.css";
+@import "tipografia.css";
+
+body {
+    background-color: white;
+}`}</code></pre>
+
+    <p>
+      También podemos escribir la importación mediante
+      la función <code>url()</code>.
+    </p>
+
+    <pre><code>{`@import url("colores.css");`}</code></pre>
+
+    <p>Las dos sintaxis son válidas.</p>
+
+    <div class="diagrama-archivos">
+
+      <div class="archivo-html">index.html</div>
+
+      <p class="conexion">
+        link <span aria-hidden="true">↓</span>
+      </p>
+
+      <div class="archivo-css">estilos.css</div>
+
+      <p class="conexion">
+        @import <span aria-hidden="true">↓</span>
+      </p>
+
+      <div class="grupo-html">
+        <div class="archivo-css">colores.css</div>
+        <div class="archivo-css">tipografia.css</div>
+      </div>
+
+    </div>
+
+    <aside class="nota-esencial">
+      <strong>¿Quién llama a quién?</strong>
+
+      <p>
+        El documento HTML enlaza la hoja principal
+        mediante <code>link</code>.
+        La hoja principal importa otras hojas CSS
+        mediante <code>@import</code>.
+      </p>
+    </aside>
+
+    <h3>5.3. Reglas que debes recordar</h3>
+
+    <ul>
+      <li>
+        En nuestros ejemplos, escribe
+        <code>@import</code> al principio de la hoja
+        de estilos, antes de las reglas normales.
+      </li>
+
+      <li>
+        La ruta de una importación se calcula desde
+        el archivo CSS que realiza esa importación.
+      </li>
+
+      <li>
+        Una hoja CSS puede importar varias hojas.
+      </li>
+
+      <li>
+        Para cargar hojas directamente desde HTML,
+        normalmente es preferible utilizar
+        <code>&lt;link&gt;</code>.
+      </li>
+    </ul>
+
+    <p>
+      Aunque <code>@import</code> resulta útil para
+      organizar estilos, puede retrasar el
+      descubrimiento y la carga de las hojas importadas.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       6. COMENTARIOS
+       ========================================= -->
+
+  <section id="comentarios">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>6. Comentarios y buenas prácticas</h2></summary>
+
+    <h3>6.1. Comentarios en CSS</h3>
+
+    <p>
+      Los comentarios permiten introducir aclaraciones
+      en nuestro código sin modificar el aspecto
+      de la página.
+    </p>
+
+    <p>
+      En CSS comienzan con <code>/*</code> y terminan
+      con <code>*/</code>.
+    </p>
+
+    <pre><code>{`/* Estilos del título principal */
+h1 {
+    color: purple;
+    font-size: 32px;
+}
+
+/* Estilos de los párrafos */
+p {
+    color: #333333;
+    font-size: 18px;
+}`}</code></pre>
+
+    <p>
+      También pueden ocupar varias líneas.
+    </p>
+
+    <pre><code>{`/*
+    Hoja de estilos principal
+    Proyecto: Mi primera página
+    Contiene los estilos generales
+*/`}</code></pre>
+
+    <h3>6.2. Desactivar temporalmente una declaración</h3>
+
+    <p>
+      Los comentarios también son útiles para realizar
+      pruebas sin borrar nuestro código.
+    </p>
+
+    <pre><code>{`h1 {
+    color: purple;
+    /* background-color: yellow; */
+    font-size: 32px;
+}`}</code></pre>
+
+    <p>
+      El navegador ignorará la declaración comentada.
+      El resto de los estilos continuará aplicándose.
+    </p>
+
+    <h3>6.3. Escribir código legible</h3>
+
+    <p>
+      CSS no exige que cada declaración esté en una
+      línea diferente, pero organizar el código facilita
+      su comprensión y mantenimiento.
+    </p>
+
+    <div class="comparacion">
+
+      <div>
+        <p><strong>Poco legible</strong></p>
+
+        <pre><code>{`h1{color:purple;font-size:32px;text-align:center;}`}</code></pre>
+      </div>
+
+      <div>
+        <p><strong>Recomendado</strong></p>
+
+        <pre><code>{`h1 {
+    color: purple;
+    font-size: 32px;
+    text-align: center;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <p>Acostúmbrate desde el principio a:</p>
+
+    <ul>
+      <li>Escribir una declaración por línea.</li>
+      <li>Indentar el contenido de las llaves.</li>
+      <li>Separar las reglas mediante líneas en blanco.</li>
+      <li>Utilizar comentarios cuando aporten información.</li>
+      <li>Terminar cada declaración con punto y coma.</li>
+      <li>Utilizar nombres de archivo claros y descriptivos.</li>
+      <li>Guardar los cambios antes de probar la página.</li>
+    </ul>
+
+    <p>
+      Aunque el punto y coma de la última declaración
+      de un bloque puede omitirse, es recomendable
+      escribirlo siempre para evitar errores al añadir
+      nuevas propiedades.
+    </p>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       7. LABORATORIO INTERACTIVO
+       ========================================= -->
+
+  <section id="laboratorio">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>7. Laboratorio: tu primera regla CSS</h2></summary>
+
+    <p>
+      Vamos a experimentar con cuatro propiedades CSS.
+      Todavía no necesitas memorizar sus valores:
+      el objetivo es observar cómo una declaración
+      modifica una característica visual.
+    </p>
+
+    <div class="lab" id="laboratorio-css-inicial">
+
+      <h3>Personaliza el encabezado</h3>
+
+      <div class="lab-controles">
+
+        <label>
+          Color del texto
+
+          <input
+            id="lab-color"
+            type="color"
+            value="#6d3fa9"
+          />
+        </label>
+
+        <label>
+          Color del fondo
+
+          <input
+            id="lab-fondo"
+            type="color"
+            value="#fceaf3"
+          />
+        </label>
+
+        <label>
+          Tamaño de letra
+
+          <input
+            id="lab-tamano"
+            type="range"
+            min="16"
+            max="48"
+            value="32"
+          />
+
+          <output id="lab-tamano-valor" for="lab-tamano">
+            32px
+          </output>
+        </label>
+
+        <label>
+          Alineación del texto
+
+          <select id="lab-alineacion">
+            <option value="left">Izquierda</option>
+            <option value="center" selected>Centro</option>
+            <option value="right">Derecha</option>
+          </select>
+        </label>
+
+      </div>
+
+      <div class="resultado">
+
+        <span class="resultado-label">
+          Resultado en tiempo real
+        </span>
+
+        <div class="lab-output">
+          <div
+            id="lab-titulo"
+            class="demo-titulo"
+            role="heading"
+            aria-level="4"
+          >
+            Aprendiendo CSS
+          </div>
+        </div>
+
+      </div>
+
+      <p class="nombre-archivo">HTML</p>
+
+      <pre><code>{`<h1>Aprendiendo CSS</h1>`}</code></pre>
+
+      <p class="nombre-archivo">CSS generado</p>
+
+      <pre><code id="lab-codigo">{`h1 {
+    color: #6d3fa9;
+    background-color: #fceaf3;
+    font-size: 32px;
+    text-align: center;
+}`}</code></pre>
+
+      <div class="buttons">
+
+        <button id="lab-copiar" type="button">
+          Copiar CSS
+        </button>
+
+        <button id="lab-restaurar" type="button">
+          Restaurar valores
+        </button>
+
+      </div>
+
+      <p id="lab-mensaje" role="status" aria-live="polite"></p>
+
+    </div>
+
+    <Practice>
+
+      <p>Realiza los siguientes cambios en el laboratorio:</p>
+
+      <ol>
+        <li>Selecciona un color verde para el texto.</li>
+        <li>Selecciona un fondo blanco.</li>
+        <li>Aumenta el tamaño a 40 píxeles.</li>
+        <li>Alinea el texto a la izquierda.</li>
+        <li>Copia el código CSS generado.</li>
+        <li>Intenta reproducirlo en tu propio archivo CSS.</li>
+      </ol>
+
+    </Practice>
+
+    <p>
+      Fíjate en que el contenido HTML no cambia.
+      Cada control modifica únicamente el valor de
+      una propiedad CSS.
+    </p>
+
+    <script>
+      const lab = document.getElementById(
+        'laboratorio-css-inicial'
+      );
+
+      if (lab) {
+        const color = lab.querySelector('#lab-color');
+        const fondo = lab.querySelector('#lab-fondo');
+        const tamano = lab.querySelector('#lab-tamano');
+        const alineacion = lab.querySelector('#lab-alineacion');
+
+        const titulo = lab.querySelector('#lab-titulo');
+        const codigo = lab.querySelector('#lab-codigo');
+
+        const tamanoValor = lab.querySelector(
+          '#lab-tamano-valor'
+        );
+
+        const mensaje = lab.querySelector('#lab-mensaje');
+
+        const copiar = lab.querySelector('#lab-copiar');
+        const restaurar = lab.querySelector('#lab-restaurar');
+
+        function actualizar() {
+          titulo.style.color = color.value;
+          titulo.style.backgroundColor = fondo.value;
+          titulo.style.fontSize = `${tamano.value}px`;
+          titulo.style.textAlign = alineacion.value;
+
+          tamanoValor.textContent = `${tamano.value}px`;
+
+          codigo.textContent = `h1 {
+    color: ${color.value};
+    background-color: ${fondo.value};
+    font-size: ${tamano.value}px;
+    text-align: ${alineacion.value};
+}`;
+
+          mensaje.textContent = '';
+        }
+
+        [color, fondo, tamano, alineacion].forEach(
+          (control) => {
+            control.addEventListener('input', actualizar);
+          }
+        );
+
+        restaurar.addEventListener('click', () => {
+          color.value = '#6d3fa9';
+          fondo.value = '#fceaf3';
+          tamano.value = '32';
+          alineacion.value = 'center';
+
+          actualizar();
+
+          mensaje.textContent = 'Valores iniciales restaurados.';
+        });
+
+        copiar.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(
+              codigo.textContent
+            );
+
+            mensaje.textContent = 'Código CSS copiado.';
+          } catch {
+            mensaje.textContent =
+              'Selecciona el código y cópialo manualmente.';
+          }
+        });
+
+        actualizar();
+      }
+    </script>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       8. HERRAMIENTAS DEL NAVEGADOR
+       ========================================= -->
+
+  <section id="navegador">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>8. Inspeccionar CSS desde el navegador</h2></summary>
+
+    <p>
+      Los navegadores incluyen herramientas de
+      desarrollador que permiten consultar el HTML
+      y el CSS de una página web.
+    </p>
+
+    <p>
+      Estas herramientas son especialmente útiles
+      cuando queremos averiguar qué estilos se están
+      aplicando a un elemento o realizar pruebas rápidas.
+    </p>
+
+    <h3>8.1. Abrir las herramientas de desarrollador</h3>
+
+    <ol>
+      <li>Abre una página web en el navegador.</li>
+
+      <li>
+        Haz clic con el botón derecho sobre un
+        título o un párrafo.
+      </li>
+
+      <li>Selecciona la opción Inspeccionar.</li>
+
+      <li>
+        Localiza el elemento HTML seleccionado.
+      </li>
+
+      <li>
+        Busca el apartado Estilos o Styles para
+        consultar sus reglas CSS.
+      </li>
+    </ol>
+
+    <p>
+      En navegadores como Chrome o Edge también
+      podemos abrir habitualmente las herramientas
+      utilizando la tecla <kbd>F12</kbd>.
+    </p>
+
+    <div class="inspector-demo">
+
+      <div class="inspector-barra">
+        <span>Elementos</span>
+        <span>Estilos</span>
+      </div>
+
+      <div class="inspector-contenido">
+
+        <div>
+          <p class="inspector-label">HTML</p>
+
+          <pre><code>{`<body>
+  <h1>Mi página web</h1>
+  <p>Bienvenido</p>
+</body>`}</code></pre>
+        </div>
+
+        <div>
+          <p class="inspector-label">Reglas CSS</p>
+
+          <pre><code>{`h1 {
+    color: purple;
+    font-size: 32px;
+}`}</code></pre>
+        </div>
+
+      </div>
+
+      <p class="inspector-pie">
+        Representación simplificada del inspector
+        de elementos.
+      </p>
+
+    </div>
+
+    <h3>8.2. Modificar temporalmente los estilos</h3>
+
+    <p>
+      Desde el inspector podemos cambiar propiedades
+      y valores y observar inmediatamente el resultado.
+    </p>
+
+    <p>Por ejemplo, podemos sustituir:</p>
+
+    <pre><code>{`color: purple;`}</code></pre>
+
+    <p>Por:</p>
+
+    <pre><code>{`color: green;`}</code></pre>
+
+    <aside class="error">
+
+      <strong>Los cambios del inspector son temporales</strong>
+
+      <p>
+        En una sesión normal, modificar CSS desde el
+        inspector no cambia automáticamente nuestros
+        archivos originales.
+      </p>
+
+      <p>
+        Al recargar la página, normalmente desaparecerán
+        los cambios. Para conservarlos debes modificar
+        y guardar el archivo CSS de tu proyecto.
+      </p>
+
+    </aside>
+
+    <Practice>
+
+      <p>Prueba a inspeccionar esta misma página.</p>
+
+      <ol>
+        <li>Selecciona un encabezado del manual.</li>
+        <li>Busca la propiedad que controla su color.</li>
+        <li>Cambia temporalmente ese valor.</li>
+        <li>Desactiva alguna declaración si aparece disponible.</li>
+        <li>Recarga la página y observa qué ocurre.</li>
+      </ol>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       9. ERRORES HABITUALES
+       ========================================= -->
+
+  <section id="errores">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>9. Errores habituales al comenzar con CSS</h2></summary>
+
+    <p>
+      Cuando una regla CSS no funciona, no siempre
+      significa que hemos elegido una propiedad incorrecta.
+      Puede tratarse de un problema de sintaxis,
+      de una ruta o de un archivo que no se ha guardado.
+    </p>
+
+    <h3>9.1. Utilizar el signo igual</h3>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`p {
+    color = red;
+}`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`p {
+    color: red;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <p>
+      En CSS separamos la propiedad y su valor
+      mediante dos puntos, no mediante el signo igual.
+    </p>
+
+    <h3>9.2. Olvidar el punto y coma</h3>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`p {
+    color: red
+    font-size: 18px;
+}`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`p {
+    color: red;
+    font-size: 18px;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <p>
+      Sin el punto y coma, el navegador puede
+      interpretar ambas declaraciones como una única
+      declaración inválida.
+    </p>
+
+    <h3>9.3. Olvidar las unidades</h3>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`p {
+    font-size: 18;
+}`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`p {
+    font-size: 18px;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <p>
+      Muchas propiedades requieren unidades cuando
+      utilizamos valores numéricos de longitud,
+      como <code>px</code>, <code>rem</code> o
+      <code>em</code>.
+    </p>
+
+    <p>
+      No todos los números CSS necesitan unidades.
+      Por ejemplo, el valor de longitud cero puede
+      escribirse como <code>0</code> y propiedades
+      como <code>opacity</code> admiten valores
+      numéricos sin unidad.
+    </p>
+
+    <h3>9.4. Escribir una propiedad incorrectamente</h3>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`h1 {
+    backgroundcolor: yellow;
+}`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`h1 {
+    background-color: yellow;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <p>
+      Los nombres de las propiedades deben respetar
+      la sintaxis de CSS.
+    </p>
+
+    <h3>9.5. Confundir HTML con CSS</h3>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`<p> {
+    color: green;
+}`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`p {
+    color: green;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <p>
+      Las etiquetas HTML utilizan los signos
+      <code>&lt;</code> y <code>&gt;</code>.
+      El selector de etiqueta en CSS se escribe
+      únicamente con el nombre de la etiqueta.
+    </p>
+
+    <h3>9.6. Escribir mal la ruta del archivo CSS</h3>
+
+    <pre><code>{`mi-web/
+├── index.html
+└── css/
+    └── estilos.css`}</code></pre>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto</p>
+
+        <pre><code>{`<link rel="stylesheet" href="estilos.css">`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto</p>
+
+        <pre><code>{`<link rel="stylesheet" href="css/estilos.css">`}</code></pre>
+      </div>
+
+    </div>
+
+    <h3>9.7. Introducir etiquetas style en el archivo CSS</h3>
+
+    <div class="comparacion">
+
+      <div>
+        <p class="incorrecto">Incorrecto en estilos.css</p>
+
+        <pre><code>{`<style>
+    p {
+        color: red;
+    }
+</style>`}</code></pre>
+      </div>
+
+      <div>
+        <p class="correcto">Correcto en estilos.css</p>
+
+        <pre><code>{`p {
+    color: red;
+}`}</code></pre>
+      </div>
+
+    </div>
+
+    <h3>9.8. Lista de comprobación</h3>
+
+    <p>
+      Si tus estilos no aparecen, revisa los siguientes
+      puntos antes de comenzar a modificar todo el código.
+    </p>
+
+    <div class="checklist-css">
+
+      {[
+        'He guardado el archivo HTML.',
+        'He guardado el archivo CSS.',
+        'La extensión del archivo es .css y no .css.txt.',
+        'El HTML contiene la etiqueta link.',
+        'La ruta del atributo href es correcta.',
+        'El nombre del archivo coincide, incluidas las mayúsculas.',
+        'El selector corresponde a un elemento existente.',
+        'Las propiedades están escritas correctamente.',
+        'He utilizado dos puntos y punto y coma.',
+        'Las llaves están correctamente abiertas y cerradas.',
+        'He actualizado la página en el navegador.'
+      ].map((item) => (
+        <label class="checklist-item">
+          <input type="checkbox" />
+          <span>{item}</span>
+        </label>
+      ))}
+
+    </div>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       10. PRÁCTICAS
+       ========================================= -->
+
+  <section id="practicas">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>10. Practica lo aprendido</h2></summary>
+
+    <p>
+      La mejor manera de aprender CSS es escribir código,
+      modificar sus valores y comprobar el resultado
+      en el navegador.
+    </p>
+
+    <h3>Práctica 1. Identificar y corregir errores</h3>
+
+    <Practice>
+
+      <p>
+        La siguiente regla contiene varios errores.
+        Intenta corregirlos antes de consultar la solución.
+      </p>
+
+      <pre><code>{`h1 {
+    color = purple
+    font-size: 30;
+    backgroundcolor: lavender;
+}`}</code></pre>
+
+      <details>
+
+        <summary>Ver solución explicada</summary>
+
+        <pre><code>{`h1 {
+    color: purple;
+    font-size: 30px;
+    background-color: lavender;
+}`}</code></pre>
+
+        <p>
+          Hemos sustituido el signo igual por dos puntos,
+          añadido el punto y coma, incorporado la unidad
+          px y corregido el nombre de background-color.
+        </p>
+
+      </details>
+
+    </Practice>
+
+    <h3>Práctica 2. Una página, tres formas de aplicar CSS</h3>
+
+    <Practice>
+
+      <p>Partimos del siguiente documento:</p>
+
+      <pre><code>{`<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica CSS</title>
+</head>
+<body>
+    <h1>Aprendiendo CSS</h1>
+    <p>Mi primer ejercicio.</p>
+</body>
+</html>`}</code></pre>
+
+      <p>Realiza estas tres versiones del ejercicio:</p>
+
+      <ol>
+        <li>
+          Utiliza CSS en línea para que el título
+          sea morado y el párrafo verde.
+        </li>
+
+        <li>
+          Elimina los atributos style y reproduce el
+          mismo resultado utilizando CSS interno.
+        </li>
+
+        <li>
+          Elimina la etiqueta style, crea un archivo
+          estilos.css y reproduce el resultado
+          mediante CSS externo.
+        </li>
+      </ol>
+
+      <p>
+        Las tres versiones deben tener el mismo
+        aspecto visual.
+      </p>
+
+      <details>
+
+        <summary>Consultar las tres soluciones</summary>
+
+        <h4>CSS en línea</h4>
+
+        <pre><code>{`<h1 style="color: purple;">Aprendiendo CSS</h1>
+<p style="color: green;">Mi primer ejercicio.</p>`}</code></pre>
+
+        <h4>CSS interno</h4>
+
+        <p>
+          Dentro de <code>&lt;head&gt;</code>:
+        </p>
+
+        <pre><code>{`<style>
+    h1 {
+        color: purple;
+    }
+
+    p {
+        color: green;
+    }
+</style>`}</code></pre>
+
+        <h4>CSS externo</h4>
+
+        <p>En el documento HTML:</p>
+
+        <pre><code>{`<link rel="stylesheet" href="estilos.css">`}</code></pre>
+
+        <p>En el archivo estilos.css:</p>
+
+        <pre><code>{`h1 {
+    color: purple;
+}
+
+p {
+    color: green;
+}`}</code></pre>
+
+      </details>
+
+    </Practice>
+
+    <h3>Práctica 3. Crea tu primera página con CSS externo</h3>
+
+    <Practice>
+
+      <p>
+        Vamos a crear una pequeña página de presentación
+        personal. El objetivo es aplicar una hoja de
+        estilos externa a un documento HTML completo.
+      </p>
+
+      <h4>Paso 1. Prepara la estructura de archivos</h4>
+
+      <pre><code>{`mi-presentacion/
+├── index.html
+└── css/
+    └── estilos.css`}</code></pre>
+
+      <h4>Paso 2. Copia el documento HTML inicial</h4>
+
+      <pre><code>{htmlPractica}</code></pre>
+
+      <h4>Paso 3. Enlaza la hoja de estilos</h4>
+
+      <p>
+        Añade la etiqueta necesaria dentro de
+        <code>&lt;head&gt;</code>.
+        Recuerda que estilos.css se encuentra dentro
+        de la carpeta css.
+      </p>
+
+      <h4>Paso 4. Escribe las reglas CSS</h4>
+
+      <p>Tu página debe cumplir estos requisitos:</p>
+
+      <ol>
+        <li>El fondo de la página será #FCFAFD.</li>
+
+        <li>La tipografía general será Arial.</li>
+
+        <li>El título principal será morado y estará centrado.</li>
+
+        <li>Los títulos h2 serán verdes.</li>
+
+        <li>Los párrafos tendrán un tamaño de 18px.</li>
+
+        <li>Los párrafos tendrán un color gris oscuro.</li>
+
+        <li>Los elementos de la lista serán de color rosa oscuro.</li>
+
+        <li>Incluye comentarios para organizar las reglas.</li>
+      </ol>
+
+      <h4>Propiedades que puedes utilizar</h4>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Propiedad</th>
+            <th>Para qué sirve</th>
+            <th>Ejemplo</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td><code>color</code></td>
+            <td>Color del texto</td>
+            <td><code>purple</code></td>
+          </tr>
+
+          <tr>
+            <td><code>background-color</code></td>
+            <td>Color del fondo</td>
+            <td><code>#FCFAFD</code></td>
+          </tr>
+
+          <tr>
+            <td><code>font-family</code></td>
+            <td>Tipo de letra</td>
+            <td><code>Arial, sans-serif</code></td>
+          </tr>
+
+          <tr>
+            <td><code>font-size</code></td>
+            <td>Tamaño de letra</td>
+            <td><code>18px</code></td>
+          </tr>
+
+          <tr>
+            <td><code>text-align</code></td>
+            <td>Alineación del texto</td>
+            <td><code>center</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Resultado visual esperado</h4>
+
+      <div class="resultado">
+
+        <iframe
+          title="Resultado de la práctica de presentación personal"
+          class="preview-frame preview-practica"
+          sandbox=""
+          loading="lazy"
+          srcdoc={htmlPractica.replace(
+            '</head>',
+            `<style>${cssPractica}</style></head>`
+          )}
+        ></iframe>
+
+      </div>
+
+      <details>
+
+        <summary>Consultar solución completa</summary>
+
+        <p class="nombre-archivo">index.html</p>
+
+        <pre><code>{htmlPractica.replace(
+          '</head>',
+          '    <link rel="stylesheet" href="css/estilos.css">\n</head>'
+        )}</code></pre>
+
+        <p class="nombre-archivo">css/estilos.css</p>
+
+        <pre><code>{cssPractica}</code></pre>
+
+      </details>
+
+      <h4>Continúa experimentando</h4>
+
+      <p>
+        Una vez conseguido el resultado, personaliza
+        la página con tus propios colores, cambia el
+        tamaño de los títulos y prueba otras alineaciones.
+      </p>
+
+      <p>
+        No es necesario cambiar el HTML para realizar
+        estas modificaciones. Trabaja únicamente en
+        la hoja de estilos.
+      </p>
+
+    </Practice>
+
+    </details>
+  </section>
+
+  <!-- =========================================
+       11. RESUMEN
+       ========================================= -->
+
+  <section id="resumen">
+
+    <details class="apartado-desplegable" open>
+    <summary><h2>11. Resumen del tema</h2></summary>
+
+    <p>
+      Antes de continuar con el siguiente tema,
+      asegúrate de comprender los siguientes conceptos.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th>Qué debes recordar</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>HTML</td>
+          <td>Define el contenido y su estructura.</td>
+        </tr>
+
+        <tr>
+          <td>CSS</td>
+          <td>Define la presentación visual.</td>
+        </tr>
+
+        <tr>
+          <td>Selector</td>
+          <td>Identifica los elementos que queremos modificar.</td>
+        </tr>
+
+        <tr>
+          <td>Propiedad</td>
+          <td>Característica visual que queremos modificar.</td>
+        </tr>
+
+        <tr>
+          <td>Valor</td>
+          <td>Indica cómo se modifica la propiedad.</td>
+        </tr>
+
+        <tr>
+          <td>Declaración</td>
+          <td>Propiedad y valor separados por dos puntos.</td>
+        </tr>
+
+        <tr>
+          <td>Regla de estilo</td>
+          <td>Selector y bloque de declaraciones.</td>
+        </tr>
+
+        <tr>
+          <td>CSS en línea</td>
+          <td>Atributo style de una etiqueta HTML.</td>
+        </tr>
+
+        <tr>
+          <td>CSS interno</td>
+          <td>Etiqueta style del documento HTML.</td>
+        </tr>
+
+        <tr>
+          <td>CSS externo</td>
+          <td>Archivo independiente enlazado mediante link.</td>
+        </tr>
+
+        <tr>
+          <td>@import</td>
+          <td>Permite importar otras hojas de estilos.</td>
+        </tr>
+
+        <tr>
+          <td>Comentarios</td>
+          <td>Texto ignorado por CSS, delimitado por /* y */.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Comprueba que lo has entendido</h2>
+
+    <Check questions={[
+      {
+        q: '¿Qué significan las siglas CSS?',
+        a: 'Cascading Style Sheets: Hojas de Estilo en Cascada.'
+      },
+      {
+        q: '¿Cuál es la diferencia entre HTML y CSS?',
+        a: 'HTML define el contenido y su estructura. CSS controla su presentación visual.'
+      },
+      {
+        q: 'En la regla p { color: red; }, ¿cuál es el selector?',
+        a: 'p, porque selecciona los elementos de tipo párrafo.'
+      },
+      {
+        q: 'En color: red;, ¿qué parte es la propiedad y cuál es el valor?',
+        a: 'color es la propiedad y red es el valor.'
+      },
+      {
+        q: '¿Qué signo separa una propiedad CSS de su valor?',
+        a: 'Los dos puntos (:).'
+      },
+      {
+        q: '¿Para qué se utiliza el punto y coma?',
+        a: 'Para separar las declaraciones CSS. Es recomendable terminar cada declaración con él.'
+      },
+      {
+        q: '¿Cuáles son las tres formas principales de aplicar CSS?',
+        a: 'En línea, interno y externo.'
+      },
+      {
+        q: '¿Qué atributo utilizamos para aplicar CSS en línea?',
+        a: 'El atributo style.'
+      },
+      {
+        q: '¿Dónde colocamos normalmente la etiqueta link?',
+        a: 'Dentro de la etiqueta head del documento HTML.'
+      },
+      {
+        q: '¿Hay que escribir etiquetas style dentro de un archivo .css?',
+        a: 'No. En una hoja de estilos externa escribimos directamente las reglas CSS.'
+      },
+      {
+        q: '¿Puede una misma hoja de estilos utilizarse en varias páginas HTML?',
+        a: 'Sí. Cada documento HTML puede enlazar la misma hoja mediante link.'
+      },
+      {
+        q: 'Si estilos.css está dentro de la carpeta css, ¿qué ruta utilizaremos desde index.html situado en la carpeta superior?',
+        a: 'css/estilos.css.'
+      },
+      {
+        q: '¿Para qué sirve @import?',
+        a: 'Para importar otras hojas de estilos desde CSS.'
+      },
+      {
+        q: '¿Son válidas las sintaxis @import "colores.css"; y @import url("colores.css");?',
+        a: 'Sí, ambas sintaxis son válidas.'
+      },
+      {
+        q: '¿Cómo se escribe un comentario CSS?',
+        a: 'Comenzando con /* y terminando con */.'
+      },
+      {
+        q: '¿Los cambios realizados normalmente en el inspector del navegador se guardan automáticamente en los archivos originales?',
+        a: 'No. Para conservarlos debemos modificar y guardar nuestros archivos.'
+      }
+    ]} />
+
+    <aside class="nota-esencial">
+
+      <strong>Antes de continuar</strong>
+
+      <p>
+        Ya sabes crear una hoja de estilos, escribir
+        reglas CSS y conectarlas con un documento HTML.
+      </p>
+
+      <p>
+        En el siguiente tema aprenderás a seleccionar
+        elementos de forma más precisa mediante
+        etiquetas, clases, identificadores, combinadores,
+        pseudoclases y pseudoelementos.
+      </p>
+
+    </aside>
+
+    </details>
+  </section>
+
+  <TopicNav
+    next={{
+      href: '/selectores/',
+      label: 'Tema 2: Selectores'
+    }}
+  />
+
+</Base>
+
+<style>
+
+  /* Identidad visual de las demostraciones */
+
+  .indice-tema {
+    margin: 2rem 0 3rem;
+    padding: 1.25rem 1.5rem;
+    background: #fcfafd;
+    border-left: 4px solid #6d3fa9;
+    color: #272332;
+  }
+
+  .indice-tema h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: #6d3fa9;
+  }
+
+  .indice-tema ol {
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+  }
+
+  .indice-tema li {
+    margin-bottom: 0.5rem;
+  }
+
+  .indice-tema a {
+    color: #6d3fa9;
+    text-underline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+    margin-top: 3.5rem;
+  }
+
+  section[id] > h2 {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #dfd5eb;
+  }
+
+  section[id] > h3 {
+    margin-top: 2rem;
+  }
+
+  .comparacion {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .comparacion > * {
+    min-width: 0;
+  }
+
+  .muestra {
+    margin: 0;
+    border: 1px solid #dfd5eb;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .muestra figcaption {
+    padding: 0.75rem 1rem;
+    background: #f2ebfa;
+    color: #6d3fa9;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .muestra iframe {
+    display: block;
+    width: 100%;
+    height: 245px;
+    border: 0;
+    background: #ffffff;
+  }
+
+  .preview-frame {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    border: 0;
+    background: white;
+  }
+
+  .preview-practica {
+    min-height: 340px;
+  }
+
+  /* Notas didácticas */
+
+  .nota-esencial {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #6d3fa9;
+    background: #f2ebfa;
+    color: #272332;
+  }
+
+  .nota-esencial > strong {
+    color: #6d3fa9;
+  }
+
+  .nota-esencial p:last-child,
+  .error p:last-child {
+    margin-bottom: 0;
+  }
+
+  .error {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: #fceaf3;
+    color: #272332;
+    border-left: 4px solid #b83c79;
+  }
+
+  .error > strong {
+    color: #93345f;
+  }
+
+  /* Anatomía de una regla CSS */
+
+  .anatomia {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border: 1px solid #dfd5eb;
+    background: #fcfafd;
+  }
+
+  .anatomia pre {
+    padding: 1.5rem;
+    margin-top: 0;
+    color: #f8f6fc;
+    background: #272332;
+  }
+
+  .anatomia code {
+    color: inherit;
+    background: transparent;
+  }
+
+  .token-selector {
+    color: #d9b5ff;
+    font-weight: 700;
+  }
+
+  .token-propiedad {
+    color: #99e1c2;
+  }
+
+  .token-valor {
+    color: #ffb8d8;
+  }
+
+  .leyenda-sintaxis {
+    color: #272332;
+  }
+
+  .leyenda-sintaxis p {
+    margin: 0.6rem 0;
+  }
+
+  .marca {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 0.4rem;
+    border: 1px solid #b5a9c5;
+    vertical-align: middle;
+  }
+
+  .marca.selector {
+    background: #d9b5ff;
+  }
+
+  .marca.propiedad {
+    background: #99e1c2;
+  }
+
+  .marca.valor {
+    background: #ffb8d8;
+  }
+
+  /* Demostraciones y resultados */
+
+  .demo-titulo {
+    color: #6d3fa9;
+    background-color: #fceaf3;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.25;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .resultado {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #bbdccc;
+    background: #ffffff;
+    color: #272332;
+  }
+
+  .resultado-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #17684f;
+    margin-bottom: 0.75rem;
+  }
+
+  .nombre-archivo {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-family: monospace;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.25rem;
+    color: #6d3fa9;
+    background: #f2ebfa;
+  }
+
+  /* Diagramas de conexión entre archivos */
+
+  .diagrama-archivos {
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border: 1px solid #dfd5eb;
+    background: #fcfafd;
+    color: #272332;
+    text-align: center;
+  }
+
+  .grupo-html {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .archivo-html,
+  .archivo-css {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    font-family: monospace;
+    font-size: 0.9rem;
+    border: 1px solid;
+    overflow-wrap: anywhere;
+  }
+
+  .archivo-html {
+    color: #6d3fa9;
+    background: #f2ebfa;
+    border-color: #bca4d9;
+  }
+
+  .archivo-css {
+    color: #17684f;
+    background: #e9f6ef;
+    border-color: #a4d4bf;
+  }
+
+  .conexion {
+    color: #625a6c;
+    font-size: 0.85rem;
+    margin: 0.8rem 0;
+  }
+
+  .conexion span {
+    display: block;
+    font-size: 1.5rem;
+  }
+
+  /* Laboratorio */
+
+  .lab-controles {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .lab-controles label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .lab-controles input[type="color"] {
+    width: 65px;
+    height: 36px;
+    cursor: pointer;
+  }
+
+  .lab-controles input[type="range"] {
+    width: 100%;
+    accent-color: #6d3fa9;
+  }
+
+  .lab-controles select {
+    max-width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+  }
+
+  .lab-controles output {
+    color: #6d3fa9;
+    font-weight: 600;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  #lab-mensaje {
+    min-height: 1.5rem;
+    font-size: 0.9rem;
+    color: #17684f;
+  }
+
+  /* Inspector de elementos */
+
+  .inspector-demo {
+    border: 1px solid #d5cedf;
+    background: #fcfafd;
+    color: #272332;
+    margin: 1.5rem 0;
+  }
+
+  .inspector-barra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f2ebfa;
+    border-bottom: 1px solid #d5cedf;
+    color: #6d3fa9;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .inspector-barra span {
+    padding: 0.6rem 1rem;
+  }
+
+  .inspector-contenido {
+    display: grid;
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  }
+
+  .inspector-contenido > div {
+    padding: 1rem;
+    min-width: 0;
+  }
+
+  .inspector-contenido > div + div {
+    border-left: 1px solid #d5cedf;
+  }
+
+  .inspector-label,
+  .inspector-pie {
+    font-size: 0.8rem;
+    color: #625a6c;
+  }
+
+  .inspector-pie {
+    padding: 0 1rem 0.5rem;
+  }
+
+  /* Corrección de errores */
+
+  .incorrecto {
+    color: #a1244d;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .correcto {
+    color: #17684f;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  /* Lista de comprobación */
+
+  .checklist-css {
+    background: #fcfafd;
+    color: #272332;
+    padding: 1rem 1.25rem;
+    border: 1px solid #dfd5eb;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    cursor: pointer;
+  }
+
+  .checklist-item + .checklist-item {
+    border-top: 1px solid #eee8f4;
+  }
+
+  .checklist-item input {
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+    accent-color: #24856a;
+  }
+
+  .checklist-item input:checked + span {
+    color: #17684f;
+    text-decoration: line-through;
+  }
+
+  /* Soluciones desplegables */
+
+  details {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid #bbdccc;
+    background: #f5faf7;
+    color: #272332;
+  }
+
+  summary {
+    color: #17684f;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details[open] summary {
+    margin-bottom: 1rem;
+  }
+
+  summary:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #6d3fa9;
+    outline-offset: 3px;
+  }
+
+  /* Legibilidad */
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Adaptación a dispositivos móviles */
+
+  @media (max-width: 650px) {
+    .comparacion,
+    .lab-controles,
+    .inspector-contenido {
+      grid-template-columns: 1fr;
+    }
+
+    .inspector-contenido > div + div {
+      border-left: 0;
+      border-top: 1px solid #d5cedf;
+    }
+
+    .indice-tema,
+    .diagrama-archivos,
+    .anatomia {
+      padding: 1rem;
+    }
+
+    .preview-practica {
+      min-height: 420px;
+    }
+
+    section[id] {
+      scroll-margin-top: 2rem;
+    }
+  }
+
+</style>

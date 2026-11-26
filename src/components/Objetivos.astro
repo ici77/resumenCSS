@@ -1,0 +1,4 @@
+---
+const { items } = Astro.props;
+---
+<section class="objectives" aria-labelledby="objetivos"><h2 id="objetivos">Qué vas a aprender</h2><ul>{items.map((item) => <li>{item}</li>)}</ul></section>
