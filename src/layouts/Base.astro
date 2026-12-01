@@ -13,7 +13,6 @@ const bloques = [
     ['/transformaciones-transiciones/', '14. Transformaciones y transiciones'], ['/animaciones/', '15. Animaciones CSS'], ['/variables/', '16. Variables CSS'], ['/buenas-practicas/', '17. Organización y buenas prácticas'], ['/proyecto/', '18. Proyecto final de integración']
   ]}
 ];
-const existentes = new Set(['/', '/selectores/', '/cascada/', '/colores-texto/', '/modelo-caja/', '/visualizacion/', '/listas-tablas/', '/formularios/', '/proyecto/']);
 const current = Astro.url.pathname;
 const recursosPorTema = {
   '/posicionamiento/': [{ src: '/images/Imagen de ChatGPT 3 oct 2026, 12_03_57.png', alt: 'Infografía sobre position, referencias espaciales y z-index', caption: 'Position y z-index: referencias espaciales' }],
@@ -53,7 +52,7 @@ const recursos = recursosPorTema[current] ?? [];
                     <li>
                       <a href={href} aria-current={current === href ? 'page' : undefined}>
                         <span class="nav-number" aria-hidden="true">{numero.padStart(2, '0')}</span>
-                        <span class="nav-text"><span class="visually-hidden">Tema {numero}: </span>{nombre.join('. ')}{!existentes.has(href) && <small>En preparación</small>}</span>
+                        <span class="nav-text"><span class="visually-hidden">Tema {numero}: </span>{nombre.join('. ')}</span>
                       </a>
                     </li>
                   );
@@ -62,7 +61,10 @@ const recursos = recursosPorTema[current] ?? [];
             </details>
           ))}
           <div class="visual-summary-link">
-            <a href="/resumen-visual/" aria-current={current === '/resumen-visual/' ? 'page' : undefined}>Resumen visual</a>
+            <a href="/resumen-visual/" aria-current={current === '/resumen-visual/' ? 'page' : undefined}>
+              <span class="nav-number" aria-hidden="true">RV</span>
+              <span class="nav-text">Resumen visual</span>
+            </a>
           </div>
         </nav>
       </aside>
