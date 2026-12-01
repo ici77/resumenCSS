@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import InfoGraphic from '../components/InfoGraphic.astro';
+const recursos = [
+  ['/images/cssesencial.png', 'Resumen de propiedades esenciales de CSS: colores, texto, caja y display.', 'Propiedades esenciales de CSS'],
+  ['/images/Infografía de Selectores CSS.png', 'Guía visual de selectores de etiqueta, clase, identificador, universal y combinadores.', 'Selectores CSS'],
+  ['/images/Guía visual para dar estilo al texto.png', 'Infografía sobre familia tipográfica, jerarquía y legibilidad del texto.', 'Estilo y legibilidad del texto'],
+  ['/images/boxModel.png', 'Diagrama del modelo de caja con contenido, padding, borde, margen y box-sizing.', 'Modelo de caja y box-sizing'],
+  ['/images/espacio.png', 'Guía para distinguir padding, margin y gap.', 'Espacios: padding, margin y gap'],
+  ['/images/Infografía_ Display y flujo normal.png', 'Infografía sobre flujo normal, display block, inline e inline-block.', 'Display y flujo normal'],
+  ['/images/Infografía CSS_ propiedades esenciales II.png', 'Resumen de display, alineación, tablas y propiedades CSS frecuentes.', 'Propiedades esenciales II'],
+  ['/images/Imagen de ChatGPT 3 oct 2026, 12_39_08.png', 'Infografía sobre alineación, dirección y ajuste en Flexbox.', 'Flexbox: alineación y adaptación'],
+  ['/images/Infografía CSS Grid_ Áreas y Layouts Responsive.png', 'Infografía sobre Grid Areas y diseños adaptables.', 'CSS Grid: áreas y layouts'],
+  ['/images/Imagen de ChatGPT 2 oct 2026, 15_33_51.png', 'Guía visual sobre recorte, marcos y efectos CSS en imágenes.', 'Imágenes: recorte, marcos y efectos']
+];
+---
+<Base title="Resumen visual · Manual esencial de CSS">
+  <p class="tag">Recurso de consulta</p>
+  <h1>Resumen visual</h1>
+  <p class="lead">Una colección de infografías para repasar los conceptos principales del manual. Pulsa una imagen para abrirla a tamaño completo.</p>
+  <section class="visual-summary-intro"><h2>Cómo utilizarlo</h2><p>Consulta cada recurso después de estudiar su tema. Las infografías ayudan a recordar, pero no sustituyen los ejemplos ni las prácticas del manual.</p></section>
+  <div class="visual-summary-grid">
+    {recursos.map(([src, alt, caption]) => <InfoGraphic src={src} alt={alt} caption={caption} />)}
+  </div>
+</Base>

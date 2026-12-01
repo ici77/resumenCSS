@@ -61,6 +61,9 @@ const recursos = recursosPorTema[current] ?? [];
               </ol>
             </details>
           ))}
+          <div class="visual-summary-link">
+            <a href="/resumen-visual/" aria-current={current === '/resumen-visual/' ? 'page' : undefined}>Resumen visual</a>
+          </div>
         </nav>
       </aside>
       <main id="contenido"><slot />{recursos.length > 0 && <section class="recursos-tema" aria-label="Recursos visuales asociados"><h2>Recurso visual asociado</h2>{recursos.map((recurso) => <InfoGraphic {...recurso} />)}</section>}</main>
